@@ -1,0 +1,7399 @@
+{
+  "chaincode": "life11",
+  "run_tag": "mv0b0wdd",
+  "init": "already initialized",
+  "decay_period_s": 6,
+  "lambda_per_period": 0.98,
+  "gate": {
+    "eventType": "PRINT_JOB_START",
+    "dimension": "quality",
+    "minScore": 0.45,
+    "minEvents": 0,
+    "maxCI": 0
+  },
+  "actors": {
+    "mfr": "mfrA-mv0b0wdd",
+    "cust": "custX-mv0b0wdd",
+    "reg": "regX-mv0b0wdd",
+    "sup": "supA-mv0b0wdd",
+    "lab": "labB-mv0b0wdd",
+    "log": "logA-mv0b0wdd"
+  },
+  "parts": [
+    {
+      "id": "life-mv0b0wdd-P00",
+      "phase": "A_good",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:276d2a097b15465ef554a27a65431f4d",
+        "inspection": "RATING:749401b5b14491706f3fcf97ecc498da"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P01",
+      "phase": "A_good",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:2515e6a5aa149943a7bfb899db98f64f",
+        "inspection": "RATING:92b963616285cbe0ef7891766ec18c9f"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P02",
+      "phase": "A_good",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:9693163b0e1f475b41668968bc681c65",
+        "inspection": "RATING:689d0bc24343285219be9ed7a54b6940"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "late"
+    },
+    {
+      "id": "life-mv0b0wdd-P03",
+      "phase": "A_good",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:a5cff5d47fd92c8b736b7a9f8a69e3bf",
+        "inspection": "RATING:5bc087df2ca40fc1083b1c97c2d97f02"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P04",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:5bdf5c5b02c5786a0ceeb08522bdd4e6",
+        "inspection": "RATING:699acf427dbae351464f945af81a5874"
+      },
+      "inspected_while_mfr_ineligible": false
+    },
+    {
+      "id": "life-mv0b0wdd-P05",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:be25f53a522de3d4a959105570e41b9a",
+        "inspection": "RATING:8b7dd310408e9bd09844c53b22832c80"
+      },
+      "inspected_while_mfr_ineligible": false
+    },
+    {
+      "id": "life-mv0b0wdd-P06",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:1273731e2456c0627d8535cfba013f84",
+        "inspection": "RATING:c1c5595823fe5c39348ee14977c33627"
+      },
+      "inspected_while_mfr_ineligible": false
+    },
+    {
+      "id": "life-mv0b0wdd-P07",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:90ef52f057521cfdd70b3c3adb207bd0",
+        "inspection": "RATING:87c0c8de32975f191abd6551703e2878"
+      },
+      "inspected_while_mfr_ineligible": false
+    },
+    {
+      "id": "life-mv0b0wdd-P08",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:9d8b010900a8dd29b47c290562bf137c",
+        "inspection": "RATING:225568355fd465a92c940afc01d3d0ab"
+      },
+      "inspected_while_mfr_ineligible": false
+    },
+    {
+      "id": "life-mv0b0wdd-P09",
+      "phase": "B_degraded",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "fail",
+      "ratings": {
+        "print": "RATING:44a36674bb0695ffba9e300893a4aa45",
+        "inspection": "RATING:2c7a85226b3c85d3995f08fe7e60730d"
+      },
+      "inspected_while_mfr_ineligible": true
+    },
+    {
+      "id": "life-mv0b0wdd-P10",
+      "phase": "B_degraded",
+      "authorized": false,
+      "refusal": "actor mfrA-mv0b0wdd does not meet the reputation gate for PRINT_JOB_START: score=0.421 (required=0.450), events=20 (required=0), CI width=0.424 (max=0.000)",
+      "printed": false,
+      "inspection": null,
+      "ratings": {}
+    },
+    {
+      "id": "life-mv0b0wdd-P11",
+      "phase": "E_resumed",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:3665c6574970e989d5e2553c8bb8ff20",
+        "inspection": "RATING:8fdfbb7342d5816fe31c91f4e14667a2"
+      },
+      "inspected_while_mfr_ineligible": true,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P12",
+      "phase": "E_resumed",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:28384dadf373dcc85519991eda2009a3",
+        "inspection": "RATING:865d9ace908cff319ab62234c9336cbf"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P13",
+      "phase": "E_resumed",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:30002e841229f9dc5967f51167975b6b",
+        "inspection": "RATING:c7b70ce802a79d48d484880ac9b6fa04"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P14",
+      "phase": "E_resumed",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": "pass",
+      "ratings": {
+        "print": "RATING:68d306fd086f1d9c4d391a3901876694",
+        "inspection": "RATING:22fa5ea3c7240df5bb181f5a7fa673ec"
+      },
+      "inspected_while_mfr_ineligible": false,
+      "delivered": "on-time"
+    },
+    {
+      "id": "life-mv0b0wdd-P15",
+      "phase": "G_after_disputes",
+      "authorized": true,
+      "refusal": null,
+      "printed": true,
+      "inspection": null,
+      "ratings": {
+        "print": "RATING:02cc681685581609b8cb3c93ad96907b"
+      }
+    }
+  ],
+  "refused_part": "life-mv0b0wdd-P10",
+  "outcomes_recorded_while_mfr_ineligible": [
+    "life-mv0b0wdd-P09",
+    "life-mv0b0wdd-P11"
+  ],
+  "eligible_again_after_inactivity_s": 401.965,
+  "disputes": [
+    {
+      "part": "life-mv0b0wdd-P09",
+      "ratingId": "RATING:2c7a85226b3c85d3995f08fe7e60730d",
+      "verdict": "overturned",
+      "rating_weight": 0.7672612419124244,
+      "mfr_before": {
+        "alpha": 14.276179870598787,
+        "beta": 11.207134902949091,
+        "events": 28,
+        "score": 0.5602167534899231
+      },
+      "mfr_after": {
+        "alpha": 14.276179870598787,
+        "beta": 10.439873661036668,
+        "events": 27,
+        "score": 0.5776075801230124
+      },
+      "inspector_stake_before": 40000,
+      "inspector_stake_after": 36000
+    },
+    {
+      "part": "life-mv0b0wdd-P04",
+      "ratingId": "RATING:699acf427dbae351464f945af81a5874",
+      "verdict": "upheld",
+      "rating_weight": 0.7672612419124244,
+      "mfr_before": {
+        "alpha": 14.276179870598787,
+        "beta": 10.439873661036668,
+        "events": 27,
+        "score": 0.5776075801230124
+      },
+      "mfr_after": {
+        "alpha": 14.276179870598787,
+        "beta": 10.439873661036668,
+        "events": 27,
+        "score": 0.5776075801230124
+      },
+      "inspector_stake_before": 36000,
+      "inspector_stake_after": 36000
+    }
+  ],
+  "inspector_weight_before_disputes": 0.7672612419124244,
+  "inspector_weight_after_disputes": 0.8060789423894555,
+  "snapshots": [
+    {
+      "t_s": 1.415,
+      "label": "start",
+      "phase": "setup",
+      "mfr": {
+        "score": 0.5,
+        "alpha": 2,
+        "beta": 2,
+        "events": 0,
+        "ci": [
+          0.09429932405024613,
+          0.9057006759497539
+        ]
+      },
+      "sup": {
+        "score": 0.5,
+        "alpha": 2,
+        "beta": 2,
+        "events": 0,
+        "ci": [
+          0.09429932405024613,
+          0.9057006759497539
+        ]
+      },
+      "log": {
+        "score": 0.5,
+        "alpha": 2,
+        "beta": 2,
+        "events": 0,
+        "ci": [
+          0.09429932405024613,
+          0.9057006759497539
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 1.934,
+      "label": "life-mv0b0wdd-P00 delivered",
+      "phase": "A_good",
+      "mfr": {
+        "score": 0.6382947644891567,
+        "alpha": 3.529364254778789,
+        "beta": 2,
+        "events": 2,
+        "ci": [
+          0.24325287666500411,
+          0.9411832944026948
+        ]
+      },
+      "sup": {
+        "score": 0.6386318773037449,
+        "alpha": 3.5345224838248486,
+        "beta": 2,
+        "events": 2,
+        "ci": [
+          0.2437124399988041,
+          0.9412574708866364
+        ]
+      },
+      "log": {
+        "score": 0.5804719107028244,
+        "alpha": 2.7672612419124243,
+        "beta": 2,
+        "events": 1,
+        "ci": [
+          0.17140702569253202,
+          0.9276617834539282
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 2.446,
+      "label": "life-mv0b0wdd-P01 delivered",
+      "phase": "A_good",
+      "mfr": {
+        "score": 0.7170763506028515,
+        "alpha": 5.069044967649698,
+        "beta": 2,
+        "events": 4,
+        "ci": [
+          0.3634616042678107,
+          0.9572576227605483
+        ]
+      },
+      "sup": {
+        "score": 0.7170763506028515,
+        "alpha": 5.069044967649698,
+        "beta": 2,
+        "events": 4,
+        "ci": [
+          0.3634616042678107,
+          0.9572576227605483
+        ]
+      },
+      "log": {
+        "score": 0.6386318773037449,
+        "alpha": 3.5345224838248486,
+        "beta": 2,
+        "events": 2,
+        "ci": [
+          0.2437124399988041,
+          0.9412574708866364
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 2.891,
+      "label": "life-mv0b0wdd-P02 delivered",
+      "phase": "A_good",
+      "mfr": {
+        "score": 0.767119422800675,
+        "alpha": 6.588092764336368,
+        "beta": 2,
+        "events": 6,
+        "ci": [
+          0.45308626594707824,
+          0.966316811805134
+        ]
+      },
+      "sup": {
+        "score": 0.7675382902173652,
+        "alpha": 6.6035674514745475,
+        "beta": 2,
+        "events": 6,
+        "ci": [
+          0.4538794619287323,
+          0.9663893300144297
+        ]
+      },
+      "log": {
+        "score": 0.5608765133258091,
+        "alpha": 3.5345224838248486,
+        "beta": 2.7672612419124243,
+        "events": 3,
+        "ci": [
+          0.19868517953925746,
+          0.8870344627501399
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 3.332,
+      "label": "life-mv0b0wdd-P03 delivered",
+      "phase": "A_good",
+      "mfr": {
+        "score": 0.8027241805148835,
+        "alpha": 8.138089935299396,
+        "beta": 2,
+        "events": 8,
+        "ci": [
+          0.5230352144131523,
+          0.9723002915967403
+        ]
+      },
+      "sup": {
+        "score": 0.8027241805148835,
+        "alpha": 8.138089935299396,
+        "beta": 2,
+        "events": 8,
+        "ci": [
+          0.5230352144131523,
+          0.9723002915967403
+        ]
+      },
+      "log": {
+        "score": 0.6085381753014258,
+        "alpha": 4.301783725737273,
+        "beta": 2.7672612419124243,
+        "events": 4,
+        "ci": [
+          0.2563555401917127,
+          0.9033316406893608
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 3.842,
+      "label": "life-mv0b0wdd-P04 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.6541939377398157,
+        "alpha": 8.138089935299396,
+        "beta": 4.301783725737273,
+        "events": 11,
+        "ci": [
+          0.3821572858627741,
+          0.8794708664033837
+        ]
+      },
+      "sup": {
+        "score": 0.8282793259236364,
+        "alpha": 9.646821273893945,
+        "beta": 2,
+        "events": 10,
+        "ci": [
+          0.5763663508953125,
+          0.9763815470597126
+        ]
+      },
+      "log": {
+        "score": 0.6083314263119779,
+        "alpha": 4.294046382168183,
+        "beta": 2.7646821273893947,
+        "events": 4,
+        "ci": [
+          0.25594532364741385,
+          0.903356165591541
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 3.957,
+      "label": "life-mv0b0wdd-P05 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.6161889005527003,
+        "alpha": 8.138089935299396,
+        "beta": 5.069044967649698,
+        "events": 12,
+        "ci": [
+          0.3516678590391513,
+          0.847456398385908
+        ]
+      },
+      "sup": {
+        "score": 0.8282793259236364,
+        "alpha": 9.646821273893945,
+        "beta": 2,
+        "events": 10,
+        "ci": [
+          0.5763663508953125,
+          0.9763815470597126
+        ]
+      },
+      "log": {
+        "score": 0.6083314263119779,
+        "alpha": 4.294046382168183,
+        "beta": 2.7646821273893947,
+        "events": 4,
+        "ci": [
+          0.25594532364741385,
+          0.903356165591541
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 4.482,
+      "label": "life-mv0b0wdd-P06 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.5247361295871797,
+        "alpha": 8.138089935299396,
+        "beta": 7.370828693386972,
+        "events": 15,
+        "ci": [
+          0.2845479820357404,
+          0.7588814311357444
+        ]
+      },
+      "sup": {
+        "score": 0.8485667016581008,
+        "alpha": 11.207134902949091,
+        "beta": 2,
+        "events": 12,
+        "ci": [
+          0.620542571047259,
+          0.9795035150416429
+        ]
+      },
+      "log": {
+        "score": 0.6083314263119779,
+        "alpha": 4.294046382168183,
+        "beta": 2.7646821273893947,
+        "events": 4,
+        "ci": [
+          0.25594532364741385,
+          0.903356165591541
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 4.598,
+      "label": "life-mv0b0wdd-P07 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.5,
+        "alpha": 8.138089935299396,
+        "beta": 8.138089935299396,
+        "events": 16,
+        "ci": [
+          0.2676743509750523,
+          0.7323256490249475
+        ]
+      },
+      "sup": {
+        "score": 0.8485667016581008,
+        "alpha": 11.207134902949091,
+        "beta": 2,
+        "events": 12,
+        "ci": [
+          0.620542571047259,
+          0.9795035150416429
+        ]
+      },
+      "log": {
+        "score": 0.6083314263119779,
+        "alpha": 4.294046382168183,
+        "beta": 2.7646821273893947,
+        "events": 4,
+        "ci": [
+          0.25594532364741385,
+          0.903356165591541
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 5.217,
+      "label": "life-mv0b0wdd-P08 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.43805069878080644,
+        "alpha": 8.138089935299396,
+        "beta": 10.439873661036668,
+        "events": 19,
+        "ci": [
+          0.22743032699864185,
+          0.6613083500814185
+        ]
+      },
+      "sup": {
+        "score": 0.864330044612597,
+        "alpha": 12.741657386773939,
+        "beta": 2,
+        "events": 14,
+        "ci": [
+          0.6559802469076881,
+          0.9818609582770461
+        ]
+      },
+      "log": {
+        "score": 0.60812477013199,
+        "alpha": 4.286335047335205,
+        "beta": 2.762111682445068,
+        "events": 4,
+        "ci": [
+          0.2555357189466485,
+          0.9033805733288129
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 5.359,
+      "label": "life-mv0b0wdd-P09 inspection failed",
+      "phase": "B_degraded",
+      "mfr": {
+        "score": 0.4206769372465054,
+        "alpha": 8.138089935299396,
+        "beta": 11.207134902949091,
+        "events": 20,
+        "ci": [
+          0.2166162694457901,
+          0.6402758495672405
+        ]
+      },
+      "sup": {
+        "score": 0.864330044612597,
+        "alpha": 12.741657386773939,
+        "beta": 2,
+        "events": 14,
+        "ci": [
+          0.6559802469076881,
+          0.9818609582770461
+        ]
+      },
+      "log": {
+        "score": 0.60812477013199,
+        "alpha": 4.286335047335205,
+        "beta": 2.762111682445068,
+        "events": 4,
+        "ci": [
+          0.2555357189466485,
+          0.9033805733288129
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 5.513,
+      "label": "after refusal",
+      "phase": "C_refused",
+      "mfr": {
+        "score": 0.4206769372465054,
+        "alpha": 8.138089935299396,
+        "beta": 11.207134902949091,
+        "events": 20,
+        "ci": [
+          0.2166162694457901,
+          0.6402758495672405
+        ]
+      },
+      "sup": {
+        "score": 0.8710419438076964,
+        "alpha": 13.508918628686363,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6713626028168334,
+          0.9828472504568535
+        ]
+      },
+      "log": {
+        "score": 0.60812477013199,
+        "alpha": 4.286335047335205,
+        "beta": 2.762111682445068,
+        "events": 4,
+        "ci": [
+          0.2555357189466485,
+          0.9033805733288129
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 8.564,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.420843106189538,
+        "alpha": 8.07639902349634,
+        "beta": 11.114598535244507,
+        "events": 20,
+        "ci": [
+          0.21603250903362642,
+          0.6412837472075852
+        ]
+      },
+      "sup": {
+        "score": 0.8700729061186376,
+        "alpha": 13.393248169055633,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6691309780577814,
+          0.9827054869410621
+        ]
+      },
+      "log": {
+        "score": 0.6075053695204782,
+        "alpha": 4.263356222449265,
+        "beta": 2.754452074149755,
+        "events": 4,
+        "ci": [
+          0.2543105889187769,
+          0.9034530964092973
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 11.621,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42101025683071536,
+        "alpha": 8.015328136593407,
+        "beta": 11.022992204890109,
+        "events": 20,
+        "ci": [
+          0.2154488935656793,
+          0.6422934698824778
+        ]
+      },
+      "sup": {
+        "score": 0.8690991556584745,
+        "alpha": 13.278740256112636,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6668921618780044,
+          0.9825628194941549
+        ]
+      },
+      "log": {
+        "score": 0.6068868439640499,
+        "alpha": 4.2406083463885,
+        "beta": 2.7468694487961667,
+        "events": 4,
+        "ci": [
+          0.2530910118637385,
+          0.9035245753156849
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 14.66,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42117838929199053,
+        "alpha": 7.9548710430264125,
+        "beta": 10.932306564539617,
+        "events": 20,
+        "ci": [
+          0.2148654426526605,
+          0.6433049887613531
+        ]
+      },
+      "sup": {
+        "score": 0.8681207080048167,
+        "alpha": 13.16538320567452,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6646462451546404,
+          0.9824192467508817
+        ]
+      },
+      "log": {
+        "score": 0.606269223097892,
+        "alpha": 4.21808909800028,
+        "beta": 2.73936303266676,
+        "events": 4,
+        "ci": [
+          0.25187702156626024,
+          0.9035950178241667
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 17.692,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42134750359598583,
+        "alpha": 7.8950215738615395,
+        "beta": 10.842532360792307,
+        "events": 20,
+        "ci": [
+          0.21428217596357135,
+          0.6443182746444673
+        ]
+      },
+      "sup": {
+        "score": 0.8671375793675067,
+        "alpha": 13.053165450990383,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.662393320282763,
+          0.9822747674205337
+        ]
+      },
+      "log": {
+        "score": 0.6056525363783916,
+        "alpha": 4.19579617946073,
+        "beta": 2.7319320598202435,
+        "events": 4,
+        "ci": [
+          0.25066865090820745,
+          0.9036644317484082
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 20.744,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4215175996648209,
+        "alpha": 7.835773622165884,
+        "beta": 10.753660433248823,
+        "events": 20,
+        "ci": [
+          0.21369911322308344,
+          0.6453332979641726
+        ]
+      },
+      "sup": {
+        "score": 0.8658194888613774,
+        "alpha": 12.90529424152952,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6593786814113647,
+          0.9820807159778404
+        ]
+      },
+      "log": {
+        "score": 0.6048317911027765,
+        "alpha": 4.166420428394115,
+        "beta": 2.7221401427980383,
+        "events": 4,
+        "ci": [
+          0.24906628683151522,
+          0.9037553971993377
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 23.788,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4217459212879116,
+        "alpha": 7.757701606735033,
+        "beta": 10.636552410102547,
+        "events": 20,
+        "ci": [
+          0.2129220476801229,
+          0.6466893132789031
+        ]
+      },
+      "sup": {
+        "score": 0.864825504541813,
+        "alpha": 12.795690512628182,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6571097719755297,
+          0.9819341166854998
+        ]
+      },
+      "log": {
+        "score": 0.604217397566724,
+        "alpha": 4.144646806145962,
+        "beta": 2.7148822687153205,
+        "events": 4,
+        "ci": [
+          0.24787115145729793,
+          0.9038224416779268
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 26.849,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4219183072652881,
+        "alpha": 7.699833790239431,
+        "beta": 10.549750685359143,
+        "events": 20,
+        "ci": [
+          0.21233953781959047,
+          0.647708273575964
+        ]
+      },
+      "sup": {
+        "score": 0.8638268978767617,
+        "alpha": 12.687188356698929,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6548341732353029,
+          0.9817866070567349
+        ]
+      },
+      "log": {
+        "score": 0.6036040350051259,
+        "alpha": 4.123092019826233,
+        "beta": 2.7076973399420776,
+        "events": 4,
+        "ci": [
+          0.24668173879149624,
+          0.9038884838666572
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 29.902,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4220916740072404,
+        "alpha": 7.642547574600332,
+        "beta": 10.463821361900495,
+        "events": 20,
+        "ci": [
+          0.2117572980243893,
+          0.6487288701122942
+        ]
+      },
+      "sup": {
+        "score": 0.862823687850163,
+        "alpha": 12.579776702375618,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.652551984067772,
+          0.9816381861370309
+        ]
+      },
+      "log": {
+        "score": 0.6029917320381015,
+        "alpha": 4.1017538700230425,
+        "beta": 2.700584623341014,
+        "events": 4,
+        "ci": [
+          0.24549807779068833,
+          0.9039535317219818
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 32.939,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42226602098711624,
+        "alpha": 7.585837114434642,
+        "beta": 10.37875567165196,
+        "events": 20,
+        "ci": [
+          0.21117534822940104,
+          0.6497510717434454
+        ]
+      },
+      "sup": {
+        "score": 0.8618158940932445,
+        "alpha": 12.473444589564949,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6502633048204352,
+          0.9814888530524839
+        ]
+      },
+      "log": {
+        "score": 0.6023805170790475,
+        "alpha": 4.080630179429709,
+        "beta": 2.693543393143236,
+        "events": 4,
+        "ci": [
+          0.24432019650449216,
+          0.9040175932288181
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 35.986,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4224413475717071,
+        "alpha": 7.529696623108325,
+        "beta": 10.294544934662486,
+        "events": 20,
+        "ci": [
+          0.21059370841066694,
+          0.6507748469657848
+        ]
+      },
+      "sup": {
+        "score": 0.8608035368868667,
+        "alpha": 12.368181168328107,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6479682373004083,
+          0.9813386070109269
+        ]
+      },
+      "log": {
+        "score": 0.6017704183296606,
+        "alpha": 4.059718792622582,
+        "beta": 2.6865729308741937,
+        "events": 4,
+        "ci": [
+          0.24314812207583314,
+          0.9040806763988798
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 39.033,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4226176530201541,
+        "alpha": 7.47412037214595,
+        "beta": 10.211180558218922,
+        "events": 20,
+        "ci": [
+          0.2100123985825677,
+          0.651800163918502
+        ]
+      },
+      "sup": {
+        "score": 0.8597866371637072,
+        "alpha": 12.26397569777365,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6456668847630178,
+          0.9811874473030522
+        ]
+      },
+      "log": {
+        "score": 0.6011614637750475,
+        "alpha": 4.039017575841115,
+        "beta": 2.6796725252803713,
+        "events": 4,
+        "ci": [
+          0.241981880741521,
+          0.9041427892690206
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 42.073,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4227949364828671,
+        "alpha": 7.419102690646159,
+        "beta": 10.128654035969236,
+        "events": 20,
+        "ci": [
+          0.20943143879496684,
+          0.6528269903857433
+        ]
+      },
+      "sup": {
+        "score": 0.858765216510285,
+        "alpha": 12.160817544961544,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6433593518997944,
+          0.9810353733035275
+        ]
+      },
+      "log": {
+        "score": 0.6005536811789207,
+        "alpha": 4.018524416770131,
+        "beta": 2.67284147225671,
+        "events": 4,
+        "ci": [
+          0.24082149783315038,
+          0.9042039398995829
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 45.121,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4229731970004592,
+        "alpha": 7.3646379647030304,
+        "beta": 10.046956947054543,
+        "events": 20,
+        "ci": [
+          0.20885084913032953,
+          0.6538552937988638
+        ]
+      },
+      "sup": {
+        "score": 0.8577392971688201,
+        "alpha": 12.058696183818178,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6410457448258533,
+          0.9808823844721088
+        ]
+      },
+      "log": {
+        "score": 0.5999470980788848,
+        "alpha": 3.998237224324292,
+        "beta": 2.666079074774764,
+        "events": 4,
+        "ci": [
+          0.23966699777830952,
+          0.9042641363727595
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 48.16,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4231524335026975,
+        "alpha": 7.310720636833236,
+        "beta": 9.96608095524985,
+        "events": 20,
+        "ci": [
+          0.20827064970080977,
+          0.6548850412388032
+        ]
+      },
+      "sup": {
+        "score": 0.856708902038925,
+        "alpha": 11.957601194062313,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6387261710666783,
+          0.9807284803547438
+        ]
+      },
+      "log": {
+        "score": 0.5993417417818133,
+        "alpha": 3.9781539284347276,
+        "beta": 2.6593846428115757,
+        "events": 4,
+        "ci": [
+          0.2385184041020998,
+          0.9043233867909615
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 51.201,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42333264480746796,
+        "alpha": 7.257345205408969,
+        "beta": 9.88601780811345,
+        "events": 20,
+        "ci": [
+          0.20769086064530923,
+          0.6559161994385867
+        ]
+      },
+      "sup": {
+        "score": 0.8556740546791276,
+        "alpha": 11.857522260141813,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6364007395442826,
+          0.9805736605846718
+        ]
+      },
+      "log": {
+        "score": 0.598737639359317,
+        "alpha": 3.958272479837806,
+        "beta": 2.6527574932792684,
+        "events": 4,
+        "ci": [
+          0.23737573942895834,
+          0.9043816992751996
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 54.251,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42351382961975953,
+        "alpha": 7.204506224096571,
+        "beta": 9.806759336144854,
+        "events": 20,
+        "ci": [
+          0.20711150212650814,
+          0.6569487347859504
+        ]
+      },
+      "sup": {
+        "score": 0.8546347793082206,
+        "alpha": 11.758449170181066,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6340695605627762,
+          0.9804179248835132
+        ]
+      },
+      "log": {
+        "score": 0.5981348176433071,
+        "alpha": 3.938590849866033,
+        "beta": 2.6461969499553444,
+        "events": 4,
+        "ci": [
+          0.23623902548478232,
+          0.9044390819634747
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 57.305,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4236959865306647,
+        "alpha": 7.15219830130079,
+        "beta": 9.728297451951182,
+        "events": 20,
+        "ci": [
+          0.20653259432787568,
+          0.6579826133260833
+        ]
+      },
+      "sup": {
+        "score": 0.8535911008064363,
+        "alpha": 11.660371814938976,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.631732745793312,
+          0.980261273062355
+        ]
+      },
+      "log": {
+        "score": 0.5975333032216524,
+        "alpha": 3.91910703024105,
+        "beta": 2.639702343413683,
+        "events": 4,
+        "ci": [
+          0.2351082830993511,
+          0.9044955430091788
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 60.357,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42387911401639705,
+        "alpha": 7.100416099614639,
+        "beta": 9.650624149421956,
+        "events": 20,
+        "ci": [
+          0.20595415745064044,
+          0.6590178007645149
+        ]
+      },
+      "sup": {
+        "score": 0.8525430447164427,
+        "alpha": 11.563280186777444,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6293904082584314,
+          0.9801037050228241
+        ]
+      },
+      "log": {
+        "score": 0.596933122433933,
+        "alpha": 3.899819032868712,
+        "beta": 2.6332730109562372,
+        "events": 4,
+        "ci": [
+          0.23398353220904006,
+          0.9045510905795093
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 63.404,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4240632104373298,
+        "alpha": 7.049154335274774,
+        "beta": 9.573731502912159,
+        "events": 20,
+        "ci": [
+          0.2053762117107527,
+          0.660054262470104
+        ]
+      },
+      "sup": {
+        "score": 0.8514906372441603,
+        "alpha": 11.467164378640197,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6270426623158012,
+          0.9799452207581549
+        ]
+      },
+      "log": {
+        "score": 0.5963343013672916,
+        "alpha": 3.8807248896362294,
+        "beta": 2.62690829654541,
+        "events": 4,
+        "ci": [
+          0.2328647918598229,
+          0.9046057328538937
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 66.447,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42424827403705173,
+        "alpha": 6.998407777622346,
+        "beta": 9.497611666433517,
+        "events": 20,
+        "ci": [
+          0.2047987773358082,
+          0.6610919634781787
+        ]
+      },
+      "sup": {
+        "score": 0.8504339052593947,
+        "alpha": 11.372014583041896,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6246896236413386,
+          0.9797858203542475
+        ]
+      },
+      "log": {
+        "score": 0.5957368658523832,
+        "alpha": 3.8618226522113384,
+        "beta": 2.6206075507371125,
+        "events": 4,
+        "ci": [
+          0.23175208021055838,
+          0.904659478022428
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 69.498,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4244343029414448,
+        "alpha": 6.948171248569278,
+        "beta": 9.422256872853914,
+        "events": 20,
+        "ci": [
+          0.2042218745619616,
+          0.6621308684937801
+        ]
+      },
+      "sup": {
+        "score": 0.8493728762962853,
+        "alpha": 11.277821091067393,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6223314092117409,
+          0.9796255039907131
+        ]
+      },
+      "log": {
+        "score": 0.5951408414594248,
+        "alpha": 3.843110391843504,
+        "beta": 2.6143701306145015,
+        "events": 4,
+        "ci": [
+          0.23064541453655557,
+          0.9047123342843255
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 72.555,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4246212951577808,
+        "alpha": 6.898439622069899,
+        "beta": 9.347659433104848,
+        "events": 20,
+        "ci": [
+          0.20364552363080346,
+          0.6631709418950584
+        ]
+      },
+      "sup": {
+        "score": 0.8483075785535655,
+        "alpha": 11.184574291381058,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6199681372863992,
+          0.9794642719419133
+        ]
+      },
+      "log": {
+        "score": 0.5945462534943462,
+        "alpha": 3.8245861991671113,
+        "beta": 2.60819539972237,
+        "events": 4,
+        "ci": [
+          0.22954481123341458,
+          0.9047643098463822
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 75.591,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.424809248573841,
+        "alpha": 6.849207823597893,
+        "beta": 9.273811735396837,
+        "events": 20,
+        "ci": [
+          0.20306974478622808,
+          0.6642121477367782
+        ]
+      },
+      "sup": {
+        "score": 0.8472380408946334,
+        "alpha": 11.092264669246045,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6175999273887267,
+          0.9793021245779849
+        ]
+      },
+      "log": {
+        "score": 0.5939531269950407,
+        "alpha": 3.806248184006634,
+        "beta": 2.602082728002211,
+        "events": 4,
+        "ci": [
+          0.22845028582113447,
+          0.9048154129214527
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 78.632,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4249981609570569,
+        "alpha": 6.800470829628502,
+        "beta": 9.200706244442749,
+        "events": 20,
+        "ci": [
+          0.20249455827127621,
+          0.6652544497539583
+        ]
+      },
+      "sup": {
+        "score": 0.8461642928474301,
+        "alpha": 11.000882805553436,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6152269002868789,
+          0.979139062365856
+        ]
+      },
+      "log": {
+        "score": 0.5933614867277207,
+        "alpha": 3.788094475183769,
+        "beta": 2.596031491727923,
+        "events": 4,
+        "ci": [
+          0.22736185294848799,
+          0.9048656517269418
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 81.671,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42518802995367333,
+        "alpha": 6.752223667125935,
+        "beta": 9.1283355006889,
+        "events": 20,
+        "ci": [
+          0.20191998432495428,
+          0.6662978113656466
+        ]
+      },
+      "sup": {
+        "score": 0.8450863646041242,
+        "alpha": 10.910419375861125,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6128491779738818,
+          0.978975085870248
+        ]
+      },
+      "log": {
+        "score": 0.5927713571833759,
+        "alpha": 3.7701232203265014,
+        "beta": 2.5900410734421673,
+        "events": 4,
+        "ci": [
+          0.22627952639765425,
+          0.904915034483309
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 84.714,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42537885308793605,
+        "alpha": 6.704461413035931,
+        "beta": 9.056692119553894,
+        "events": 20,
+        "ci": [
+          0.2013460431790421,
+          0.6673421956788146
+        ]
+      },
+      "sup": {
+        "score": 0.8440042870206003,
+        "alpha": 10.820865149442367,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.61046688364717,
+          0.9788101957546664
+        ]
+      },
+      "log": {
+        "score": 0.592182762574335,
+        "alpha": 3.7523325856800938,
+        "beta": 2.5841108618933646,
+        "events": 4,
+        "ci": [
+          0.2252033190891059,
+          0.9049635694125886
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 87.742,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.425634763638646,
+        "alpha": 6.641524293159085,
+        "beta": 8.962286439738627,
+        "events": 20,
+        "ci": [
+          0.20058180762257405,
+          0.6687362346233341
+        ]
+      },
+      "sup": {
+        "score": 0.8425551169524845,
+        "alpha": 10.702858049673281,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6072835943371238,
+          0.9785889224143167
+        ]
+      },
+      "log": {
+        "score": 0.5914003987594716,
+        "alpha": 3.728889569290705,
+        "beta": 2.5762965230969015,
+        "events": 4,
+        "ci": [
+          0.22377791556085502,
+          0.9050269780204396
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 90.799,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4258278027749833,
+        "alpha": 6.594874623828841,
+        "beta": 8.89231193574326,
+        "events": 20,
+        "ci": [
+          0.20000942162539737,
+          0.6697828600444782
+        ]
+      },
+      "sup": {
+        "score": 0.841463481292786,
+        "alpha": 10.615389919679075,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6048911176862439,
+          0.9784219036612898
+        ]
+      },
+      "log": {
+        "score": 0.5908154782351269,
+        "alpha": 3.7115133537154055,
+        "beta": 2.5705044512384685,
+        "events": 4,
+        "ci": [
+          0.22271603192908423,
+          0.9050735666589957
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 93.846,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42602178690539894,
+        "alpha": 6.548693807295904,
+        "beta": 8.823040710943854,
+        "events": 20,
+        "ci": [
+          0.19943773577432183,
+          0.6708303829891473
+        ]
+      },
+      "sup": {
+        "score": 0.8403678039287011,
+        "alpha": 10.528800888679816,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.6024944881036693,
+          0.9782539742258631
+        ]
+      },
+      "log": {
+        "score": 0.5902321712992973,
+        "alpha": 3.6943117779048906,
+        "beta": 2.5647705926349635,
+        "events": 4,
+        "ci": [
+          0.22166030445214802,
+          0.9051193348699218
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 96.902,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42621671301667624,
+        "alpha": 6.502977131352264,
+        "beta": 8.754465697028394,
+        "events": 20,
+        "ci": [
+          0.19886677023247656,
+          0.6718787652601876
+        ]
+      },
+      "sup": {
+        "score": 0.839268118581429,
+        "alpha": 10.443082121285492,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.600093833755271,
+          0.9780851352107223
+        ]
+      },
+      "log": {
+        "score": 0.5896505009196271,
+        "alpha": 3.677283086641097,
+        "beta": 2.559094362213699,
+        "events": 4,
+        "ci": [
+          0.22061074237887812,
+          0.9051642908653428
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 99.942,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42641257796968274,
+        "alpha": 6.4577199311499855,
+        "beta": 8.686579896724977,
+        "events": 20,
+        "ci": [
+          0.19829654513844935,
+          0.6729279683713452
+        ]
+      },
+      "sup": {
+        "score": 0.8381644596297638,
+        "alpha": 10.35822487090622,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5976892838924097,
+          0.9779153878223847
+        ]
+      },
+      "log": {
+        "score": 0.589070489768552,
+        "alpha": 3.6604255423467924,
+        "beta": 2.553475180782264,
+        "events": 4,
+        "ci": [
+          0.21956735412652423,
+          0.9052084428513256
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 102.985,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4266093784987201,
+        "alpha": 6.412917588725219,
+        "beta": 8.619376383087825,
+        "events": 20,
+        "ci": [
+          0.19772708060300132,
+          0.6739779535519754
+        ]
+      },
+      "sup": {
+        "score": 0.8370568621082981,
+        "alpha": 10.274220478859782,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5952809688278389,
+          0.977744733372099
+        ]
+      },
+      "log": {
+        "score": 0.5884921602205331,
+        "alpha": 3.643737424908275,
+        "beta": 2.547912474969425,
+        "events": 4,
+        "ci": [
+          0.21853014728712156,
+          0.9052517990264963
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 106.017,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4268071112109008,
+        "alpha": 6.368565532526986,
+        "beta": 8.552848298790478,
+        "events": 20,
+        "ci": [
+          0.19715839670576452,
+          0.675028681751892
+        ]
+      },
+      "sup": {
+        "score": 0.8359453617054181,
+        "alpha": 10.191060373488096,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5928690199110662,
+          0.9775731732767252
+        ]
+      },
+      "log": {
+        "score": 0.5879155343494021,
+        "alpha": 3.627217031499857,
+        "beta": 2.542405677166619,
+        "events": 4,
+        "ci": [
+          0.21749912863406767,
+          0.9052943675806795
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 109.063,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4270057725855552,
+        "alpha": 6.324659236950715,
+        "beta": 8.48698885542607,
+        "events": 20,
+        "ci": [
+          0.19659051349193568,
+          0.6760801136463348
+        ]
+      },
+      "sup": {
+        "score": 0.8348299947610887,
+        "alpha": 10.108736069282585,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.590453569503165,
+          0.9774007090595995
+        ]
+      },
+      "log": {
+        "score": 0.5873406339258125,
+        "alpha": 3.6108626764101093,
+        "beta": 2.536954225470036,
+        "events": 4,
+        "ci": [
+          0.21647430412890922,
+          0.9053361566935507
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 112.109,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4272053589736662,
+        "alpha": 6.281194221876446,
+        "beta": 8.421791332814667,
+        "events": 20,
+        "ci": [
+          0.19602345096895962,
+          0.6771322096410672
+        ]
+      },
+      "sup": {
+        "score": 0.8337107982644276,
+        "alpha": 10.027239166018333,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5880347509510531,
+          0.9772273423513806
+        ]
+      },
+      "log": {
+        "score": 0.5867674804147995,
+        "alpha": 3.594672690869859,
+        "beta": 2.531557563623286,
+        "events": 4,
+        "ci": [
+          0.2154556789283265,
+          0.9053771745333079
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 115.152,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4274058665973344,
+        "alpha": 6.2381660522116995,
+        "beta": 8.357249078317547,
+        "events": 20,
+        "ci": [
+          0.19545722910320307,
+          0.6781849298776044
+        ]
+      },
+      "sup": {
+        "score": 0.8325878098510682,
+        "alpha": 9.946561347896932,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5856126985612424,
+          0.9770530748908781
+        ]
+      },
+      "log": {
+        "score": 0.586196094973449,
+        "alpha": 3.578645422881907,
+        "beta": 2.5262151409606357,
+        "events": 4,
+        "ci": [
+          0.21444325739131398,
+          0.9054174292553605
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 118.179,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.427607291549274,
+        "alpha": 6.195570337438918,
+        "beta": 8.293355506158374,
+        "events": 20,
+        "ci": [
+          0.19489186781662698,
+          0.6792382342385588
+        ]
+      },
+      "sup": {
+        "score": 0.8314610678003079,
+        "alpha": 9.866694382697968,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5831875475730688,
+          0.9768779085258612
+        ]
+      },
+      "log": {
+        "score": 0.5856264984486742,
+        "alpha": 3.562779237052462,
+        "beta": 2.5209264123508204,
+        "events": 4,
+        "ci": [
+          0.2134370430865467,
+          0.905456929001037
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 121.203,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4278096297923392,
+        "alpha": 6.153402731167466,
+        "beta": 8.230104096751196,
+        "events": 20,
+        "ci": [
+          0.1943273869834506,
+          0.6802920823531198
+        ]
+      },
+      "sup": {
+        "score": 0.8303306110320434,
+        "alpha": 9.787630120938996,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5807594341314097,
+          0.976701845213849
+        ]
+      },
+      "log": {
+        "score": 0.5850587113751007,
+        "alpha": 3.547072514424269,
+        "beta": 2.515690838141423,
+        "events": 4,
+        "ci": [
+          0.21243703879993237,
+          0.9054956818963091
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 124.248,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42801287715908265,
+        "alpha": 6.1116589306901385,
+        "beta": 8.167488396035207,
+        "events": 20,
+        "ci": [
+          0.1937638064268139,
+          0.6813464336026505
+        ]
+      },
+      "sup": {
+        "score": 0.8291964791034915,
+        "alpha": 9.709360495044008,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5783284952589094,
+          0.9765248870228784
+        ]
+      },
+      "log": {
+        "score": 0.5844927539730607,
+        "alpha": 3.531523652311413,
+        "beta": 2.510507884103804,
+        "events": 4,
+        "ci": [
+          0.2114432465423357,
+          0.905533696050536
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 127.288,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.428217029351346,
+        "alpha": 6.070334676544116,
+        "beta": 8.105502014816173,
+        "events": 20,
+        "ci": [
+          0.19320114591543613,
+          0.6824012471264134
+        ]
+      },
+      "sup": {
+        "score": 0.8280587122056942,
+        "alpha": 9.631877518520215,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5758948688276972,
+          0.9763470361322562
+        ]
+      },
+      "log": {
+        "score": 0.5839286461466943,
+        "alpha": 3.5161310641357835,
+        "beta": 2.505377021378594,
+        "events": 4,
+        "ci": [
+          0.2104556675574749,
+          0.9055709795552256
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 130.338,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42842208193988285,
+        "alpha": 6.029425752076336,
+        "beta": 8.044138628114503,
+        "events": 20,
+        "ci": [
+          0.19263942516027432,
+          0.6834564818274145
+        ]
+      },
+      "sup": {
+        "score": 0.8269173511598076,
+        "alpha": 9.555173285143127,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5734586935306432,
+          0.9761682948332824
+        ]
+      },
+      "log": {
+        "score": 0.5833664074821601,
+        "alpha": 3.5008931792651845,
+        "beta": 2.500297726421728,
+        "events": 4,
+        "ci": [
+          0.20947430232998066,
+          0.9056075404828163
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 133.398,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4286280303640157,
+        "alpha": 5.988927983013234,
+        "beta": 7.98339197451985,
+        "events": 20,
+        "ci": [
+          0.192078663811181,
+          0.6845120963783715
+        ]
+      },
+      "sup": {
+        "score": 0.8257724374131754,
+        "alpha": 9.47923996814981,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5710201088521265,
+          0.9759886655299597
+        ]
+      },
+      "log": {
+        "score": 0.5828060572459522,
+        "alpha": 3.485808442853068,
+        "beta": 2.4952694809510225,
+        "events": 4,
+        "ci": [
+          0.20849915059361263,
+          0.9056433868854763
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 136.44,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4288348699313265,
+        "alpha": 5.948837237034809,
+        "beta": 7.923255855552212,
+        "events": 20,
+        "ci": [
+          0.1915188814535656,
+          0.6855680492277978
+        ]
+      },
+      "sup": {
+        "score": 0.8246240130351846,
+        "alpha": 9.404069819440265,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5685792550383579,
+          0.975808150739675
+        ]
+      },
+      "log": {
+        "score": 0.5822476143833262,
+        "alpha": 3.470875315679881,
+        "beta": 2.4902917718932933,
+        "events": 4,
+        "ci": [
+          0.20753021133962657,
+          0.9056785267939225
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 139.479,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42904259581738147,
+        "alpha": 5.90914942335297,
+        "beta": 7.863724135029453,
+        "events": 20,
+        "ci": [
+          0.19096009760505628,
+          0.686624298606211
+        ]
+      },
+      "sup": {
+        "score": 0.823472120712906,
+        "alpha": 9.329655168786815,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5661362730672459,
+          0.97562675309386
+        ]
+      },
+      "log": {
+        "score": 0.5816910975168303,
+        "alpha": 3.4560922739960067,
+        "beta": 2.485364091332002,
+        "events": 4,
+        "ci": [
+          0.2065674828252863,
+          0.9057129682162595
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 142.538,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4292512030654907,
+        "alpha": 5.869860492294113,
+        "beta": 7.804790738441168,
+        "events": 20,
+        "ci": [
+          0.19040233171216325,
+          0.687680802532457
+        ]
+      },
+      "sup": {
+        "score": 0.8223168037465157,
+        "alpha": 9.255988423051459,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5636913046178289,
+          0.9754444753386291
+        ]
+      },
+      "log": {
+        "score": 0.5811365249449456,
+        "alpha": 3.441457809366283,
+        "beta": 2.4804859364554277,
+        "events": 4,
+        "ci": [
+          0.20561096258251554,
+          0.9057467191368369
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 145.598,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.42946068658650466,
+        "alpha": 5.8309664348859105,
+        "beta": 7.746449652328863,
+        "events": 20,
+        "ci": [
+          0.1898456031469557,
+          0.6887375188201448
+        ]
+      },
+      "sup": {
+        "score": 0.821158106044502,
+        "alpha": 9.183062065411079,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5612444920392878,
+          0.9752613203353908
+        ]
+      },
+      "log": {
+        "score": 0.5805839146408306,
+        "alpha": 3.4269704285160865,
+        "beta": 2.475656809505362,
+        "events": 4,
+        "ci": [
+          0.2046606474266794,
+          0.905779787515127
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 148.618,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4296710411586444,
+        "alpha": 5.792463282448231,
+        "beta": 7.688694923672345,
+        "events": 20,
+        "ci": [
+          0.18928993120373483,
+          0.6897944050842058
+        ]
+      },
+      "sup": {
+        "score": 0.8199960721186543,
+        "alpha": 9.11086865459043,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5587959783195395,
+          0.9750772910614378
+        ]
+      },
+      "log": {
+        "score": 0.5800332842511724,
+        "alpha": 3.412628653178958,
+        "beta": 2.4708762177263193,
+        "events": 4,
+        "ci": [
+          0.20371653346549506,
+          0.905812181284622
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 151.679,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4298822614273705,
+        "alpha": 5.754347106188192,
+        "beta": 7.631520659282286,
+        "events": 20,
+        "ci": [
+          0.18873533509572166,
+          0.6908514187475581
+        ]
+      },
+      "sup": {
+        "score": 0.8188307470788357,
+        "alpha": 9.039400824102856,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5563459070534407,
+          0.9748923906105089
+        ]
+      },
+      "log": {
+        "score": 0.5794846510951426,
+        "alpha": 3.3984310199457646,
+        "beta": 2.466143673315255,
+        "events": 4,
+        "ci": [
+          0.20277861610805886,
+          0.9058439083517515
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 154.711,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43009434190528734,
+        "alpha": 5.716614016799266,
+        "beta": 7.574921025198898,
+        "events": 20,
+        "ci": [
+          0.1881818339517533,
+          0.6919085170478827
+        ]
+      },
+      "sup": {
+        "score": 0.8176621766275403,
+        "alpha": 8.968651281498623,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5538944224106039,
+          0.974706622193326
+        ]
+      },
+      "log": {
+        "score": 0.5789380321634582,
+        "alpha": 3.3843760801153784,
+        "beta": 2.461458693371793,
+        "events": 4,
+        "ci": [
+          0.20184689007399087,
+          0.9058749765948202
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 157.768,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43037844424576743,
+        "alpha": 5.66689249474297,
+        "beta": 7.500338742114454,
+        "events": 20,
+        "ci": [
+          0.18744556860146366,
+          0.6933180388625824
+        ]
+      },
+      "sup": {
+        "score": 0.8160991143649252,
+        "alpha": 8.875423427643065,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5506238278272821,
+          0.9744575865701464
+        ]
+      },
+      "log": {
+        "score": 0.5782123689090894,
+        "alpha": 3.36585565117373,
+        "beta": 2.45528521705791,
+        "events": 4,
+        "ci": [
+          0.20061420924360224,
+          0.905915389643563
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 160.829,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.430592509791946,
+        "alpha": 5.630038368480735,
+        "beta": 7.445057552721101,
+        "events": 20,
+        "ci": [
+          0.18689469626484334,
+          0.694375167362564
+        ]
+      },
+      "sup": {
+        "score": 0.814923152304939,
+        "alpha": 8.806321940901375,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5481696089489991,
+          0.9742698060454205
+        ]
+      },
+      "log": {
+        "score": 0.5776705140581465,
+        "alpha": 3.352128110293677,
+        "beta": 2.450709370097892,
+        "events": 4,
+        "ci": [
+          0.1996969052924098,
+          0.9059449511025837
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 163.859,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.430807416296027,
+        "alpha": 5.59355464484811,
+        "beta": 7.390331967272164,
+        "events": 20,
+        "ci": [
+          0.18634498200338773,
+          0.6954322367098928
+        ]
+      },
+      "sup": {
+        "score": 0.8137441013809766,
+        "alpha": 8.737914959090205,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5457144609897078,
+          0.9740811691080935
+        ]
+      },
+      "log": {
+        "score": 0.5771307276851426,
+        "alpha": 3.3385385381502557,
+        "beta": 2.4461795127167516,
+        "events": 4,
+        "ci": [
+          0.1987857702032782,
+          0.905973879782197
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 166.906,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43102315769473,
+        "alpha": 5.55743760111112,
+        "beta": 7.336156401666679,
+        "events": 20,
+        "ci": [
+          0.18579644454234723,
+          0.6964892034205281
+        ]
+      },
+      "sup": {
+        "score": 0.8125620097954623,
+        "alpha": 8.670195502083349,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5432585302289541,
+          0.9738916794813759
+        ]
+      },
+      "log": {
+        "score": 0.5765930253491545,
+        "alpha": 3.325085548087803,
+        "beta": 2.4416951826959346,
+        "events": 4,
+        "ci": [
+          0.1978807958162434,
+          0.9060021834270444
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 169.963,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43123972779205516,
+        "alpha": 5.521683551951147,
+        "beta": 7.28252532792672,
+        "events": 20,
+        "ci": [
+          0.1852491025051658,
+          0.6975460238631468
+        ]
+      },
+      "sup": {
+        "score": 0.8113769263108032,
+        "alpha": 8.6031566599084,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5408019633434731,
+          0.9737013410078728
+        ]
+      },
+      "log": {
+        "score": 0.5760574222775295,
+        "alpha": 3.3117677673872503,
+        "beta": 2.4372559224624166,
+        "events": 4,
+        "ci": [
+          0.19698197333229317,
+          0.9060298697483187
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 173.024,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43145712025943256,
+        "alpha": 5.486288849088897,
+        "beta": 7.229433273633345,
+        "events": 20,
+        "ci": [
+          0.1847029744102633,
+          0.6986026542665844
+        ]
+      },
+      "sup": {
+        "score": 0.8101889002425959,
+        "alpha": 8.53679159204168,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5383449073729054,
+          0.9735101576499443
+        ]
+      },
+      "log": {
+        "score": 0.5755239333655905,
+        "alpha": 3.2985838371260474,
+        "beta": 2.4328612790420157,
+        "events": 4,
+        "ci": [
+          0.19608929332309016,
+          0.9060569464228279
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 176.082,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43167532863591146,
+        "alpha": 5.451249880912124,
+        "beta": 7.176874821368186,
+        "events": 20,
+        "ci": [
+          0.18415807866783518,
+          0.6996590507273697
+        ]
+      },
+      "sup": {
+        "score": 0.8089979814526256,
+        "alpha": 8.47109352671023,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.535887509685234,
+          0.9733181334900396
+        ]
+      },
+      "log": {
+        "score": 0.5749925731764396,
+        "alpha": 3.2855324120395055,
+        "beta": 2.428510804013168,
+        "events": 4,
+        "ci": [
+          0.19520274574076363,
+          0.9060834210920843
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 179.108,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43189434632839074,
+        "alpha": 5.41656307210712,
+        "beta": 7.124844608160678,
+        "events": 20,
+        "ci": [
+          0.18361443357667628,
+          0.7007151692173519
+        ]
+      },
+      "sup": {
+        "score": 0.8078042203416563,
+        "alpha": 8.406055760200847,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5334299179419624,
+          0.9731252727309998
+        ]
+      },
+      "log": {
+        "score": 0.5744633559408592,
+        "alpha": 3.2726121603835265,
+        "beta": 2.4242040534611755,
+        "events": 4,
+        "ci": [
+          0.19432231992776333,
+          0.9061093013614125
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 182.158,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4321141666118893,
+        "alpha": 5.382224883293883,
+        "beta": 7.073337324940823,
+        "events": 20,
+        "ci": [
+          0.18307205732101856,
+          0.7017709655914244
+        ]
+      },
+      "sup": {
+        "score": 0.8066076678420163,
+        "alpha": 8.341671656176029,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5309722800630516,
+          0.9729315796963287
+        ]
+      },
+      "log": {
+        "score": 0.573936295557309,
+        "alpha": 3.2598217637987155,
+        "beta": 2.419940587932905,
+        "events": 4,
+        "ci": [
+          0.19344800462677542,
+          0.9061345947990767
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 185.214,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43233478262985786,
+        "alpha": 5.348231810664977,
+        "beta": 7.022347715997465,
+        "events": 20,
+        "ci": [
+          0.1825309679674016,
+          0.7028263955953311
+        ]
+      },
+      "sup": {
+        "score": 0.8054083754099784,
+        "alpha": 8.27793464499683,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5285147441916267,
+          0.9727370588304352
+        ]
+      },
+      "log": {
+        "score": 0.5734114055920193,
+        "alpha": 3.247159917175856,
+        "beta": 2.415719972391952,
+        "events": 4,
+        "ci": [
+          0.19257978799068554,
+          0.9061593089354314
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 188.26,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4325561873945327,
+        "alpha": 5.314580385628005,
+        "beta": 6.971870578442006,
+        "events": 20,
+        "ci": [
+          0.18199118346155457,
+          0.7038814148735655
+        ]
+      },
+      "sup": {
+        "score": 0.804206395017939,
+        "alpha": 8.214838223052507,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5260574586584781,
+          0.9725417146988431
+        ]
+      },
+      "log": {
+        "score": 0.5728886992791783,
+        "alpha": 3.234625328522741,
+        "beta": 2.411541776174247,
+        "events": 4,
+        "ci": [
+          0.19171765759259346,
+          0.9061834512620912
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 191.316,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4327783737873298,
+        "alpha": 5.281267174451678,
+        "beta": 6.921900761677515,
+        "events": 20,
+        "ci": [
+          0.18145272162531578,
+          0.704935978977347
+        ]
+      },
+      "sup": {
+        "score": 0.8030017791463961,
+        "alpha": 8.152375952096893,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5236005719463683,
+          0.9723455519883688
+        ]
+      },
+      "log": {
+        "score": 0.572368189521211,
+        "alpha": 3.2222167188323385,
+        "beta": 2.407405572944113,
+        "events": 4,
+        "ci": [
+          0.19086160043586659,
+          0.9062070292311215
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 194.355,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.433001334559282,
+        "alpha": 5.248288777915445,
+        "beta": 6.872433166873166,
+        "events": 20,
+        "ci": [
+          0.18091560015356634,
+          0.7059900433726871
+        ]
+      },
+      "sup": {
+        "score": 0.8017945807757296,
+        "alpha": 8.090541458591456,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5211442326541622,
+          0.9721485755072672
+        ]
+      },
+      "log": {
+        "score": 0.5718498888891533,
+        "alpha": 3.209932821952286,
+        "beta": 2.403310940650762,
+        "events": 4,
+        "ci": [
+          0.1900116029642301,
+          0.9062300502542504
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 197.391,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43322506233151825,
+        "alpha": 5.215641830962644,
+        "beta": 6.8234627464439646,
+        "events": 20,
+        "ci": [
+          0.1803798366112036,
+          0.7070435634485213
+        ]
+      },
+      "sup": {
+        "score": 0.8005848533777854,
+        "alpha": 8.029328433054955,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.518688589460808,
+          0.9719507901853439
+        ]
+      },
+      "log": {
+        "score": 0.571333809623113,
+        "alpha": 3.197772384455692,
+        "beta": 2.3992574614852304,
+        "events": 4,
+        "ci": [
+          0.18916765107188682,
+          0.906252521702102
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 200.45,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4334495495957842,
+        "alpha": 5.1833230023571355,
+        "beta": 6.774984503535702,
+        "events": 20,
+        "ci": [
+          0.17984544843013356,
+          0.7080964945249273
+        ]
+      },
+      "sup": {
+        "score": 0.7993726509072662,
+        "alpha": 7.9687306294196265,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.516233791089169,
+          0.9717522010740356
+        ]
+      },
+      "log": {
+        "score": 0.5708199636328225,
+        "alpha": 3.1857341655132405,
+        "beta": 2.395244721837747,
+        "events": 4,
+        "ci": [
+          0.1883297301136636,
+          0.9062744509034484
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 203.487,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.433674788715007,
+        "alpha": 5.151328994343391,
+        "beta": 6.726993491515086,
+        "events": 20,
+        "ci": [
+          0.17931245290629838,
+          0.7091487918614101
+        ]
+      },
+      "sup": {
+        "score": 0.7981580277929315,
+        "alpha": 7.908741864393856,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5137799862697414,
+          0.9715528133464564
+        ]
+      },
+      "log": {
+        "score": 0.5703083624982799,
+        "alpha": 3.173816936766578,
+        "beta": 2.3912723122555257,
+        "events": 4,
+        "ci": [
+          0.18749782491517636,
+          0.9062958451444847
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 206.549,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4339007719239014,
+        "alpha": 5.119656542309993,
+        "beta": 6.679484813464988,
+        "events": 20,
+        "ci": [
+          0.1787808671967338,
+          0.7102004106652569
+        ]
+      },
+      "sup": {
+        "score": 0.7969410389286096,
+        "alpha": 7.849356016831234,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5113273237042677,
+          0.9713526322974086
+        ]
+      },
+      "log": {
+        "score": 0.5697990174704753,
+        "alpha": 3.1620194822029752,
+        "beta": 2.3873398274009916,
+        "events": 4,
+        "ci": [
+          0.1866719197830113,
+          0.9063167116681228
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 209.589,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4341274913296197,
+        "alpha": 5.088302414456523,
+        "beta": 6.632453621684784,
+        "events": 20,
+        "ci": [
+          0.1782507083166605,
+          0.7112513060999572
+        ]
+      },
+      "sup": {
+        "score": 0.7957217396640217,
+        "alpha": 7.790567027105979,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5088759520292621,
+          0.971151663343363
+        ]
+      },
+      "log": {
+        "score": 0.5692919394722039,
+        "alpha": 3.1503405980312467,
+        "beta": 2.3834468660104156,
+        "events": 4,
+        "ci": [
+          0.18585199851491502,
+          0.9063370576733079
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 212.63,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43435493891244426,
+        "alpha": 5.0572634114637935,
+        "beta": 6.5858951171956885,
+        "events": 20,
+        "ci": [
+          0.1777219931366073,
+          0.7123014332936861
+        ]
+      },
+      "sup": {
+        "score": 0.7945001857954278,
+        "alpha": 7.73236889649461,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5064260197794757,
+          0.9709499120223997
+        ]
+      },
+      "log": {
+        "score": 0.5687871390989627,
+        "alpha": 3.1387790925589156,
+        "beta": 2.379593030852972,
+        "events": 4,
+        "ci": [
+          0.18503804440999005,
+          0.9063568903143531
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 215.693,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43458310652652316,
+        "alpha": 5.0265363661673925,
+        "beta": 6.5398045492510875,
+        "events": 20,
+        "ci": [
+          0.17719473837956984,
+          0.7133507473478493
+        ]
+      },
+      "sup": {
+        "score": 0.7932764335560879,
+        "alpha": 7.674755686563859,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5039776753513119,
+          0.9707473839941176
+        ]
+      },
+      "log": {
+        "score": 0.5682846266199302,
+        "alpha": 3.127333786070621,
+        "beta": 2.375777928690207,
+        "events": 4,
+        "ci": [
+          0.18423004027889078,
+          0.9063762167002967
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 218.737,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4348119859006497,
+        "alpha": 4.996118143234517,
+        "beta": 6.494177214851774,
+        "events": 20,
+        "ci": [
+          0.17666896061820658,
+          0.7143992033456805
+        ]
+      },
+      "sup": {
+        "score": 0.7920505396065506,
+        "alpha": 7.617721518564718,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.5015310669662136,
+          0.970544085039506
+        ]
+      },
+      "log": {
+        "score": 0.5676181860680837,
+        "alpha": 3.112252114566517,
+        "beta": 2.3707507048555057,
+        "events": 4,
+        "ci": [
+          0.18316192634805395,
+          0.9064012099081618
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 221.799,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43511825105279756,
+        "alpha": 4.956035542870652,
+        "beta": 6.434053314305977,
+        "events": 20,
+        "ci": [
+          0.1759702495089639,
+          0.7157957322711692
+        ]
+      },
+      "sup": {
+        "score": 0.7904127815034184,
+        "alpha": 7.542566642882472,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.49827187874864565,
+          0.9702718307667568
+        ]
+      },
+      "log": {
+        "score": 0.5671210501196454,
+        "alpha": 3.101073417638685,
+        "beta": 2.367024472546228,
+        "events": 4,
+        "ci": [
+          0.18236773597431516,
+          0.906419382419511
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 224.84,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4353487583366557,
+        "alpha": 4.926325888909214,
+        "beta": 6.38948883336382,
+        "events": 20,
+        "ci": [
+          0.1754479816549286,
+          0.716842011424063
+        ]
+      },
+      "sup": {
+        "score": 0.7891821129024776,
+        "alpha": 7.486861041704774,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.49582989629034446,
+          0.9700667561462648
+        ]
+      },
+      "log": {
+        "score": 0.5666262339534804,
+        "alpha": 3.0900070722751862,
+        "beta": 2.3633356907583956,
+        "events": 4,
+        "ci": [
+          0.18157943487966965,
+          0.9064370720377168
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 227.875,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43557994891541435,
+        "alpha": 4.896914832013239,
+        "beta": 6.345372248019858,
+        "events": 20,
+        "ci": [
+          0.1749272449177487,
+          0.717887282778271
+        ]
+      },
+      "sup": {
+        "score": 0.7879494944176028,
+        "alpha": 7.431715310024822,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4933901422128737,
+          0.9698609307437582
+        ]
+      },
+      "log": {
+        "score": 0.5661337464379935,
+        "alpha": 3.079051949285911,
+        "beta": 2.359683983095304,
+        "events": 4,
+        "ci": [
+          0.18079700387577313,
+          0.9064542856686852
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 230.92,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4358118139847215,
+        "alpha": 4.86779937113103,
+        "beta": 6.301699056696544,
+        "events": 20,
+        "ci": [
+          0.17440805518714247,
+          0.7189315014388609
+        ]
+      },
+      "sup": {
+        "score": 0.7867149844445268,
+        "alpha": 7.377123820870678,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4909527635565898,
+          0.9696543608639054
+        ]
+      },
+      "log": {
+        "score": 0.5656435961218318,
+        "alpha": 3.0682069308296827,
+        "beta": 2.3560689769432273,
+        "events": 4,
+        "ci": [
+          0.18002042334002072,
+          0.9064710301699572
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 233.965,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43604434461975744,
+        "alpha": 4.838976535372975,
+        "beta": 6.258464803059461,
+        "events": 20,
+        "ci": [
+          0.17389042818818967,
+          0.7199746225393919
+        ]
+      },
+      "sup": {
+        "score": 0.785478641751627,
+        "alpha": 7.323081003824325,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.488517906991923,
+          0.9694470529314765
+        ]
+      },
+      "log": {
+        "score": 0.5651557912353559,
+        "alpha": 3.057470910300193,
+        "beta": 2.3524903034333975,
+        "events": 4,
+        "ci": [
+          0.1792496732256369,
+          0.9064873123501946
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 237.01,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4362775317762878,
+        "alpha": 4.810443383708409,
+        "beta": 6.215665075562613,
+        "events": 20,
+        "ci": [
+          0.17337437947878231,
+          0.7210166012507873
+        ]
+      },
+      "sup": {
+        "score": 0.7842405254691722,
+        "alpha": 7.269581344453265,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.48608571878303275,
+          0.9692390134909845
+        ]
+      },
+      "log": {
+        "score": 0.5646703396921804,
+        "alpha": 3.0468427922130887,
+        "beta": 2.3489475974043628,
+        "events": 4,
+        "ci": [
+          0.17848473307173496,
+          0.9065031389686828
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 240.057,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43651136629176096,
+        "alpha": 4.782197004665515,
+        "beta": 6.173295506998271,
+        "events": 20,
+        "ci": [
+          0.17285992444711823,
+          0.7220573927902378
+        ]
+      },
+      "sup": {
+        "score": 0.7830006950784245,
+        "alpha": 7.2166193837478385,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4836563447515654,
+          0.9690302492062892
+        ]
+      },
+      "log": {
+        "score": 0.5641872490907871,
+        "alpha": 3.0363214920941894,
+        "beta": 2.34544049736473,
+        "events": 4,
+        "ci": [
+          0.17772558201333932,
+          0.9065185167348553
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 243.092,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4367458388864469,
+        "alpha": 4.754234516034241,
+        "beta": 6.13135177405136,
+        "events": 20,
+        "ci": [
+          0.1723470783092435,
+          0.7230969524301263
+        ]
+      },
+      "sup": {
+        "score": 0.7817592104005906,
+        "alpha": 7.1641897175641995,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4812299302405475,
+          0.9688207668601652
+        ]
+      },
+      "log": {
+        "score": 0.5637065267162045,
+        "alpha": 3.0259059363688268,
+        "beta": 2.3419686454562756,
+        "events": 4,
+        "ci": [
+          0.1769721987913664,
+          0.9065334523078374
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 246.134,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4369809401646205,
+        "alpha": 4.7265530645722045,
+        "beta": 6.089829596858306,
+        "events": 20,
+        "ci": [
+          0.17183585610663626,
+          0.724135235506981
+        ]
+      },
+      "sup": {
+        "score": 0.7805161315856338,
+        "alpha": 7.112286996072881,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.47880662007842845,
+          0.9686105733538288
+        ]
+      },
+      "log": {
+        "score": 0.5632281795417556,
+        "alpha": 3.0155950622523053,
+        "beta": 2.338531687417435,
+        "events": 4,
+        "ci": [
+          0.17622456176256335,
+          0.9065479522960089
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 249.171,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43721666061578673,
+        "alpha": 4.699149825713556,
+        "beta": 6.048724738570333,
+        "events": 20,
+        "ci": [
+          0.17132627270384065,
+          0.7251721974304424
+        ]
+      },
+      "sup": {
+        "score": 0.779271519100949,
+        "alpha": 7.060905923212916,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4763865585432915,
+          0.9683996757064302
+        ]
+      },
+      "log": {
+        "score": 0.5627522142308724,
+        "alpha": 3.0053878176414504,
+        "beta": 2.33512927254715,
+        "events": 4,
+        "ci": [
+          0.17548264890939885,
+          0.9065620232565856
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 252.213,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43745299061594856,
+        "alpha": 4.672022003280761,
+        "beta": 6.00803300492114,
+        "events": 20,
+        "ci": [
+          0.1708183427861522,
+          0.726207793692242
+        ]
+      },
+      "sup": {
+        "score": 0.7780254337199021,
+        "alpha": 7.010041256151424,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.47396988932725026,
+          0.9681880810545054
+        ]
+      },
+      "log": {
+        "score": 0.5622786371389717,
+        "alpha": 2.995283161007259,
+        "beta": 2.3317610536690863,
+        "events": 4,
+        "ci": [
+          0.1747464378499013,
+          0.9065756716952225
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 255.25,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4376899204289173,
+        "alpha": 4.645166829199285,
+        "beta": 5.9677502437989265,
+        "events": 20,
+        "ci": [
+          0.170312080857344,
+          0.7272419798751997
+        ]
+      },
+      "sup": {
+        "score": 0.7767779365102436,
+        "alpha": 6.959687804748657,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4715567555010559,
+          0.9679757966513918
+        ]
+      },
+      "log": {
+        "score": 0.5618074543153961,
+        "alpha": 2.9852800612886217,
+        "beta": 2.328426687096207,
+        "events": 4,
+        "ci": [
+          0.17401590584744547,
+          0.9065889040656314
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 258.287,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.437927440207665,
+        "alpha": 4.6185815632151455,
+        "beta": 5.927872344822717,
+        "events": 20,
+        "ci": [
+          0.16980750123745092,
+          0.7282747116622201
+        ]
+      },
+      "sup": {
+        "score": 0.7755290888223959,
+        "alpha": 6.909840431028395,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4691472994789301,
+          0.9677628298666021
+        ]
+      },
+      "log": {
+        "score": 0.561338671505414,
+        "alpha": 2.975377497787114,
+        "beta": 2.3251258325957047,
+        "events": 4,
+        "ci": [
+          0.17329102982047784,
+          0.9066017267692232
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 261.327,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43816553999571867,
+        "alpha": 4.592263492615299,
+        "beta": 5.888395238922947,
+        "events": 20,
+        "ci": [
+          0.16930461806060104,
+          0.7293059448452923
+        ]
+      },
+      "sup": {
+        "score": 0.7742789522776224,
+        "alpha": 6.860494048653684,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.46674166298363473,
+          0.9675491881851648
+        ]
+      },
+      "log": {
+        "score": 0.5608722941522795,
+        "alpha": 2.9655744600628493,
+        "beta": 2.321858153354283,
+        "events": 4,
+        "ci": [
+          0.1725717863521825,
+          0.9066141461547634
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 264.37,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43840420972859606,
+        "alpha": 4.5662099319508425,
+        "beta": 5.849314897926263,
+        "events": 20,
+        "ci": [
+          0.1688034452728996,
+          0.7303356353344899
+        ]
+      },
+      "sup": {
+        "score": 0.7730275887560816,
+        "alpha": 6.811643622407828,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4643399870118139,
+          0.967334879206921
+        ]
+      },
+      "log": {
+        "score": 0.560408327399349,
+        "alpha": 2.9558699478313715,
+        "beta": 2.3186233159437903,
+        "events": 4,
+        "ci": [
+          0.17185815170008445,
+          0.9066261685180486
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 267.405,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.438643439235283,
+        "alpha": 4.540418222762993,
+        "beta": 5.810627334144488,
+        "events": 20,
+        "ci": [
+          0.168303996630365,
+          0.7313637391669645
+        ]
+      },
+      "sup": {
+        "score": 0.7717750603847711,
+        "alpha": 6.76328416768061,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4619424117996125,
+          0.9671199106457862
+        ]
+      },
+      "log": {
+        "score": 0.5599467760922553,
+        "alpha": 2.946262970861592,
+        "beta": 2.315420990287197,
+        "events": 4,
+        "ci": [
+          0.1711501018055806,
+          0.9066378001016027
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 270.44,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4388832182397506,
+        "alpha": 4.514885733311825,
+        "beta": 5.772328599967738,
+        "events": 20,
+        "ci": [
+          0.1678062856969198,
+          0.7323902125159274
+        ]
+      },
+      "sup": {
+        "score": 0.7705214295253664,
+        "alpha": 6.715410749959671,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.45954907678858814,
+          0.966904290328972
+        ]
+      },
+      "log": {
+        "score": 0.5594876447811344,
+        "alpha": 2.936752548874744,
+        "beta": 2.3122508496249146,
+        "events": 4,
+        "ci": [
+          0.170447612303408,
+          0.9066490470943873
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 273.476,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43912353636251444,
+        "alpha": 4.489609858307733,
+        "beta": 5.734414787461598,
+        "events": 20,
+        "ci": [
+          0.16731032584243422,
+          0.7334150116996185
+        ]
+      },
+      "sup": {
+        "score": 0.7692667587619614,
+        "alpha": 6.668018484326997,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.45716012059195377,
+          0.9666880261961697
+        ]
+      },
+      "log": {
+        "score": 0.5590309377229055,
+        "alpha": 2.9273377114443604,
+        "beta": 2.3091125704814535,
+        "events": 4,
+        "ci": [
+          0.1697506585310305,
+          0.9066599156315351
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 276.522,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43936438312223236,
+        "alpha": 4.464588018645589,
+        "beta": 5.696882027968382,
+        "events": 20,
+        "ci": [
+          0.16681613024082487,
+          0.7344380931902588
+        ]
+      },
+      "sup": {
+        "score": 0.7680111108887108,
+        "alpha": 6.621102534960477,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4547756809611423,
+          0.9664711262986938
+        ]
+      },
+      "log": {
+        "score": 0.5585766588836024,
+        "alpha": 2.9180174978972495,
+        "beta": 2.306005832632416,
+        "events": 4,
+        "ci": [
+          0.16905921553795783,
+          0.9066704117940956
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 279.576,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4396057479373431,
+        "alpha": 4.4398176611415785,
+        "beta": 5.659726491712367,
+        "events": 20,
+        "ci": [
+          0.16632371186821082,
+          0.7354594136229742
+        ]
+      },
+      "sup": {
+        "score": 0.7667545488973865,
+        "alpha": 6.5746581146404575,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.45239589475273245,
+          0.9662535987985896
+        ]
+      },
+      "log": {
+        "score": 0.5581248119407537,
+        "alpha": 2.908790957215473,
+        "beta": 2.3029303190718244,
+        "events": 4,
+        "ci": [
+          0.16837325809498044,
+          0.9066805416088026
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 282.613,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.43984762012774364,
+        "alpha": 4.415296258272678,
+        "beta": 5.6229443874090155,
+        "events": 20,
+        "ci": [
+          0.16583308350112297,
+          0.7364789298047023
+        ]
+      },
+      "sup": {
+        "score": 0.7654971359648449,
+        "alpha": 6.528680484261268,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4500208978957334,
+          0.9660354519677006
+        ]
+      },
+      "log": {
+        "score": 0.5576754002858116,
+        "alpha": 2.8996571479393043,
+        "beta": 2.299885715979768,
+        "events": 4,
+        "ci": [
+          0.16769276070332761,
+          0.9066903110478572
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 285.647,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4400899889165056,
+        "alpha": 4.391021307918747,
+        "beta": 5.586531961878119,
+        "events": 20,
+        "ci": [
+          0.1653442577147734,
+          0.7374965987230584
+        ]
+      },
+      "sup": {
+        "score": 0.76423893544042,
+        "alpha": 6.483164952347648,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4476508253592708,
+          0.9658166941866972
+        ]
+      },
+      "log": {
+        "score": 0.5572284270266257,
+        "alpha": 2.8906151380711633,
+        "beta": 2.296871712690388,
+        "events": 4,
+        "ci": [
+          0.16701769760373908,
+          0.9066997260287286
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 288.686,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4403328434316292,
+        "alpha": 4.366990333107223,
+        "beta": 5.550485499660834,
+        "events": 20,
+        "ci": [
+          0.16485724688138054,
+          0.7385123775551741
+        ]
+      },
+      "sup": {
+        "score": 0.7629800108332372,
+        "alpha": 6.438106874576042,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4452858111206647,
+          0.9655973339440678
+        ]
+      },
+      "log": {
+        "score": 0.5567838949899621,
+        "alpha": 2.881664004980518,
+        "beta": 2.293888001660173,
+        "events": 4,
+        "ci": [
+          0.16634804278545473,
+          0.9067087924139707
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 291.736,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.440576172707836,
+        "alpha": 4.343200881760372,
+        "beta": 5.514801322640556,
+        "events": 20,
+        "ci": [
+          0.16437206316855313,
+          0.7395262236764919
+        ]
+      },
+      "sup": {
+        "score": 0.7617204257994621,
+        "alpha": 6.393501653300695,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4429259881339309,
+          0.9653773798350713
+        ]
+      },
+      "log": {
+        "score": 0.556194987429583,
+        "alpha": 2.8698689474169043,
+        "beta": 2.2899563158056346,
+        "events": 4,
+        "ci": [
+          0.16546353716641815,
+          0.9067203486974138
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 294.789,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44090133113668595,
+        "alpha": 4.311853124420448,
+        "beta": 5.467779686630672,
+        "events": 20,
+        "ci": [
+          0.16372801438320805,
+          0.7408749387826279
+        ]
+      },
+      "sup": {
+        "score": 0.7600400620302282,
+        "alpha": 6.334724608288338,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.43978786058466257,
+          0.9650831989513675
+        ]
+      },
+      "log": {
+        "score": 0.5557561610121299,
+        "alpha": 2.8611263240469365,
+        "beta": 2.2870421080156453,
+        "events": 4,
+        "ci": [
+          0.16480639917195267,
+          0.9067286241819916
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 297.814,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44114572503580524,
+        "alpha": 4.2886178299390085,
+        "beta": 5.432926744908512,
+        "events": 20,
+        "ci": [
+          0.16324714010927688,
+          0.7418841106626961
+        ]
+      },
+      "sup": {
+        "score": 0.758779184282689,
+        "alpha": 6.29115843113564,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.43744066158244443,
+          0.9648618931717434
+        ]
+      },
+      "log": {
+        "score": 0.5553197832429065,
+        "alpha": 2.8524715684685664,
+        "beta": 2.2841571894895223,
+        "events": 4,
+        "ci": [
+          0.16415458105346636,
+          0.9067365702141712
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 300.848,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4413905564951611,
+        "alpha": 4.26561606193204,
+        "beta": 5.3984240928980585,
+        "events": 20,
+        "ci": [
+          0.16276813201731333,
+          0.742891209294394
+        ]
+      },
+      "sup": {
+        "score": 0.7575178591927588,
+        "alpha": 6.248030116122572,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4350990892262335,
+          0.9646400229335155
+        ]
+      },
+      "log": {
+        "score": 0.5548858557607742,
+        "alpha": 2.8439037975659978,
+        "beta": 2.2813012658553324,
+        "events": 4,
+        "ci": [
+          0.16350805581204814,
+          0.906744192416834
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 303.887,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44163581416687236,
+        "alpha": 4.242845473340228,
+        "beta": 5.364268210010341,
+        "events": 20,
+        "ci": [
+          0.1622910013710488,
+          0.7438961930130303
+        ]
+      },
+      "sup": {
+        "score": 0.7562561509049797,
+        "alpha": 6.205335262512926,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.43276327168271633,
+          0.9644175972815863
+        ]
+      },
+      "log": {
+        "score": 0.5544543799376307,
+        "alpha": 2.8354221370991954,
+        "beta": 2.2784740456997317,
+        "events": 4,
+        "ci": [
+          0.16286679624369632,
+          0.9067514963572498
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 306.946,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44188148661995125,
+        "alpha": 4.220303740693399,
+        "beta": 5.330455611040097,
+        "events": 20,
+        "ci": [
+          0.1618157592219876,
+          0.7448990203983112
+        ]
+      },
+      "sup": {
+        "score": 0.7549941236419844,
+        "alpha": 6.163069513800122,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4304333359350362,
+          0.9641946253614033
+        ]
+      },
+      "log": {
+        "score": 0.5540253568811752,
+        "alpha": 2.827025721614678,
+        "beta": 2.275675240538226,
+        "events": 4,
+        "ci": [
+          0.16223077494771865,
+          0.9067584875469956
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 310.006,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44212756234232115,
+        "alpha": 4.197988563873424,
+        "beta": 5.296982845810135,
+        "events": 20,
+        "ci": [
+          0.16134241640817154,
+          0.7458996502827944
+        ]
+      },
+      "sup": {
+        "score": 0.7537318416914353,
+        "alpha": 6.121228557262668,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.42810940775431183,
+          0.9639711164176745
+        ]
+      },
+      "log": {
+        "score": 0.5535987874377044,
+        "alpha": 2.818713694357211,
+        "beta": 2.272904564785737,
+        "events": 4,
+        "ci": [
+          0.16159996433503576,
+          0.906765171441891
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 313.06,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4423740297428666,
+        "alpha": 4.17589766587953,
+        "beta": 5.263846498819295,
+        "events": 20,
+        "ci": [
+          0.16087098355300367,
+          0.7468980417602731
+        ]
+      },
+      "sup": {
+        "score": 0.7524693693929364,
+        "alpha": 6.079808123524119,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.42579161167169977,
+          0.9637470797930452
+        ]
+      },
+      "log": {
+        "score": 0.5531746721949412,
+        "alpha": 2.810485207182384,
+        "beta": 2.2701617357274615,
+        "events": 4,
+        "ci": [
+          0.16097433663638366,
+          0.9067715534419463
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 316.118,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44262087715351756,
+        "alpha": 4.154028792595955,
+        "beta": 5.231043188893933,
+        "events": 20,
+        "ci": [
+          0.1604014710641371,
+          0.7478941541940869
+        ]
+      },
+      "sup": {
+        "score": 0.751206771124922,
+        "alpha": 6.038803986117415,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4234800709509877,
+          0.9635225249267398
+        ]
+      },
+      "log": {
+        "score": 0.5527530114848924,
+        "alpha": 2.8023394204700667,
+        "beta": 2.2674464734900224,
+        "events": 4,
+        "ci": [
+          0.16035386391041384,
+          0.9067776388913287
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 319.159,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4428680928313627,
+        "alpha": 4.13237971256194,
+        "beta": 5.19856956884291,
+        "events": 20,
+        "ci": [
+          0.15993388913242068,
+          0.7488879472253565
+        ]
+      },
+      "sup": {
+        "score": 0.7499441112915277,
+        "alpha": 5.998211961053636,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.42117490756175324,
+          0.963297461353168
+        ]
+      },
+      "log": {
+        "score": 0.5523338053867348,
+        "alpha": 2.7942755030387367,
+        "beta": 2.264758501012912,
+        "events": 4,
+        "ci": [
+          0.15973851805168915,
+          0.9067834330783415
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 322.206,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44311566496079624,
+        "alpha": 4.1109482167440365,
+        "beta": 5.166422325116054,
+        "events": 20,
+        "ci": [
+          0.15946824773091206,
+          0.749879380781137
+        ]
+      },
+      "sup": {
+        "score": 0.7486814543094525,
+        "alpha": 5.958027906395067,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4188762421530925,
+          0.9630718987004931
+        ]
+      },
+      "log": {
+        "score": 0.5519170537297279,
+        "alpha": 2.7862926320606656,
+        "beta": 2.2620975440202216,
+        "events": 4,
+        "ci": [
+          0.15912827079858,
+          0.906788941235416
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 325.264,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4433635816556933,
+        "alpha": 4.089732118310701,
+        "beta": 5.134598177466051,
+        "events": 20,
+        "ci": [
+          0.1590045566139508,
+          0.7508684150824849
+        ]
+      },
+      "sup": {
+        "score": 0.7474188645948135,
+        "alpha": 5.918247721832563,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.41658419402793045,
+          0.9628458466891667
+        ]
+      },
+      "log": {
+        "score": 0.5515027560961533,
+        "alpha": 2.778389992977962,
+        "beta": 2.259463330992654,
+        "events": 4,
+        "ci": [
+          0.15852309374105095,
+          0.9067941685391208
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 328.311,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.443611830961615,
+        "alpha": 4.068729252409156,
+        "beta": 5.103093878613732,
+        "events": 20,
+        "ci": [
+          0.15854282531629316,
+          0.75185501065244
+        ]
+      },
+      "sup": {
+        "score": 0.7461564065500013,
+        "alpha": 5.878867348267165,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.41429888111792224,
+          0.9626193151304285
+        ]
+      },
+      "log": {
+        "score": 0.5510909118242758,
+        "alpha": 2.770566779419452,
+        "beta": 2.2568555931398175,
+        "events": 4,
+        "ci": [
+          0.15792295832834274,
+          0.9067991201101817
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 331.364,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44386040085804224,
+        "alpha": 4.047937475944487,
+        "beta": 5.07190621391673,
+        "events": 20,
+        "ci": [
+          0.15808306315231213,
+          0.7528391283239086
+        ]
+      },
+      "sup": {
+        "score": 0.7448941445505418,
+        "alpha": 5.8398827673959115,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.41202041995896543,
+          0.9623923139247703
+        ]
+      },
+      "log": {
+        "score": 0.5506815200113283,
+        "alpha": 2.7628221931184025,
+        "beta": 2.254274064372801,
+        "events": 4,
+        "ci": [
+          0.15732783587654814,
+          0.9068038010135182
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 334.42,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.444109279260637,
+        "alpha": 4.027354667360973,
+        "beta": 5.041032001041458,
+        "events": 20,
+        "ci": [
+          0.15762527921525804,
+          0.7538207292474584
+        ]
+      },
+      "sup": {
+        "score": 0.7436321429319697,
+        "alpha": 5.801290001301822,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4097489256673287,
+          0.9621648530603666
+        ]
+      },
+      "log": {
+        "score": 0.5502745795165167,
+        "alpha": 2.7551554438310633,
+        "beta": 2.2517184812770212,
+        "events": 4,
+        "ci": [
+          0.15673769757607925,
+          0.9068082162582898
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 337.477,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4443584540235299,
+        "alpha": 4.006978726425597,
+        "beta": 5.010468089638395,
+        "events": 20,
+        "ci": [
+          0.1571694823765828,
+          0.7547997748990056
+        ]
+      },
+      "sup": {
+        "score": 0.7423704659767183,
+        "alpha": 5.763085112047993,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.40748451191640256,
+          0.9619369426114714
+        ]
+      },
+      "log": {
+        "score": 0.5498700889640457,
+        "alpha": 2.7475657492560344,
+        "beta": 2.2491885830853446,
+        "events": 4,
+        "ci": [
+          0.15615251449902423,
+          0.9068123707979592
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 340.535,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4446079129416343,
+        "alpha": 3.9868075740137527,
+        "beta": 4.980211361020628,
+        "events": 20,
+        "ci": [
+          0.15671568128532742,
+          0.7557762270874042
+        ]
+      },
+      "sup": {
+        "score": 0.7411091779010339,
+        "alpha": 5.725264201275785,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4052272909140935,
+          0.9617085927367826
+        ]
+      },
+      "log": {
+        "score": 0.5494680467461598,
+        "alpha": 2.740052334954442,
+        "beta": 2.2466841116514806,
+        "events": 4,
+        "ci": [
+          0.1555722576063998,
+          0.9068162695303652
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 343.589,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44485764375298537,
+        "alpha": 3.966839151897085,
+        "beta": 4.950258727845627,
+        "events": 20,
+        "ci": [
+          0.15626388436757366,
+          0.7567500479619222
+        ]
+      },
+      "sup": {
+        "score": 0.7398483428419175,
+        "alpha": 5.687823409807033,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4029773733808609,
+          0.9614798136777716
+        ]
+      },
+      "log": {
+        "score": 0.549068451026205,
+        "alpha": 2.7326144342709138,
+        "beta": 2.244204811423638,
+        "events": 4,
+        "ci": [
+          0.15499689775528824,
+          0.9068199172978104
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 346.642,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44510763414110244,
+        "alpha": 3.9470714225334773,
+        "beta": 4.920607133800216,
+        "events": 20,
+        "ci": [
+          0.15581409982595462,
+          0.7577212000196156
+        ]
+      },
+      "sup": {
+        "score": 0.738588024844101,
+        "alpha": 5.650758917250268,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.4007348685284132,
+          0.9612506157569833
+        ]
+      },
+      "log": {
+        "score": 0.548671299741702,
+        "alpha": 2.725251288255353,
+        "beta": 2.241750429418451,
+        "events": 4,
+        "ci": [
+          0.15442640570586785,
+          0.9068233188871588
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 349.675,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4453578717373752,
+        "alpha": 3.9275023688591437,
+        "beta": 4.891253553288715,
+        "events": 20,
+        "ci": [
+          0.1553663356392322,
+          0.7586896461125794
+        ]
+      },
+      "sup": {
+        "score": 0.7373282878470643,
+        "alpha": 5.6140669416108935,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.398499884039064,
+          0.9610210093763021
+        ]
+      },
+      "log": {
+        "score": 0.5482765906074357,
+        "alpha": 2.7179621455854956,
+        "beta": 2.239320715195165,
+        "events": 4,
+        "ci": [
+          0.15386075212833067,
+          0.9068264790299492
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 352.716,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44560834412347133,
+        "alpha": 3.9081299940828087,
+        "beta": 4.862194991124212,
+        "events": 20,
+        "ci": [
+          0.1549205995619345,
+          0.7596553494550871
+        ]
+      },
+      "sup": {
+        "score": 0.7360691956720966,
+        "alpha": 5.577743738905264,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3962725260457658,
+          0.9607910050151884
+        ]
+      },
+      "log": {
+        "score": 0.5478843211185551,
+        "alpha": 2.710746262490246,
+        "beta": 2.236915420830082,
+        "events": 4,
+        "ci": [
+          0.15329990760969103,
+          0.906829402402515
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 355.758,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4459426509815167,
+        "alpha": 3.8826026923080668,
+        "beta": 4.8239040384621,
+        "events": 20,
+        "ci": [
+          0.15432945261152664,
+          0.7609386245229346
+        ]
+      },
+      "sup": {
+        "score": 0.7343915192233906,
+        "alpha": 5.529880048077624,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3933147593264874,
+          0.9604837317073462
+        ]
+      },
+      "log": {
+        "score": 0.5473650854029114,
+        "alpha": 2.701237772825432,
+        "beta": 2.233745924275144,
+        "events": 4,
+        "ci": [
+          0.15255954469681277,
+          0.9068329399028232
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 358.797,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4461936226559533,
+        "alpha": 3.86368158201552,
+        "beta": 4.795522373023279,
+        "events": 20,
+        "ci": [
+          0.15388847768436004,
+          0.7618977871455266
+        ]
+      },
+      "sup": {
+        "score": 0.7331341790668374,
+        "alpha": 5.4944029662790985,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.391105600383592,
+          0.9602528399009465
+        ]
+      },
+      "log": {
+        "score": 0.546978497468427,
+        "alpha": 2.6941899781446206,
+        "beta": 2.23139665938154,
+        "events": 4,
+        "ci": [
+          0.15200980651445822,
+          0.9068353286882118
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 361.83,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4464447873980094,
+        "alpha": 3.8449506384619054,
+        "beta": 4.767425957692858,
+        "events": 20,
+        "ci": [
+          0.15344955509221403,
+          0.7628540871034502
+        ]
+      },
+      "sup": {
+        "score": 0.7318776954513573,
+        "alpha": 5.459282447116071,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.38890441028090805,
+          0.9600215855826553
+        ]
+      },
+      "log": {
+        "score": 0.54659433928361,
+        "alpha": 2.6872130173689235,
+        "beta": 2.229071005789641,
+        "events": 4,
+        "ci": [
+          0.15146477883212045,
+          0.906837495894274
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 364.884,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4466961326022138,
+        "alpha": 3.8264079503752093,
+        "beta": 4.739611925562813,
+        "events": 20,
+        "ci": [
+          0.15301269161528724,
+          0.7638074892598739
+        ]
+      },
+      "sup": {
+        "score": 0.7306221315379303,
+        "alpha": 5.424514906953516,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3867112882234557,
+          0.9597899795469784
+        ]
+      },
+      "log": {
+        "score": 0.5462126074279434,
+        "alpha": 2.680306178581728,
+        "beta": 2.2267687261939093,
+        "events": 4,
+        "ci": [
+          0.15092443195231625,
+          0.9068394459598246
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 367.926,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44694764562654793,
+        "alpha": 3.8080516256926678,
+        "beta": 4.712077438539001,
+        "events": 20,
+        "ci": [
+          0.1525778938086655,
+          0.7647579588760947
+        ]
+      },
+      "sup": {
+        "score": 0.7293675503013382,
+        "alpha": 5.390096798173751,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3845263317720313,
+          0.9595580326560897
+        ]
+      },
+      "log": {
+        "score": 0.5458332982779738,
+        "alpha": 2.6734687570215447,
+        "beta": 2.2244895856738482,
+        "events": 4,
+        "ci": [
+          0.1503887361288072,
+          0.9068411832693191
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 370.962,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44719931379497246,
+        "alpha": 3.789879791367705,
+        "beta": 4.684819687051557,
+        "events": 20,
+        "ci": [
+          0.15214516800235744,
+          0.7657054616178518
+        ]
+      },
+      "sup": {
+        "score": 0.728114014517641,
+        "alpha": 5.356024608814446,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.38234963682765566,
+          0.9593257558378829
+        ]
+      },
+      "log": {
+        "score": 0.5454564080104624,
+        "alpha": 2.6667000550100934,
+        "beta": 2.222233351670031,
+        "events": 4,
+        "ci": [
+          0.14985766157269698,
+          0.9068427121530458
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 373.999,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4474511243999651,
+        "alpha": 3.7718905931788145,
+        "beta": 4.65783588976822,
+        "events": 20,
+        "ci": [
+          0.15171452030138505,
+          0.7666499635615067
+        ]
+      },
+      "sup": {
+        "score": 0.7268615867517402,
+        "alpha": 5.322294862210276,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3801812976167305,
+          0.9590931600839987
+        ]
+      },
+      "log": {
+        "score": 0.5450819326055389,
+        "alpha": 2.659999381881114,
+        "beta": 2.2199997939603713,
+        "events": 4,
+        "ci": [
+          0.14933117845842242,
+          0.9068440368873263
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 377.04,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44770306470507454,
+        "alpha": 3.7540821955403514,
+        "beta": 4.631123293310527,
+        "events": 20,
+        "ci": [
+          0.1512859565859337,
+          0.7675914312000836
+        ]
+      },
+      "sup": {
+        "score": 0.7256103293450299,
+        "alpha": 5.288904116638157,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.378021406676912,
+          0.9588602564478275
+        ]
+      },
+      "log": {
+        "score": 0.5447098678498592,
+        "alpha": 2.6533660539098918,
+        "beta": 2.2177886846366306,
+        "events": 4,
+        "ci": [
+          0.14880925692962998,
+          0.9068451616947268
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 380.097,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4479551219474857,
+        "alpha": 3.736452781315238,
+        "beta": 4.604679171972856,
+        "events": 20,
+        "ci": [
+          0.15085948251156717,
+          0.7685298314491564
+        ]
+      },
+      "sup": {
+        "score": 0.7243603044031454,
+        "alpha": 5.25584896496607,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.37587005484371727,
+          0.9586270560424837
+        ]
+      },
+      "log": {
+        "score": 0.5443402093397618,
+        "alpha": 2.6467993942434918,
+        "beta": 2.215599798081164,
+        "events": 4,
+        "ci": [
+          0.1482918671049403,
+          0.9068460907442812
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 383.142,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.448207283340596,
+        "alpha": 3.719000551629544,
+        "beta": 4.578500827444316,
+        "events": 20,
+        "ci": [
+          0.15043510350949763,
+          0.7694651316525962
+        ]
+      },
+      "sup": {
+        "score": 0.7231115737838114,
+        "alpha": 5.223126034305394,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.37372733123784274,
+          0.9583935700387591
+        ]
+      },
+      "log": {
+        "score": 0.5439729524844258,
+        "alpha": 2.6402987328316936,
+        "beta": 2.2134329109438977,
+        "events": 4,
+        "ci": [
+          0.14777897908360682,
+          0.9068468281517181
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 386.18,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4484595360766034,
+        "alpha": 3.701723725688933,
+        "beta": 4.552585588533399,
+        "events": 20,
+        "ci": [
+          0.15001282478691852,
+          0.7703972995881612
+        ]
+      },
+      "sup": {
+        "score": 0.7218641990847955,
+        "alpha": 5.190731985666748,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.37159332325322114,
+          0.9581598096630508
+        ]
+      },
+      "log": {
+        "score": 0.5436080925090272,
+        "alpha": 2.6338634063586217,
+        "beta": 2.2112878021195406,
+        "events": 4,
+        "ci": [
+          0.14727056295105645,
+          0.906847377979701
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 389.221,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44871186732910145,
+        "alpha": 3.684620540596953,
+        "beta": 4.526930810895429,
+        "events": 20,
+        "ci": [
+          0.14959265132739147,
+          0.7713263034729425
+        ]
+      },
+      "sup": {
+        "score": 0.7206182416319723,
+        "alpha": 5.158663513619286,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.36946811654579603,
+          0.9579257861952686
+        ]
+      },
+      "log": {
+        "score": 0.5432456244578929,
+        "alpha": 2.62749275817506,
+        "beta": 2.20916425272502,
+        "events": 4,
+        "ci": [
+          0.14676658878432824,
+          0.9068477442380765
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 392.255,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44896426425568453,
+        "alpha": 3.667689251175154,
+        "beta": 4.50153387676273,
+        "events": 20,
+        "ci": [
+          0.14917458789129667,
+          0.7722521119686472
+        ]
+      },
+      "sup": {
+        "score": 0.7193737624675024,
+        "alpha": 5.126917345953412,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3673517950230373,
+          0.9576915109667168
+        ]
+      },
+      "log": {
+        "score": 0.5428855431976517,
+        "alpha": 2.621186138231449,
+        "beta": 2.2070620460771497,
+        "events": 4,
+        "ci": [
+          0.14626702665739633,
+          0.9068479308841277
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 395.304,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4492167140005587,
+        "alpha": 3.6509281297850142,
+        "beta": 4.476392194677521,
+        "events": 20,
+        "ci": [
+          0.14875863901633746,
+          0.7731746941867288
+        ]
+      },
+      "sup": {
+        "score": 0.7181308223381317,
+        "alpha": 5.0954902433469,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3652444408341783,
+          0.9574569953579601
+        ]
+      },
+      "log": {
+        "score": 0.5425278434203801,
+        "alpha": 2.614942903011559,
+        "beta": 2.2049809676705197,
+        "events": 4,
+        "ci": [
+          0.14577184664638587,
+          0.9068479418228419
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 398.351,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44946920369715854,
+        "alpha": 3.634335466151651,
+        "beta": 4.451503199227476,
+        "events": 20,
+        "ci": [
+          0.1483448090181011,
+          0.7740940196933612
+        ]
+      },
+      "sup": {
+        "score": 0.7168894816836148,
+        "alpha": 5.064378999034345,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.36314613436118737,
+          0.9572222507966646
+        ]
+      },
+      "log": {
+        "score": 0.5421725196467438,
+        "alpha": 2.6087624154668205,
+        "beta": 2.202920805155607,
+        "events": 4,
+        "ci": [
+          0.14528101883468097,
+          0.9068477809071798
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 401.407,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.44972172047076897,
+        "alpha": 3.6179095671893133,
+        "beta": 4.426864350783969,
+        "events": 20,
+        "ci": [
+          0.1479331019906801,
+          0.775010058514245
+        ]
+      },
+      "sup": {
+        "score": 0.7156498006252668,
+        "alpha": 5.033580438479961,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3610569542104676,
+          0.9569872887554225
+        ]
+      },
+      "log": {
+        "score": 0.5418195662291325,
+        "alpha": 2.6026440449513277,
+        "beta": 2.2008813483171092,
+        "events": 4,
+        "ci": [
+          0.14479451331792503,
+          0.906847451938356
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 404.443,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4499742514411504,
+        "alpha": 3.601648756828618,
+        "beta": 4.402473135242927,
+        "events": 20,
+        "ci": [
+          0.14752352180734474,
+          0.7759227811392582
+        ]
+      },
+      "sup": {
+        "score": 0.7144118389546507,
+        "alpha": 5.003091419053657,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.3589769772052862,
+          0.9567521207495573
+        ]
+      },
+      "log": {
+        "score": 0.5414689773547868,
+        "alpha": 2.596587167157484,
+        "beta": 2.1988623890524948,
+        "events": 4,
+        "ci": [
+          0.14431230020891062,
+          0.9068469586661272
+        ]
+      },
+      "mfr_eligible": false
+    },
+    {
+      "t_s": 407.478,
+      "label": "inactive",
+      "phase": "D_inactive",
+      "mfr": {
+        "score": 0.4502267837251665,
+        "alpha": 3.5855513758455273,
+        "beta": 4.378327063768291,
+        "events": 20,
+        "ci": [
+          0.1471160721212726,
+          0.7768321585269409
+        ]
+      },
+      "sup": {
+        "score": 0.7131756561223997,
+        "alpha": 4.972908829710363,
+        "beta": 2,
+        "events": 15,
+        "ci": [
+          0.35690627837893174,
+          0.956516758334911
+        ]
+      },
+      "log": {
+        "score": 0.5411207470489181,
+        "alpha": 2.590591164052301,
+        "beta": 2.196863721350767,
+        "events": 4,
+        "ci": [
+          0.14383434964236796,
+          0.9068463047890842
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 407.917,
+      "label": "life-mv0b0wdd-P11 delivered",
+      "phase": "E_resumed",
+      "mfr": {
+        "score": 0.4632770552956292,
+        "alpha": 9.646821273893945,
+        "beta": 11.176185528672733,
+        "events": 22,
+        "ci": [
+          0.2597592745848134,
+          0.6734810337305333
+        ]
+      },
+      "sup": {
+        "score": 0.8826528054518378,
+        "alpha": 15.04344111251121,
+        "beta": 2,
+        "events": 17,
+        "ci": [
+          0.6983836477688725,
+          0.9845294650082994
+        ]
+      },
+      "log": {
+        "score": 0.6468666272209067,
+        "alpha": 5.069044967649698,
+        "beta": 2.7672612419124243,
+        "events": 5,
+        "ci": [
+          0.3081488918229356,
+          0.9154825497432504
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 408.321,
+      "label": "life-mv0b0wdd-P12 delivered",
+      "phase": "E_resumed",
+      "mfr": {
+        "score": 0.5,
+        "alpha": 11.207134902949091,
+        "beta": 11.207134902949091,
+        "events": 24,
+        "ci": [
+          0.29956089320969626,
+          0.7004391067903035
+        ]
+      },
+      "sup": {
+        "score": 0.8923455743882263,
+        "alpha": 16.57796359633606,
+        "beta": 2,
+        "events": 19,
+        "ci": [
+          0.7213380549534238,
+          0.9859110556405732
+        ]
+      },
+      "log": {
+        "score": 0.6783588601449101,
+        "alpha": 5.836306209562123,
+        "beta": 2.7672612419124243,
+        "events": 6,
+        "ci": [
+          0.3542705995402916,
+          0.924901042020221
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 408.725,
+      "label": "life-mv0b0wdd-P13 delivered",
+      "phase": "E_resumed",
+      "mfr": {
+        "score": 0.5320375755332628,
+        "alpha": 12.741657386773939,
+        "beta": 11.207134902949091,
+        "events": 26,
+        "ci": [
+          0.33559455364063073,
+          0.723407968907781
+        ]
+      },
+      "sup": {
+        "score": 0.9005592848129892,
+        "alpha": 18.11248608016091,
+        "beta": 2,
+        "events": 21,
+        "ci": [
+          0.7410711707092135,
+          0.9870660260947077
+        ]
+      },
+      "log": {
+        "score": 0.7046940742961942,
+        "alpha": 6.6035674514745475,
+        "beta": 2.7672612419124243,
+        "events": 7,
+        "ci": [
+          0.39528054172309557,
+          0.9324203795882489
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 409.166,
+      "label": "life-mv0b0wdd-P14 delivered",
+      "phase": "E_resumed",
+      "mfr": {
+        "score": 0.5602167534899231,
+        "alpha": 14.276179870598787,
+        "beta": 11.207134902949091,
+        "events": 28,
+        "ci": [
+          0.3684245015343637,
+          0.7430496779418958
+        ]
+      },
+      "sup": {
+        "score": 0.9076084811400957,
+        "alpha": 19.64700856398576,
+        "beta": 2,
+        "events": 23,
+        "ci": [
+          0.758211507436678,
+          0.9880459250142455
+        ]
+      },
+      "log": {
+        "score": 0.7270431353861627,
+        "alpha": 7.370828693386972,
+        "beta": 2.7672612419124243,
+        "events": 8,
+        "ci": [
+          0.431808955598723,
+          0.9385648095719377
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 409.412,
+      "label": "dispute overturned",
+      "phase": "F_dispute",
+      "mfr": {
+        "score": 0.5776075801230124,
+        "alpha": 14.276179870598787,
+        "beta": 10.439873661036668,
+        "events": 27,
+        "ci": [
+          0.38257930396091155,
+          0.7607324294510995
+        ]
+      },
+      "sup": {
+        "score": 0.9076084811400957,
+        "alpha": 19.64700856398576,
+        "beta": 2,
+        "events": 23,
+        "ci": [
+          0.758211507436678,
+          0.9880459250142455
+        ]
+      },
+      "log": {
+        "score": 0.7270431353861627,
+        "alpha": 7.370828693386972,
+        "beta": 2.7672612419124243,
+        "events": 8,
+        "ci": [
+          0.431808955598723,
+          0.9385648095719377
+        ]
+      },
+      "mfr_eligible": true
+    },
+    {
+      "t_s": 409.609,
+      "label": "dispute upheld",
+      "phase": "F_dispute",
+      "mfr": {
+        "score": 0.5776075801230124,
+        "alpha": 14.276179870598787,
+        "beta": 10.439873661036668,
+        "events": 27,
+        "ci": [
+          0.38257930396091155,
+          0.7607324294510995
+        ]
+      },
+      "sup": {
+        "score": 0.9076084811400957,
+        "alpha": 19.64700856398576,
+        "beta": 2,
+        "events": 23,
+        "ci": [
+          0.758211507436678,
+          0.9880459250142455
+        ]
+      },
+      "log": {
+        "score": 0.7270431353861627,
+        "alpha": 7.370828693386972,
+        "beta": 2.7672612419124243,
+        "events": 8,
+        "ci": [
+          0.431808955598723,
+          0.9385648095719377
+        ]
+      },
+      "mfr_eligible": true
+    }
+  ],
+  "ledger_walk": [
+    {
+      "id": "life-mv0b0wdd-P00",
+      "phase": "A_good",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P01",
+      "phase": "A_good",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P02",
+      "phase": "A_good",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P03",
+      "phase": "A_good",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P04",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P05",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P06",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P07",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P08",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P09",
+      "phase": "B_degraded",
+      "authorized": true,
+      "stage": "INSPECTION_FAILED",
+      "events": [],
+      "links": 3
+    },
+    {
+      "id": "life-mv0b0wdd-P10",
+      "phase": "B_degraded",
+      "authorized": false,
+      "stage": "MATERIAL_CERTIFIED",
+      "events": [
+        "MATERIAL_CERTIFICATION"
+      ],
+      "links": 1
+    },
+    {
+      "id": "life-mv0b0wdd-P11",
+      "phase": "E_resumed",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P12",
+      "phase": "E_resumed",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P13",
+      "phase": "E_resumed",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P14",
+      "phase": "E_resumed",
+      "authorized": true,
+      "stage": "DELIVERY",
+      "events": [],
+      "links": 5
+    },
+    {
+      "id": "life-mv0b0wdd-P15",
+      "phase": "G_after_disputes",
+      "authorized": true,
+      "stage": "PRINT_COMPLETE",
+      "events": [],
+      "links": 2
+    }
+  ],
+  "consistency": {
+    "committed_bridge_submissions": 61,
+    "outcome_events_on_ledger": 1,
+    "link_entries_on_ledger": 61,
+    "authorizations_committed": 15,
+    "authorizations_refused": 1,
+    "unexpected_failures": 0
+  },
+  "transactions": [
+    {
+      "t_s": 0.159,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "UpdateConfig",
+      "args": [
+        "{\"minStakeRequired\":10000,\"disputeCost\":100,\"slashPercentage\":0.1,\"decayRate\":0.98,\"decayPeriod\":6,\"initialAlpha\":2,\"initialBeta\":2,\"minRaterWeight\":0.1,\"maxRaterWeight\":5,\"validDimensions\":{\"compliance\":true,\"delivery\":true,\"quality\":true,\"warranty\":true},\"metaDimensions\":{\"compliance\":\"rating_compliance\",\"delivery\":\"rating_delivery\",\"quality\":\"rating_quality\",\"warranty\":\"rating_warranty\"},\"authorizationEventTypes\":{\"PART_RELEASE\":true,\"PRINT_JOB_START\":true},\"enforceMappingPolicy\":true,\"version\":3,\"lastUpdated\":1791509282}"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.23,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "SetMappingEnforcement",
+      "args": [
+        "true"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.705,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.761,
+      "phase": "setup",
+      "who": "Org1MSP/user1",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.827,
+      "phase": "setup",
+      "who": "Org2MSP/org2admin",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.891,
+      "phase": "setup",
+      "who": "Org2MSP/user1",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 0.954,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "mfrA-mv0b0wdd",
+        "manufacturer"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.015,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "custX-mv0b0wdd",
+        "customer"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.076,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "regX-mv0b0wdd",
+        "regulator"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.136,
+      "phase": "setup",
+      "who": "Org2MSP/org2admin",
+      "fn": "RegisterActor",
+      "args": [
+        "supA-mv0b0wdd",
+        "supplier"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.194,
+      "phase": "setup",
+      "who": "Org2MSP/org2admin",
+      "fn": "RegisterActor",
+      "args": [
+        "labB-mv0b0wdd",
+        "inspector"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.255,
+      "phase": "setup",
+      "who": "Org2MSP/org2admin",
+      "fn": "RegisterActor",
+      "args": [
+        "logA-mv0b0wdd",
+        "logistics"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.317,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "AddArbitrator",
+      "args": [
+        "Org1MSP/user1"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.374,
+      "phase": "setup",
+      "who": "Org1MSP/org1admin",
+      "fn": "SetReputationGate",
+      "args": [
+        "PRINT_JOB_START",
+        "quality",
+        "0.45",
+        "0",
+        "0",
+        "true"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 1.488,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P00-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:d9db4a2a0b8a9ebe0edd4554a60145e3",
+      "error": null
+    },
+    {
+      "t_s": 1.553,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P00-auth"
+      ],
+      "ok": true,
+      "result": "0c766da640e865b938b63dfe70a4c330b59a16c11354982e37e02c8f7b187777",
+      "error": null
+    },
+    {
+      "t_s": 1.625,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P00-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:276d2a097b15465ef554a27a65431f4d",
+      "error": null
+    },
+    {
+      "t_s": 1.724,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P00-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:749401b5b14491706f3fcf97ecc498da",
+      "error": null
+    },
+    {
+      "t_s": 1.811,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P00-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:98462f18a895c6b17ee8b299bf68a2a4",
+      "error": null
+    },
+    {
+      "t_s": 1.89,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P00",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P00-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:79e21b624cfe3262d99744955b87dc55",
+      "error": null
+    },
+    {
+      "t_s": 2.022,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P01-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:7efd1cfeb3a9941d090a9102fb58ebb7",
+      "error": null
+    },
+    {
+      "t_s": 2.096,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P01-auth"
+      ],
+      "ok": true,
+      "result": "da768f8d656113a6fd03a0d63b78c37dc4a2ee2b9d1c02f25742dc9144b8efa9",
+      "error": null
+    },
+    {
+      "t_s": 2.172,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P01-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:2515e6a5aa149943a7bfb899db98f64f",
+      "error": null
+    },
+    {
+      "t_s": 2.248,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P01-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:92b963616285cbe0ef7891766ec18c9f",
+      "error": null
+    },
+    {
+      "t_s": 2.327,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P01-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:a716f9b401d7f73a08724c07fb4353e0",
+      "error": null
+    },
+    {
+      "t_s": 2.406,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P01",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P01-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:8afd4bb9b1bcab5777df80510d1d96b1",
+      "error": null
+    },
+    {
+      "t_s": 2.51,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P02-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:9745ed2d0a9f2e43a3189de8e0608da1",
+      "error": null
+    },
+    {
+      "t_s": 2.575,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P02-auth"
+      ],
+      "ok": true,
+      "result": "b19dabd254e123c0fbc84a5302c79942eacfb88ebfa86cc05189e20243234ed0",
+      "error": null
+    },
+    {
+      "t_s": 2.65,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P02-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:9693163b0e1f475b41668968bc681c65",
+      "error": null
+    },
+    {
+      "t_s": 2.737,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P02-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:689d0bc24343285219be9ed7a54b6940",
+      "error": null
+    },
+    {
+      "t_s": 2.801,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P02-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:7147c74f7c2f60506f95fa3cf18dd4ba",
+      "error": null
+    },
+    {
+      "t_s": 2.866,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P02",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P02-dl",
+        "logA-mv0b0wdd",
+        "0",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:22e0ebd1d811c48e4090f093e1ffddad",
+      "error": null
+    },
+    {
+      "t_s": 2.951,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P03-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:a7a744455470d6a522b6dd0eac175612",
+      "error": null
+    },
+    {
+      "t_s": 3.008,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P03-auth"
+      ],
+      "ok": true,
+      "result": "f4c262112252b4409e6fc2c26f34147c22aa767baf5a2e1f829b086a37c71968",
+      "error": null
+    },
+    {
+      "t_s": 3.082,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P03-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:a5cff5d47fd92c8b736b7a9f8a69e3bf",
+      "error": null
+    },
+    {
+      "t_s": 3.157,
+      "phase": "A_good",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P03-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:5bc087df2ca40fc1083b1c97c2d97f02",
+      "error": null
+    },
+    {
+      "t_s": 3.221,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P03-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:073e93811827094debf962aa07fd21a3",
+      "error": null
+    },
+    {
+      "t_s": 3.293,
+      "phase": "A_good",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P03",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P03-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:e6c91763f3aab48b64550f5056960fdc",
+      "error": null
+    },
+    {
+      "t_s": 3.403,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P04",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P04-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:1b1ef844b1c40c257b07825469278b06",
+      "error": null
+    },
+    {
+      "t_s": 3.462,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P04",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P04-auth"
+      ],
+      "ok": true,
+      "result": "5961f6de7f1f02f4cfe70b5f03505b19eb3bb364542237d96342c8159ac082df",
+      "error": null
+    },
+    {
+      "t_s": 3.531,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P04",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P04-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:5bdf5c5b02c5786a0ceeb08522bdd4e6",
+      "error": null
+    },
+    {
+      "t_s": 3.597,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P05",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P05-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:728adac5e6e7cca797ddcd704e8f6584",
+      "error": null
+    },
+    {
+      "t_s": 3.659,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P05",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P05-auth"
+      ],
+      "ok": true,
+      "result": "022f2402e560a7236a75e1194f1229b1f7266cb972f92a2049bb987b026cc576",
+      "error": null
+    },
+    {
+      "t_s": 3.732,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P05",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P05-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:be25f53a522de3d4a959105570e41b9a",
+      "error": null
+    },
+    {
+      "t_s": 3.806,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P04",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P04-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:699acf427dbae351464f945af81a5874",
+      "error": null
+    },
+    {
+      "t_s": 3.921,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P05",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P05-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:8b7dd310408e9bd09844c53b22832c80",
+      "error": null
+    },
+    {
+      "t_s": 4.023,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P06",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P06-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:c38faf960bfeeae63879158fe1df3e04",
+      "error": null
+    },
+    {
+      "t_s": 4.084,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P06",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P06-auth"
+      ],
+      "ok": true,
+      "result": "83eb6aa118193f1bb6b6bbbfbd1eea7710b79dbf4bd6811ad35ceb1fb5902472",
+      "error": null
+    },
+    {
+      "t_s": 4.16,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P06",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P06-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:1273731e2456c0627d8535cfba013f84",
+      "error": null
+    },
+    {
+      "t_s": 4.231,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P07",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P07-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:bb29d865bb911b2c20943b8547a2a73d",
+      "error": null
+    },
+    {
+      "t_s": 4.291,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P07",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P07-auth"
+      ],
+      "ok": true,
+      "result": "e51290fdc652d8df97e70130727831604f91f0fbaea89bb1e88fbdfd9ba78db9",
+      "error": null
+    },
+    {
+      "t_s": 4.363,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P07",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P07-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:90ef52f057521cfdd70b3c3adb207bd0",
+      "error": null
+    },
+    {
+      "t_s": 4.445,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P06",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P06-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:c1c5595823fe5c39348ee14977c33627",
+      "error": null
+    },
+    {
+      "t_s": 4.558,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P07",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P07-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:87c0c8de32975f191abd6551703e2878",
+      "error": null
+    },
+    {
+      "t_s": 4.675,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P08",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P08-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:685419d0a6cf8e57de35f794dde84c2b",
+      "error": null
+    },
+    {
+      "t_s": 4.747,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P08",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P08-auth"
+      ],
+      "ok": true,
+      "result": "3453efd459113810ac89ca0d22411879a0d96bc812bb056e1590648c30170cc9",
+      "error": null
+    },
+    {
+      "t_s": 4.832,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P08",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P08-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:9d8b010900a8dd29b47c290562bf137c",
+      "error": null
+    },
+    {
+      "t_s": 4.918,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P09",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P09-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:c8ae60fbfdaeda82d49f95d87400116c",
+      "error": null
+    },
+    {
+      "t_s": 4.988,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P09",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P09-auth"
+      ],
+      "ok": true,
+      "result": "1908362aeabac2f54b4a5bf7d50dc6b83baf516bbd9fd376f814f386d73467d2",
+      "error": null
+    },
+    {
+      "t_s": 5.061,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P09",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P09-pj",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:44a36674bb0695ffba9e300893a4aa45",
+      "error": null
+    },
+    {
+      "t_s": 5.16,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P08",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P08-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:225568355fd465a92c940afc01d3d0ab",
+      "error": null
+    },
+    {
+      "t_s": 5.303,
+      "phase": "B_degraded",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P09",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P09-in",
+        "mfrA-mv0b0wdd",
+        "0",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:2c7a85226b3c85d3995f08fe7e60730d",
+      "error": null
+    },
+    {
+      "t_s": 5.446,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P10",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P10-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:8d1372454c2981020cc09f6dc700d57c",
+      "error": null
+    },
+    {
+      "t_s": 5.462,
+      "phase": "B_degraded",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P10",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P10-auth"
+      ],
+      "ok": false,
+      "result": null,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, authorization refused: actor mfrA-mv0b0wdd does not meet the reputation gate for PRINT_JOB_START: score=0.421 (required=0.450), events=20 (required=0), CI width=0.424 (max=0.000)"
+    },
+    {
+      "t_s": 407.551,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P11-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:5ad3cf60a29c1ecad4c3cea96dae4c31",
+      "error": null
+    },
+    {
+      "t_s": 407.61,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P11-auth"
+      ],
+      "ok": true,
+      "result": "a300ed76dbbbb313725c6d33d34c4732452669ebe2ac16f2907e1be30b10208e",
+      "error": null
+    },
+    {
+      "t_s": 407.676,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P11-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:3665c6574970e989d5e2553c8bb8ff20",
+      "error": null
+    },
+    {
+      "t_s": 407.748,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P11-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:8fdfbb7342d5816fe31c91f4e14667a2",
+      "error": null
+    },
+    {
+      "t_s": 407.816,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P11-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:6b79e58bd731f802295aca24ac29ed1b",
+      "error": null
+    },
+    {
+      "t_s": 407.881,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P11",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P11-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:e277a211dc1fdeeb14dd5d9e59475aec",
+      "error": null
+    },
+    {
+      "t_s": 407.98,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P12-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:cf4c0503fc33bda96e4c723e5e368de7",
+      "error": null
+    },
+    {
+      "t_s": 408.035,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P12-auth"
+      ],
+      "ok": true,
+      "result": "402ae6063fce6b75ac1b38a5addd9bb910dd0a37af8bb3c5dfa587d4728a6391",
+      "error": null
+    },
+    {
+      "t_s": 408.094,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P12-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:28384dadf373dcc85519991eda2009a3",
+      "error": null
+    },
+    {
+      "t_s": 408.164,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P12-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:865d9ace908cff319ab62234c9336cbf",
+      "error": null
+    },
+    {
+      "t_s": 408.233,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P12-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:fe1c45af4f5f85ecc6501ae04a8b1089",
+      "error": null
+    },
+    {
+      "t_s": 408.295,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P12",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P12-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:7a7c3fa26281d350295552ed5e56e314",
+      "error": null
+    },
+    {
+      "t_s": 408.387,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P13-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:7209b0e0fe4e6007d079c94cab9dffa6",
+      "error": null
+    },
+    {
+      "t_s": 408.441,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P13-auth"
+      ],
+      "ok": true,
+      "result": "0c6fafba78e7aa63182c93cc0b74505cf1c85fe652aaf6e923b30dab8705b201",
+      "error": null
+    },
+    {
+      "t_s": 408.501,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P13-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:30002e841229f9dc5967f51167975b6b",
+      "error": null
+    },
+    {
+      "t_s": 408.571,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P13-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:c7b70ce802a79d48d484880ac9b6fa04",
+      "error": null
+    },
+    {
+      "t_s": 408.633,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P13-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:e7960df328e9478faff70e1bf9ab7d8e",
+      "error": null
+    },
+    {
+      "t_s": 408.696,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P13",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P13-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:14a71dd3e93dfff4a68581dc8232ab36",
+      "error": null
+    },
+    {
+      "t_s": 408.785,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P14-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:1fb951b8152c1fa1cd34fed542d0c6e5",
+      "error": null
+    },
+    {
+      "t_s": 408.837,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P14-auth"
+      ],
+      "ok": true,
+      "result": "399da08297021840e8650297f35fcb2f9985e39456a46d2142832a6a01ac46e7",
+      "error": null
+    },
+    {
+      "t_s": 408.898,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P14-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:68d306fd086f1d9c4d391a3901876694",
+      "error": null
+    },
+    {
+      "t_s": 408.982,
+      "phase": "E_resumed",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "INSPECTION",
+        "h-life-mv0b0wdd-P14-in",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "ct-scan"
+      ],
+      "ok": true,
+      "result": "RATING:22fa5ea3c7240df5bb181f5a7fa673ec",
+      "error": null
+    },
+    {
+      "t_s": 409.058,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "CERTIFICATION",
+        "h-life-mv0b0wdd-P14-ce",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "cert"
+      ],
+      "ok": true,
+      "result": "RATING:6e9048368bb69166229ce6d4ff36d8a0",
+      "error": null
+    },
+    {
+      "t_s": 409.132,
+      "phase": "E_resumed",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P14",
+        "DELIVERY",
+        "h-life-mv0b0wdd-P14-dl",
+        "logA-mv0b0wdd",
+        "1",
+        "delivery",
+        "pod"
+      ],
+      "ok": true,
+      "result": "RATING:540b566ba49f9dc5f7eda664a1e22fe0",
+      "error": null
+    },
+    {
+      "t_s": 409.241,
+      "phase": "F_dispute",
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:2c7a85226b3c85d3995f08fe7e60730d",
+        "nonconformity traced to powder lot, not to the build"
+      ],
+      "ok": true,
+      "result": "DISPUTE:4400c0861f7f5b58b8381fd864a0e62b",
+      "error": null
+    },
+    {
+      "t_s": 409.324,
+      "phase": "F_dispute",
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:4400c0861f7f5b58b8381fd864a0e62b",
+        "overturned",
+        "arbitration of life-mv0b0wdd-P09"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 409.491,
+      "phase": "F_dispute",
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:699acf427dbae351464f945af81a5874",
+        "nonconformity traced to powder lot, not to the build"
+      ],
+      "ok": true,
+      "result": "DISPUTE:042aee56c2540a0f9c4fa311204060aa",
+      "error": null
+    },
+    {
+      "t_s": 409.553,
+      "phase": "F_dispute",
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:042aee56c2540a0f9c4fa311204060aa",
+        "upheld",
+        "arbitration of life-mv0b0wdd-P04"
+      ],
+      "ok": true,
+      "result": "",
+      "error": null
+    },
+    {
+      "t_s": 409.669,
+      "phase": "G_after_disputes",
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P15",
+        "MATERIAL_CERTIFICATION",
+        "h-life-mv0b0wdd-P15-mc",
+        "supA-mv0b0wdd",
+        "1",
+        "compliance",
+        "coc"
+      ],
+      "ok": true,
+      "result": "RATING:1b92e19c733805986658455ce0bc29bd",
+      "error": null
+    },
+    {
+      "t_s": 409.721,
+      "phase": "G_after_disputes",
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "life-mv0b0wdd-P15",
+        "PRINT_JOB_START",
+        "mfrA-mv0b0wdd",
+        "h-life-mv0b0wdd-P15-auth"
+      ],
+      "ok": true,
+      "result": "77317b49c0406865dccb767d51cb8d3dac39e2b3791d0000aa1a77fb05316728",
+      "error": null
+    },
+    {
+      "t_s": 409.784,
+      "phase": "G_after_disputes",
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "life-mv0b0wdd-P15",
+        "PRINT_JOB",
+        "h-life-mv0b0wdd-P15-pj",
+        "mfrA-mv0b0wdd",
+        "1",
+        "quality",
+        "build-log"
+      ],
+      "ok": true,
+      "result": "RATING:02cc681685581609b8cb3c93ad96907b",
+      "error": null
+    }
+  ]
+}

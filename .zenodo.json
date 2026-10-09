@@ -1,0 +1,15 @@
+{
+  "title": "am-unified: unified blockchain provenance and Bayesian reputation for additive manufacturing supply chains",
+  "upload_type": "software",
+  "version": "v1.1-electronics",
+  "description": "Hyperledger Fabric chaincode, benchmark and fault-injection harnesses, analysis programs and run outputs for the manuscript 'Unified Blockchain Provenance and Bayesian Reputation for Additive Manufacturing Supply Chains' (MDPI Electronics, revision). v1.1 revises the chaincode in response to peer review (two-sided Beta update, Bayesian credible intervals, gated authorization separated from outcome recording, MSP-qualified identities, on-chain mapping policy) and adds the InvokeChaincode arrangement, the revision experiments and the reputation-model simulation. v1.0 (tag v1.0-smartcities) is the implementation evaluated in the submitted manuscript.",
+  "creators": [
+    {"name": "Almaayn, Raddad", "affiliation": "Department of Electrical and Computer Engineering, University of New Mexico", "orcid": "0009-0000-3031-0825"},
+    {"name": "Karukutla, Ashok", "affiliation": "Department of Electrical and Computer Engineering, University of New Mexico", "orcid": "0009-0005-4374-6456"},
+    {"name": "Tsegaye, Henok Berhanu", "affiliation": "Department of Electrical and Computer Engineering, University of New Mexico", "orcid": "0000-0002-3055-6195"},
+    {"name": "Tshakwanda, Petro Mushidi", "affiliation": "Department of Electrical and Computer Engineering, University of New Mexico", "orcid": "0000-0003-4991-405X"},
+    {"name": "Kumar, Harsh", "affiliation": "R.B. Annis School of Engineering, University of Indianapolis", "orcid": "0009-0009-0683-160X"},
+    {"name": "Devetsikiotis, Michael", "affiliation": "Department of Electrical and Computer Engineering, University of New Mexico", "orcid": "0000-0001-5053-4105"}
+  ],
+  "keywords": ["additive manufacturing", "blockchain", "Hyperledger Fabric", "provenance", "Bayesian reputation", "supply chain"]
+}

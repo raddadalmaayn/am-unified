@@ -42,11 +42,22 @@
  * rejects everything.
  *
  * Usage: node lifecycle_assertion_test.js <outdir> [N]
+ *
+ * Revision 2026-10:
+ *  - LCA_CC selects the chaincode (default "unified"); LCA_LABEL tags the run.
+ *  - DEFECT FIX: the link predicate compared linkedRatings[].ratedActor, but
+ *    GetPartTrustReport returns Rating objects whose actor field is actorId,
+ *    so the check could never fire. It now reads actorId.
+ *  - LCA_BYPASS=1 adds the stage-name bypass condition: on an asset at
+ *    MATERIAL_CERTIFIED, submit the unconstrained event string INSPECTION_PASSED
+ *    and then CERTIFICATION. Accepted pairs are bypasses of the constrained
+ *    chain; the revised chaincode must reject the first submission.
  */
 const fs = require('fs');
 const path = require('path');
-const { newGrpcConnection, gatewayFor, channelName, chaincodeName } =
-  require('atomicity_comparison/harness/lib.js');
+const { newGrpcConnection, gatewayFor, channelName } =
+  require('../atomicity_comparison/harness/lib.js');
+const chaincodeName = process.env.LCA_CC || 'unified';
 const { TextDecoder } = require('util');
 const dec = new TextDecoder();
 
@@ -104,7 +115,9 @@ async function main() {
   }
 
   const out = { run_id: RUN, started_at: new Date().toISOString(), n_per_condition: N,
-                channel: channelName, chaincode: chaincodeName, conditions: {}, control: {} };
+                channel: channelName, chaincode: chaincodeName, label: process.env.LCA_LABEL || null,
+                link_predicate: 'linkedRatings[].actorId === trial actor (revision 2026-10)',
+                conditions: {}, control: {} };
 
   // ── out-of-order conditions ───────────────────────────────────────────────
   const CONDS = [
@@ -150,7 +163,7 @@ async function main() {
       const badEvent = hist.some((e) => (e.eventType || e.EventType) === c.evt);
       const links = (r && Array.isArray(r.linkedRatings)) ? r.linkedRatings : [];
       // link entries attributable to the rejected submission's rated actor
-      const badLink = links.some((l) => (l.ratedActor || l.RatedActor) === t.actor);
+      const badLink = links.some((l) => (l.actorId || l.ActorID) === t.actor);
       if (badEvent) evWritten++;
       if (after !== null && after > 0) accChanged++;
       if (badLink) linkWritten++;
@@ -220,6 +233,41 @@ async function main() {
     trials: ctrl,
   };
   console.log(`[lca] CONTROL committed ${ctrlOk}/${N} with both events on the ledger`);
+
+  // ── stage-name bypass (revision 2026-10) ─────────────────────────────────
+  if (process.env.LCA_BYPASS === '1') {
+    process.stdout.write('[lca] BYPASS stage-name event: ');
+    const bp = [];
+    for (let i = 0; i < N; i++) {
+      const assetID = `${RUN}-BYPASS-${i}`;
+      const rec = { i, assetID, genesis_committed: false, stage_event_accepted: false,
+                    certification_accepted: false };
+      try { await bridge(assetID, 'MATERIAL_CERTIFICATION', `${assetID}-sup`, 'compliance'); rec.genesis_committed = true; }
+      catch (e) { rec.genesis_error = classify(e); }
+      try { await bridge(assetID, 'INSPECTION_PASSED', `${assetID}-mfr`, 'quality'); rec.stage_event_accepted = true; }
+      catch (e) { rec.stage_event_error = classify(e); }
+      try { await bridge(assetID, 'CERTIFICATION', `${assetID}-sup`, 'compliance'); rec.certification_accepted = true; }
+      catch (e) { rec.certification_error = classify(e); }
+      const r = await report(assetID);
+      rec.stage_after = r ? (r.currentStage || null) : null;
+      rec.history = r ? (r.provenanceHistory || []).map((e) => e.eventType || e.EventType) : [];
+      bp.push(rec);
+      if ((i + 1) % 25 === 0) process.stdout.write('.');
+    }
+    process.stdout.write('\n');
+    out.bypass = {
+      n: N,
+      description: 'MATERIAL_CERTIFICATION, then unconstrained event INSPECTION_PASSED, then CERTIFICATION, on one asset',
+      genesis_committed: bp.filter((r) => r.genesis_committed).length,
+      stage_event_accepted: bp.filter((r) => r.stage_event_accepted).length,
+      certification_accepted: bp.filter((r) => r.certification_accepted).length,
+      certified_without_inspection: bp.filter((r) => r.stage_after === 'CERTIFIED' && !r.history.includes('INSPECTION')).length,
+      stage_event_rejection_classes: bp.reduce((m, r) => { if (r.stage_event_error) { const k = /lifecycle stage name/.test(r.stage_event_error.message) ? 'STAGE_NAME_REJECTED' : r.stage_event_error.cls; m[k] = (m[k] || 0) + 1; } return m; }, {}),
+      trials: bp,
+    };
+    console.log(`[lca] BYPASS stage-event accepted ${out.bypass.stage_event_accepted}/${N}, ` +
+                `certified without inspection ${out.bypass.certified_without_inspection}/${N}`);
+  }
 
   out.finished_at = new Date().toISOString();
   gw.close(); client.close();

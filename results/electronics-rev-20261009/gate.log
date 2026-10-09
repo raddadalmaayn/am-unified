@@ -1,0 +1,6 @@
+gt-mfr-pass      accepted=true score=0.877 events=16 ciW=0.298 hist 1->2
+gt-mfr-lowscore  accepted=false score=0.500 events=24 ciW=0.401 hist 1->1
+gt-mfr-few       accepted=false score=0.717 events=4 ciW=0.594 hist 1->1
+gt-mfr-wideci    accepted=false score=0.629 events=8 ciW=0.708 hist 1->1
+gate on outcome refused: true | failed inspection recorded: true INSPECTION_FAILED | bridge auth refused: true
+low-weight rater meta: {"weight_applied":[0.1736242754050573,0.1736242754050573],"fresh_rater_weight":[0.7672612419124244,0.7672612419124244]}

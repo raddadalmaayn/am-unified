@@ -1,0 +1,18 @@
+### [burst11] build (tags: -)
+a180663277444a77a1a4c3d6dc09a32a69d7f3fef4b0742ce61f0663dbeafd43  am-unified/build/rev/burst11/burst11_ccaas
+sha256:65e257fdda38585890fa01a3f41fbb0b5870d08932f5afd40289c495e35da417
+### [burst11] package
+### [burst11] install
+[34m2026-10-08 19:25:42.816 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: burst11_1.1:21f3557ea80393173497dd1c752bed3c5d5ac88f99fdfe3bff4c33b1c8b1347e
+[34m2026-10-08 19:25:42.891 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: burst11_1.1:21f3557ea80393173497dd1c752bed3c5d5ac88f99fdfe3bff4c33b1c8b1347e
+PACKAGE_ID=burst11_1.1:21f3557ea80393173497dd1c752bed3c5d5ac88f99fdfe3bff4c33b1c8b1347e
+### [burst11] CCAAS containers
+  started peer0org1_burst11_ccaas
+  started peer0org2_burst11_ccaas
+### [burst11] approve
+[34m2026-10-08 19:25:46.522 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [3bbd52e2c259ec4050a76659b35f42ec99b8422250092fa1fe9cf47cb6affadf] committed with status (VALID) at localhost:7051
+[34m2026-10-08 19:25:46.621 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a492d663283db4ed9971669c80cd60ba09770d4b16ced67527d9e5a497140997] committed with status (VALID) at localhost:9051
+### [burst11] commit
+[34m2026-10-08 19:25:46.765 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [b1034906cb8c75512da2e0522e875aa69e80c112a1d253d3d62d6cb60a645295] committed with status (VALID) at localhost:9051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [burst11] DEPLOY_DONE

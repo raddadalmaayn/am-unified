@@ -16,11 +16,17 @@
 
 set -u
 OUT=${1:?usage: collect_env_singlehost.sh <out.json>}
-TN=AM/fabric-samples/test-network
+OUT=$(realpath -m "$OUT")
+FS=${FABRIC_SAMPLES:-$HOME/AM/fabric-samples}   # absolute; the peer CLI resolves relative MSP paths against FABRIC_CFG_PATH
+TN=$FS/test-network
 CH=mychannel
-CC=unified
-export PATH=AM/fabric-samples/bin:$PATH
-export FABRIC_CFG_PATH=AM/fabric-samples/config
+# Revision 2026-10: the chaincode under test is selectable (unified, unified11,
+# icprov); CC_EXTRA lists further chaincodes whose binary digests are recorded
+# (e.g. icrep for the InvokeChaincode arrangement).
+CC=${CC_NAME:-unified}
+CC_EXTRA=${CC_EXTRA:-}
+export PATH=$FS/bin:$PATH
+export FABRIC_CFG_PATH=$FS/config
 
 exec > "$OUT"
 
@@ -45,8 +51,15 @@ done
 echo -n ']}'
 
 # ── chaincode binary sha256 (P3) ───────────────────────────────────────────
-d=$(docker exec peer0org1_unified_ccaas sha256sum /chaincode/unified_ccaas 2>/dev/null | cut -d' ' -f1)
+d=$(docker exec peer0org1_${CC}_ccaas sha256sum /chaincode/${CC}_ccaas 2>/dev/null | cut -d' ' -f1)
 echo -n ",\"chaincode_sha256\":{\"L1\":\"${d:-MISSING}\"}"
+echo -n ",\"chaincode_sha256_by_name\":{\"${CC}\":\"${d:-MISSING}\""
+for x in ${CC_EXTRA//,/ }; do
+  dx=$(docker exec peer0org1_${x}_ccaas sha256sum /chaincode/${x}_ccaas 2>/dev/null | cut -d' ' -f1)
+  echo -n ",\"${x}\":\"${dx:-MISSING}\""
+done
+echo -n '}'
+
 
 # ── approved package IDs per org ───────────────────────────────────────────
 export CORE_PEER_TLS_ENABLED=true

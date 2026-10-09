@@ -1,0 +1,294 @@
+{
+  "run_id": "Smv09uuud-C-r3",
+  "condition": "C",
+  "run_index": 3,
+  "harness_version": "2.2.0",
+  "schema_version": 1,
+  "git_commit_source": "ecd829a0d325fb45209e24f04795e8cd36070d8b",
+  "source_chaincode_tree_dirty": false,
+  "git_commit_harness_host": "ecd829a0d325fb45209e24f04795e8cd36070d8b",
+  "chaincode_sha256_expected": "a180663277444a77a1a4c3d6dc09a32a69d7f3fef4b0742ce61f0663dbeafd43",
+  "chaincode_package_ids": {
+    "org1": "unified11_1.1:f1f4c7f463c9ab5c5523313217c8f11f4d3db5e004d1ed0d4747a12475d2011b",
+    "org2": "unified11_1.1:f1f4c7f463c9ab5c5523313217c8f11f4d3db5e004d1ed0d4747a12475d2011b"
+  },
+  "channel_params": {
+    "config_sequence": "5",
+    "batch_timeout": "10ms",
+    "batch_size": {
+      "absolute_max_bytes": 103809024,
+      "max_message_count": 100,
+      "preferred_max_bytes": 2097152
+    },
+    "endorsement": {
+      "rule": "MAJORITY",
+      "sub_policy": "Endorsement"
+    },
+    "consenters": [
+      {
+        "host": "orderer.example.com",
+        "port": 7050
+      }
+    ]
+  },
+  "condition_params": {
+    "W": 1,
+    "total": 500,
+    "warmup_count": 5,
+    "warmup_ms": 2000,
+    "read_target_key": null
+  },
+  "wall_clock_start": "2026-10-09T01:13:39.203Z",
+  "wall_clock_end": "2026-10-09T01:14:17.089Z",
+  "cooldown_observed_ms": 0,
+  "timing": {
+    "wall_start_ns": "273921664288970",
+    "wall_end_ns": "273959090401993",
+    "steady_start_ns": "273923695135711",
+    "steady_end_ns": "273959090386843",
+    "steady_duration_ms": 35395.251132,
+    "total_duration_ms": 37426.113023,
+    "completed": 500
+  },
+  "ledger_before": {
+    "captured_at": "2026-10-09T01:13:39.213Z",
+    "peers": {
+      "org1": {
+        "height": 33593,
+        "currentBlockHash": "MSL3PMz7tjbnbDQE0tDRodX0Iq/AYP8LCYmJgNhJhdI=",
+        "previousBlockHash": "yQotxYklVLyo0Ihtg1sn38mzkhcaVeOKScb0T0ju+d8="
+      },
+      "org2": {
+        "height": 33593,
+        "currentBlockHash": "MSL3PMz7tjbnbDQE0tDRodX0Iq/AYP8LCYmJgNhJhdI=",
+        "previousBlockHash": "yQotxYklVLyo0Ihtg1sn38mzkhcaVeOKScb0T0ju+d8="
+      }
+    },
+    "orderers": {
+      "orderer.example.com": {
+        "name": "mychannel",
+        "url": "/participation/v1/channels/mychannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 33593
+      }
+    }
+  },
+  "ledger_after": {
+    "captured_at": "2026-10-09T01:14:17.102Z",
+    "peers": {
+      "org1": {
+        "height": 34093,
+        "currentBlockHash": "q9ZCTqEQYW+nlqBW9/QdH2NLOHeoLq2xLRZ1CMB8pcA=",
+        "previousBlockHash": "/9cTKgACuaaG9H51EAwqthRJLukdAE1Y3B35QGowO08="
+      },
+      "org2": {
+        "height": 34093,
+        "currentBlockHash": "q9ZCTqEQYW+nlqBW9/QdH2NLOHeoLq2xLRZ1CMB8pcA=",
+        "previousBlockHash": "/9cTKgACuaaG9H51EAwqthRJLukdAE1Y3B35QGowO08="
+      }
+    },
+    "orderers": {
+      "orderer.example.com": {
+        "name": "mychannel",
+        "url": "/participation/v1/channels/mychannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 34093
+      }
+    },
+    "convergence": {
+      "converged": true,
+      "wait_ms": 178,
+      "polls": 1,
+      "timeout_ms": 900000,
+      "poll_ms": 1000,
+      "laggards_last_poll": null
+    }
+  },
+  "ledger_convergence": {
+    "converged": true,
+    "wait_ms": 178,
+    "polls": 1,
+    "timeout_ms": 900000,
+    "poll_ms": 1000,
+    "laggards_last_poll": null
+  },
+  "height_delta": {
+    "org1": 500,
+    "org2": 500
+  },
+  "peers_agree_after": {
+    "height": true,
+    "hash": true
+  },
+  "counts": {
+    "submitted": 500,
+    "committed": 500,
+    "errors_by_class": {
+      "MVCC_READ_CONFLICT": 0,
+      "PHANTOM_READ_CONFLICT": 0,
+      "ENDORSEMENT_POLICY_FAILURE": 0,
+      "CHAINCODE_REJECT": 0,
+      "ENDORSE_MISMATCH": 0,
+      "GATEWAY_DEADLINE": 0,
+      "GATEWAY_UNAVAILABLE": 0,
+      "ORDERER_UNAVAILABLE": 0,
+      "COMMIT_TIMEOUT": 0,
+      "OTHER": 0
+    },
+    "error_total": 0,
+    "invariant_holds": true,
+    "warmup_count_observed": 29,
+    "steady_count": 471
+  },
+  "suspect_low_steady_count": false,
+  "stake_before": null,
+  "stake_after": null,
+  "state_keys_before": {
+    "activeActors": 9101,
+    "totalRatings": 10001,
+    "linkedEvents": 10001,
+    "totalDisputes": 0,
+    "totalAssets_DEFECTIVE_ALWAYS_ZERO": 0,
+    "counted_keys": 29103
+  },
+  "state_keys_after": {
+    "activeActors": 9601,
+    "totalRatings": 10501,
+    "linkedEvents": 10501,
+    "totalDisputes": 0,
+    "totalAssets_DEFECTIVE_ALWAYS_ZERO": 0,
+    "counted_keys": 30603
+  },
+  "resource_coverage": "PENDING",
+  "gateway_deadlines_ms": {
+    "evaluate": 15000,
+    "endorse": 60000,
+    "submit": 60000,
+    "commitStatus": 300000
+  },
+  "clients_n": 1,
+  "container_inventory": {
+    "L1": [
+      {
+        "name": "peer0org2_scen11_ccaas",
+        "image_tag": "scen11_ccaas_image:latest",
+        "image_digest": "sha256:3f6ffbc5bce54c89a7bc5e5ef4f2a82582f73954d545e24cb3f48483d4d7e6c1",
+        "started_at": "2026-10-09T00:38:22.352776459Z"
+      },
+      {
+        "name": "peer0org1_scen11_ccaas",
+        "image_tag": "scen11_ccaas_image:latest",
+        "image_digest": "sha256:3f6ffbc5bce54c89a7bc5e5ef4f2a82582f73954d545e24cb3f48483d4d7e6c1",
+        "started_at": "2026-10-09T00:38:22.114386184Z"
+      },
+      {
+        "name": "peer0org2_unified11_ccaas",
+        "image_tag": "unified11_ccaas_image:latest",
+        "image_digest": "sha256:1ad399fa4e858eadd6c8ac234163d12073725dfb436855256474f8410ef45231",
+        "started_at": "2026-10-09T00:38:16.996211491Z"
+      },
+      {
+        "name": "peer0org1_unified11_ccaas",
+        "image_tag": "unified11_ccaas_image:latest",
+        "image_digest": "sha256:1ad399fa4e858eadd6c8ac234163d12073725dfb436855256474f8410ef45231",
+        "started_at": "2026-10-09T00:38:16.745269008Z"
+      },
+      {
+        "name": "peer0org2_icprov_ccaas",
+        "image_tag": "icprov_ccaas_image:latest",
+        "image_digest": "sha256:22b8dfdfbdf429a72c8a1577b004d4d62f83040d08b0739ea9f1d7a3a5d11252",
+        "started_at": "2026-10-09T00:38:11.341194326Z"
+      },
+      {
+        "name": "peer0org1_icprov_ccaas",
+        "image_tag": "icprov_ccaas_image:latest",
+        "image_digest": "sha256:22b8dfdfbdf429a72c8a1577b004d4d62f83040d08b0739ea9f1d7a3a5d11252",
+        "started_at": "2026-10-09T00:38:10.935433705Z"
+      },
+      {
+        "name": "peer0org2_icrep_ccaas",
+        "image_tag": "icrep_ccaas_image:latest",
+        "image_digest": "sha256:744d75730bc634bdc3dc144a875f35a0d5ae022f9510ce4f9d2c6c92773a5f3f",
+        "started_at": "2026-10-09T00:38:04.61877981Z"
+      },
+      {
+        "name": "peer0org1_icrep_ccaas",
+        "image_tag": "icrep_ccaas_image:latest",
+        "image_digest": "sha256:744d75730bc634bdc3dc144a875f35a0d5ae022f9510ce4f9d2c6c92773a5f3f",
+        "started_at": "2026-10-09T00:38:04.35947691Z"
+      },
+      {
+        "name": "peer0org2_rep_ccaas",
+        "image_tag": "rep_ccaas_image:latest",
+        "image_digest": "sha256:3d85e16391a6939b1d52d4f2f7b867d348ca6f94faca5a8be72239f0e5a804c7",
+        "started_at": "2026-10-09T00:36:49.205338222Z"
+      },
+      {
+        "name": "peer0org1_rep_ccaas",
+        "image_tag": "rep_ccaas_image:latest",
+        "image_digest": "sha256:3d85e16391a6939b1d52d4f2f7b867d348ca6f94faca5a8be72239f0e5a804c7",
+        "started_at": "2026-10-09T00:36:49.015785273Z"
+      },
+      {
+        "name": "peer0org2_prov_ccaas",
+        "image_tag": "prov_ccaas_image:latest",
+        "image_digest": "sha256:1639c1d988787bd5032fde99182257727e5159e744b1f267adcb255cc5f0f8e4",
+        "started_at": "2026-10-09T00:36:48.816902001Z"
+      },
+      {
+        "name": "peer0org1_prov_ccaas",
+        "image_tag": "prov_ccaas_image:latest",
+        "image_digest": "sha256:1639c1d988787bd5032fde99182257727e5159e744b1f267adcb255cc5f0f8e4",
+        "started_at": "2026-10-09T00:36:48.613402784Z"
+      },
+      {
+        "name": "peer0org2_unified_ccaas",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:242e80b3871e5c3b7e2170c8d2a556734dbd580d87e5318ec1434f629618945b",
+        "started_at": "2026-10-09T00:35:48.539257729Z"
+      },
+      {
+        "name": "peer0org1_unified_ccaas",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:242e80b3871e5c3b7e2170c8d2a556734dbd580d87e5318ec1434f629618945b",
+        "started_at": "2026-10-09T00:35:48.364232437Z"
+      },
+      {
+        "name": "peer0.org1.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:d0c8e53735626da30d66cdc8b81406d45458583d3779be4a1a2aac1eba84e01c",
+        "started_at": "2026-10-09T00:35:39.840663717Z"
+      },
+      {
+        "name": "orderer.example.com",
+        "image_tag": "hyperledger/fabric-orderer:latest",
+        "image_digest": "sha256:ac3b801a6da5c056e967e9738b0a998df5f9b159df6986196406a757cd03c075",
+        "started_at": "2026-10-09T00:35:39.445845601Z"
+      },
+      {
+        "name": "peer0.org2.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:d0c8e53735626da30d66cdc8b81406d45458583d3779be4a1a2aac1eba84e01c",
+        "started_at": "2026-10-09T00:35:40.081800775Z"
+      }
+    ]
+  },
+  "chaincode_sha256_observed": {
+    "L1": "a180663277444a77a1a4c3d6dc09a32a69d7f3fef4b0742ce61f0663dbeafd43"
+  },
+  "env_snapshot_captured_at": "2026-10-09T01:13:36.885Z",
+  "qdisc_state": {
+    "L1": {
+      "iface": "lo",
+      "qdisc": "qdisc noqueue 0: root refcnt 2  "
+    }
+  },
+  "netem_in_effect": null,
+  "endorsement_policy_in_effect": "MAJORITY",
+  "node_versions": {
+    "node": "v18.19.1",
+    "harness_host": "zenbook"
+  }
+}

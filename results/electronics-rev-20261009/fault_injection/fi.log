@@ -1,0 +1,14 @@
+[rev] cc=unified11 rep=unified11 policy=none n=200 rmax=300 label=REV_unified11_calib
+[rev] killed=0/200 summary={"ALL_THREE":200} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_unified11_calib_1791509382183
+[rev] calibration {"n":200,"mean_endorse_ms":113.275,"mean_submit_ms":127.23,"mean_commit_ms":160.935,"p95_start_to_commit_ms":189,"partial_write_window_ms":{"mean":33.705,"median":33,"p95":38,"min":24,"max":63}}
+[rev] cc=unified11 rep=unified11 policy=postsubmit n=500 rmax=300 label=REV_unified11_postsubmit
+[rev] killed=500/500 summary={"ALL_THREE":500} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_unified11_postsubmit_1791509478287
+[rev] cc=unified11 rep=unified11 policy=random n=500 rmax=189 label=REV_unified11_random
+[rev] killed=449/500 summary={"NEITHER":308,"ALL_THREE":192} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_unified11_random_1791509684076
+[rev] cc=icprov rep=icrep policy=none n=200 rmax=300 label=REV_icprov_calib
+[rev] killed=0/200 summary={"ALL_THREE":200} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_icprov_calib_1791509872836
+[rev] calibration {"n":200,"mean_endorse_ms":115.555,"mean_submit_ms":130.775,"mean_commit_ms":166.77,"p95_start_to_commit_ms":188,"partial_write_window_ms":{"mean":35.995,"median":34,"p95":41,"min":27,"max":275}}
+[rev] cc=icprov rep=icrep policy=postsubmit n=500 rmax=300 label=REV_icprov_postsubmit
+[rev] killed=500/500 summary={"ALL_THREE":500} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_icprov_postsubmit_1791509969917
+[rev] cc=icprov rep=icrep policy=random n=500 rmax=188 label=REV_icprov_random
+[rev] killed=467/500 summary={"NEITHER":324,"ALL_THREE":176} PARTIAL=0 -> am-unified/results/electronics-rev-20261009/fault_injection/run_REV_icprov_random_1791510173460

@@ -1,0 +1,18 @@
+### [life12] build (tags: -)
+fd688da8a7754970139bbda479b4208580f65c8a02880c7c16129eabecabe0b6  am-unified/build/rev/life12/life12_ccaas
+sha256:af50c5eb8204bbe40dbdce014feb709f5696a97744b4a8804163f720418830ed
+### [life12] package
+### [life12] install
+[34m2026-10-08 19:55:07.800 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: life12_1.1:c7290e5027a0651719e8a5ad23343d437eb22710c0e4f1aaa82ea7e8c97d423c
+[34m2026-10-08 19:55:07.871 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: life12_1.1:c7290e5027a0651719e8a5ad23343d437eb22710c0e4f1aaa82ea7e8c97d423c
+PACKAGE_ID=life12_1.1:c7290e5027a0651719e8a5ad23343d437eb22710c0e4f1aaa82ea7e8c97d423c
+### [life12] CCAAS containers
+  started peer0org1_life12_ccaas
+  started peer0org2_life12_ccaas
+### [life12] approve
+[34m2026-10-08 19:55:11.508 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [bce27f5b91429ebbd14b4d6d6c84491df3eafde3cdb52ecf750685b273c4c805] committed with status (VALID) at localhost:7051
+[34m2026-10-08 19:55:11.622 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [680553e3b098efa049c9cf584eb25ca24dd2e672455ab8774bb9bedef3f65637] committed with status (VALID) at localhost:9051
+### [life12] commit
+[34m2026-10-08 19:55:11.733 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [74151b8c6af3095b9b5450c0e8970bb91ea6091296cf2f373e97b855ef23972a] committed with status (VALID) at localhost:7051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [life12] DEPLOY_DONE

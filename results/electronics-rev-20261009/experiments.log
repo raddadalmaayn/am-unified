@@ -1,0 +1,25 @@
+=== 2026-10-09T01:25:35Z deploy life11 burst11
+rc=0
+rc=0
+=== 2026-10-09T01:25:46Z lifecycle assertion (Table 9) + stage-name bypass, v1.1 and v1.0
+already initialized
+true
+true
+rc=0
+rc=0
+=== 2026-10-09T01:27:45Z read-only re-walk of the August Table 9 run with the corrected link predicate
+rc=0
+=== 2026-10-09T01:27:52Z gate pass/reject
+rc=1
+=== 2026-10-09T01:28:00Z identity and mapping-policy security tests
+rc=0
+=== 2026-10-09T01:28:02Z lifecycle scenario
+rc=1
+=== 2026-10-09T01:28:03Z hot-key burst
+rc=0
+=== 2026-10-09T01:29:41Z storage footprint, v1.0 and v1.1, on bench-run assets of identical shape
+rc=0 (unified)
+rc=0 (unified11)
+=== 2026-10-09T01:29:41Z fault injection, v1.1 unified and InvokeChaincode
+rc=0
+=== 2026-10-09T01:45:53Z EXPERIMENTS_DONE

@@ -1,0 +1,692 @@
+{
+ "source_root": "am-unified/results/electronics-rev-20261009/bench",
+ "arms": {
+  "v10_unified_W1": {
+   "label": "v1.0 unified (submitted binary)",
+   "condition": "C",
+   "W": 1,
+   "mean_ms": {
+    "median_across_runs": 71.69140600000006,
+    "min": 69.49062796186442,
+    "max": 72.6737287573839,
+    "per_run": [
+     72.6737287573839,
+     71.69140600000006,
+     69.49062796186442
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 71.997235,
+    "min": 70.282045,
+    "max": 72.345464,
+    "per_run": [
+     72.345464,
+     71.997235,
+     70.282045
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 83.976779,
+    "min": 82.868408,
+    "max": 84.333731,
+    "per_run": [
+     83.976779,
+     84.333731,
+     82.868408
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 30.302477,
+    "min": 28.676896499999998,
+    "max": 30.591818500000002,
+    "per_run": [
+     30.591818500000002,
+     30.302477,
+     28.676896499999998
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 41.813988,
+    "min": 41.664765,
+    "max": 41.898748,
+    "per_run": [
+     41.898748,
+     41.813988,
+     41.664765
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 13.905972569742897,
+    "min": 13.71854780879421,
+    "max": 14.347123901933058,
+    "per_run": [
+     13.71854780879421,
+     13.905972569742897,
+     14.347123901933058
+    ]
+   },
+   "runs": 3,
+   "submitted": 1500,
+   "committed": 1500,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W1/C/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W1/C/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W1/C/run3/txs.jsonl"
+   ]
+  },
+  "v11_unified_W1": {
+   "label": "v1.1 unified",
+   "condition": "C",
+   "W": 1,
+   "mean_ms": {
+    "median_across_runs": 75.48425963135597,
+    "min": 74.91975716135879,
+    "max": 77.52134421518991,
+    "per_run": [
+     77.52134421518991,
+     75.48425963135597,
+     74.91975716135879
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 75.867736,
+    "min": 75.594578,
+    "max": 77.723454,
+    "per_run": [
+     77.723454,
+     75.867736,
+     75.594578
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 94.76834,
+    "min": 91.582207,
+    "max": 100.17539,
+    "per_run": [
+     100.17539,
+     94.76834,
+     91.582207
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 28.068486,
+    "min": 27.35221,
+    "max": 29.725658,
+    "per_run": [
+     27.35221,
+     28.068486,
+     29.725658
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 43.944762,
+    "min": 43.445388,
+    "max": 47.104988000000006,
+    "per_run": [
+     47.104988000000006,
+     43.944762,
+     43.445388
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 13.207899702994277,
+    "min": 12.863901625728126,
+    "max": 13.307065017472093,
+    "per_run": [
+     12.863901625728126,
+     13.207899702994277,
+     13.307065017472093
+    ]
+   },
+   "runs": 3,
+   "submitted": 1500,
+   "committed": 1500,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/C/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/C/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/C/run3/txs.jsonl"
+   ]
+  },
+  "v11_unified_W1_K": {
+   "label": "v1.1 unified, mapping policy enforced",
+   "condition": "K",
+   "W": 1,
+   "mean_ms": {
+    "median_across_runs": 75.33954107983192,
+    "min": 71.26422446934471,
+    "max": 75.78963175316453,
+    "per_run": [
+     75.33954107983192,
+     75.78963175316453,
+     71.26422446934471
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 74.233421,
+    "min": 69.983941,
+    "max": 75.703888,
+    "per_run": [
+     74.233421,
+     75.703888,
+     69.983941
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 88.373016,
+    "min": 87.347147,
+    "max": 90.11427,
+    "per_run": [
+     87.347147,
+     88.373016,
+     90.11427
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 32.3028615,
+    "min": 24.760159,
+    "max": 32.959322,
+    "per_run": [
+     32.3028615,
+     32.959322,
+     24.760159
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 42.06336,
+    "min": 41.971824,
+    "max": 42.312066,
+    "per_run": [
+     41.971824,
+     42.312066,
+     42.06336
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 13.226222715189056,
+    "min": 13.147061393659996,
+    "max": 13.985436473233447,
+    "per_run": [
+     13.226222715189056,
+     13.147061393659996,
+     13.985436473233447
+    ]
+   },
+   "runs": 3,
+   "submitted": 1500,
+   "committed": 1500,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/K/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/K/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W1/K/run3/txs.jsonl"
+   ]
+  },
+  "v11_icprov_W1": {
+   "label": "v1.1 InvokeChaincode (icprov->icrep)",
+   "condition": "C",
+   "W": 1,
+   "mean_ms": {
+    "median_across_runs": 75.30351346008406,
+    "min": 67.59344425373132,
+    "max": 78.20530869811317,
+    "per_run": [
+     78.20530869811317,
+     75.30351346008406,
+     67.59344425373132
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 75.096563,
+    "min": 65.752805,
+    "max": 78.174886,
+    "per_run": [
+     78.174886,
+     75.096563,
+     65.752805
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 90.120768,
+    "min": 82.928741,
+    "max": 95.358452,
+    "per_run": [
+     95.358452,
+     90.120768,
+     82.928741
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 32.5765645,
+    "min": 24.531409,
+    "max": 33.123282,
+    "per_run": [
+     33.123282,
+     32.5765645,
+     24.531409
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 42.607434999999995,
+    "min": 40.947368,
+    "max": 43.567462,
+    "per_run": [
+     43.567462,
+     42.607434999999995,
+     40.947368
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 13.242960557196545,
+    "min": 12.751611416423014,
+    "max": 14.750051099759386,
+    "per_run": [
+     12.751611416423014,
+     13.242960557196545,
+     14.750051099759386
+    ]
+   },
+   "runs": 3,
+   "submitted": 1500,
+   "committed": 1500,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run3/txs.jsonl"
+   ]
+  },
+  "v10_unified_W100": {
+   "label": "v1.0 unified (submitted binary)",
+   "condition": "G",
+   "W": 100,
+   "mean_ms": {
+    "median_across_runs": 308.2098617106245,
+    "min": 280.98621440812497,
+    "max": 324.4597588768751,
+    "per_run": [
+     308.2098617106245,
+     324.4597588768751,
+     280.98621440812497
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 302.137818,
+    "min": 272.721342,
+    "max": 309.177812,
+    "per_run": [
+     302.137818,
+     309.177812,
+     272.721342
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 414.805168,
+    "min": 404.644185,
+    "max": 455.865092,
+    "per_run": [
+     414.805168,
+     455.865092,
+     404.644185
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 114.6609615,
+    "min": 103.4087255,
+    "max": 116.414384,
+    "per_run": [
+     116.414384,
+     114.6609615,
+     103.4087255
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 179.612607,
+    "min": 162.8637635,
+    "max": 187.4348405,
+    "per_run": [
+     179.612607,
+     187.4348405,
+     162.8637635
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 315.19543121235506,
+    "min": 299.5053616051875,
+    "max": 340.36472546065863,
+    "per_run": [
+     315.19543121235506,
+     299.5053616051875,
+     340.36472546065863
+    ]
+   },
+   "runs": 3,
+   "submitted": 6000,
+   "committed": 6000,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W100/G/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W100/G/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v10_unified_W100/G/run3/txs.jsonl"
+   ]
+  },
+  "v11_unified_W100": {
+   "label": "v1.1 unified",
+   "condition": "G",
+   "W": 100,
+   "mean_ms": {
+    "median_across_runs": 303.27731928812466,
+    "min": 276.6601668506251,
+    "max": 311.245480798125,
+    "per_run": [
+     303.27731928812466,
+     311.245480798125,
+     276.6601668506251
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 284.02359,
+    "min": 272.431525,
+    "max": 308.434159,
+    "per_run": [
+     284.02359,
+     308.434159,
+     272.431525
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 405.80964,
+    "min": 357.251479,
+    "max": 457.303228,
+    "per_run": [
+     457.303228,
+     405.80964,
+     357.251479
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 108.2591575,
+    "min": 104.628644,
+    "max": 116.6489045,
+    "per_run": [
+     108.2591575,
+     116.6489045,
+     104.628644
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 173.055782,
+    "min": 164.759187,
+    "max": 184.6696565,
+    "per_run": [
+     173.055782,
+     184.6696565,
+     164.759187
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 319.8504203890436,
+    "min": 312.2322348827458,
+    "max": 351.39892916850954,
+    "per_run": [
+     319.8504203890436,
+     312.2322348827458,
+     351.39892916850954
+    ]
+   },
+   "runs": 3,
+   "submitted": 6000,
+   "committed": 6000,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W100/G/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W100/G/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W100/G/run3/txs.jsonl"
+   ]
+  },
+  "v11_icprov_W100": {
+   "label": "v1.1 InvokeChaincode (icprov->icrep)",
+   "condition": "G",
+   "W": 100,
+   "mean_ms": {
+    "median_across_runs": 340.50761351187526,
+    "min": 328.91018099687494,
+    "max": 349.6062178668747,
+    "per_run": [
+     328.91018099687494,
+     349.6062178668747,
+     340.50761351187526
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 325.34755,
+    "min": 324.805501,
+    "max": 344.677738,
+    "per_run": [
+     324.805501,
+     344.677738,
+     325.34755
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 455.42263,
+    "min": 444.616157,
+    "max": 501.172151,
+    "per_run": [
+     444.616157,
+     455.42263,
+     501.172151
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 123.01929150000001,
+    "min": 122.897366,
+    "max": 130.1839715,
+    "per_run": [
+     123.01929150000001,
+     130.1839715,
+     122.897366
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 195.259353,
+    "min": 192.4225295,
+    "max": 208.9361335,
+    "per_run": [
+     195.259353,
+     208.9361335,
+     192.4225295
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 282.38909270231693,
+    "min": 277.44812989188495,
+    "max": 298.1619999420017,
+    "per_run": [
+     298.1619999420017,
+     277.44812989188495,
+     282.38909270231693
+    ]
+   },
+   "runs": 3,
+   "submitted": 6000,
+   "committed": 6000,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W100/G/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W100/G/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W100/G/run3/txs.jsonl"
+   ]
+  },
+  "v11_unified_W20": {
+   "label": "v1.1 unified",
+   "condition": "G",
+   "W": 20,
+   "mean_ms": {
+    "median_across_runs": 84.22423370124993,
+    "min": 83.46601947750007,
+    "max": 90.2826094581249,
+    "per_run": [
+     84.22423370124993,
+     83.46601947750007,
+     90.2826094581249
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 82.402825,
+    "min": 81.76898,
+    "max": 85.000416,
+    "per_run": [
+     82.402825,
+     81.76898,
+     85.000416
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 114.433858,
+    "min": 112.585656,
+    "max": 133.586375,
+    "per_run": [
+     114.433858,
+     112.585656,
+     133.586375
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 37.503975999999994,
+    "min": 36.94771,
+    "max": 38.9452335,
+    "per_run": [
+     38.9452335,
+     37.503975999999994,
+     36.94771
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 42.936867,
+    "min": 42.6921085,
+    "max": 47.223657,
+    "per_run": [
+     42.6921085,
+     42.936867,
+     47.223657
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 234.59168633737232,
+    "min": 219.1311674116479,
+    "max": 236.2010353042236,
+    "per_run": [
+     234.59168633737232,
+     236.2010353042236,
+     219.1311674116479
+    ]
+   },
+   "runs": 3,
+   "submitted": 6000,
+   "committed": 6000,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W20/G/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W20/G/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_unified_W20/G/run3/txs.jsonl"
+   ]
+  },
+  "v11_icprov_W20": {
+   "label": "v1.1 InvokeChaincode (icprov->icrep)",
+   "condition": "G",
+   "W": 20,
+   "mean_ms": {
+    "median_across_runs": 91.81314475374991,
+    "min": 80.35942262812499,
+    "max": 103.62258390125002,
+    "per_run": [
+     103.62258390125002,
+     91.81314475374991,
+     80.35942262812499
+    ]
+   },
+   "p50_ms": {
+    "median_across_runs": 88.9056,
+    "min": 78.782293,
+    "max": 94.260226,
+    "per_run": [
+     94.260226,
+     88.9056,
+     78.782293
+    ]
+   },
+   "p95_ms": {
+    "median_across_runs": 126.689711,
+    "min": 106.355007,
+    "max": 155.96751,
+    "per_run": [
+     155.96751,
+     126.689711,
+     106.355007
+    ]
+   },
+   "endorse_median_ms": {
+    "median_across_runs": 41.5215965,
+    "min": 36.9985055,
+    "max": 45.305258,
+    "per_run": [
+     45.305258,
+     41.5215965,
+     36.9985055
+    ]
+   },
+   "order_commit_median_ms": {
+    "median_across_runs": 45.680603500000004,
+    "min": 41.0842535,
+    "max": 47.582153,
+    "per_run": [
+     47.582153,
+     45.680603500000004,
+     41.0842535
+    ]
+   },
+   "steady_tps": {
+    "median_across_runs": 215.5320707704138,
+    "min": 191.71133814574083,
+    "max": 246.03875152773176,
+    "per_run": [
+     191.71133814574083,
+     215.5320707704138,
+     246.03875152773176
+    ]
+   },
+   "runs": 3,
+   "submitted": 6000,
+   "committed": 6000,
+   "errors": 0,
+   "invariant_holds_all": true,
+   "files": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W20/G/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W20/G/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W20/G/run3/txs.jsonl"
+   ]
+  }
+ },
+ "derived": {
+  "invariance_W1_p50_ratio_v11_over_v10": 1.0537590228291405,
+  "invariance_W100_tps_ratio_v11_over_v10": 1.014768580746186,
+  "ic_over_unified_W1_p50": 0.9898352970490646,
+  "ic_minus_unified_W1_p50_ms": -0.7711729999999903,
+  "ic_minus_unified_W1_endorse_ms": 4.508078500000003,
+  "ic_minus_unified_W1_order_commit_ms": -1.337327000000002,
+  "ic_over_unified_W20_tps": 0.9187540877320418,
+  "ic_over_unified_W100_tps": 0.8828786041889163,
+  "enforced_minus_unenforced_W1_p50_ms": -1.6343149999999866,
+  "enforced_minus_unenforced_W1_endorse_ms": 4.234375499999999
+ }
+}

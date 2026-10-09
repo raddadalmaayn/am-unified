@@ -1,0 +1,2101 @@
+{
+  "chaincode": "gate11",
+  "run_tag": "mv0b3l7r",
+  "init": "initialized",
+  "started_with": "enforced mapping policy, reference policy installed",
+  "gate": {
+    "eventType": "PRINT_JOB_START",
+    "dimension": "quality",
+    "minScore": 0.6,
+    "minEvents": 6,
+    "maxCI": 0.62,
+    "enforced": true
+  },
+  "gate_on_outcome_event_refused": true,
+  "gate_on_outcome_error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, INSPECTION is not an authorization event type: gates apply only to authorizing a future activity, never to recording an outcome",
+  "low_weight_rater": {
+    "key": "Org2MSP/org2admin",
+    "overturned_disputes": 10,
+    "meta_rating_quality": {
+      "weight_applied": [
+        0.25196608797513903,
+        0.25196608797513903
+      ],
+      "fresh_rater_weight": [
+        0.7672612419124244,
+        0.7672612419124244
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "actor": "gt-mfr-pass",
+      "label": "gt-mfr-pass-mv0b3l7r",
+      "accepted": true,
+      "error": null,
+      "score": 0.8771208916970262,
+      "alpha": 14.276159777044834,
+      "beta": 2,
+      "total_events": 16,
+      "ci": [
+        0.6854448015538634,
+        0.983731733402206
+      ],
+      "ci_width": 0.29828693184834254,
+      "score_ok": true,
+      "events_ok": true,
+      "ci_ok": true,
+      "history_before": 1,
+      "history_after": 2,
+      "stage_before": "MATERIAL_CERTIFIED",
+      "stage_after": "MATERIAL_CERTIFIED"
+    },
+    {
+      "actor": "gt-mfr-lowscore",
+      "label": "gt-mfr-lowscore-mv0b3l7r",
+      "accepted": false,
+      "error": "authorization refused: actor gt-mfr-lowscore-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.500 (required=0.600), events=24 (required=6), CI width=0.401 (max=0.620)",
+      "score": 0.5,
+      "alpha": 11.207126291422949,
+      "beta": 11.207126291422949,
+      "total_events": 24,
+      "ci": [
+        0.29956082122759264,
+        0.7004391787724071
+      ],
+      "ci_width": 0.4008783575448145,
+      "score_ok": false,
+      "events_ok": true,
+      "ci_ok": true,
+      "history_before": 1,
+      "history_after": 1,
+      "stage_before": "MATERIAL_CERTIFIED",
+      "stage_after": "MATERIAL_CERTIFIED"
+    },
+    {
+      "actor": "gt-mfr-few",
+      "label": "gt-mfr-few-mv0b3l7r",
+      "accepted": false,
+      "error": "authorization refused: actor gt-mfr-few-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.717 (required=0.600), events=4 (required=6), CI width=0.594 (max=0.620)",
+      "score": 0.717076264438262,
+      "alpha": 5.0690428147679105,
+      "beta": 2,
+      "total_events": 4,
+      "ci": [
+        0.36346145877269176,
+        0.9572576064534415
+      ],
+      "ci_width": 0.5937961476807497,
+      "score_ok": true,
+      "events_ok": false,
+      "ci_ok": true,
+      "history_before": 1,
+      "history_after": 1,
+      "stage_before": "MATERIAL_CERTIFIED",
+      "stage_after": "MATERIAL_CERTIFIED"
+    },
+    {
+      "actor": "gt-mfr-wideci",
+      "label": "gt-mfr-wideci-mv0b3l7r",
+      "accepted": false,
+      "error": "authorization refused: actor gt-mfr-wideci-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.668 (required=0.600), events=8 (required=6), CI width=0.663 (max=0.620)",
+      "score": 0.6675382052136759,
+      "alpha": 4.015728818661454,
+      "beta": 2,
+      "total_events": 8,
+      "ci": [
+        0.28487380249365235,
+        0.9474362548082178
+      ],
+      "ci_width": 0.6625624523145655,
+      "score_ok": true,
+      "events_ok": true,
+      "ci_ok": false,
+      "history_before": 1,
+      "history_after": 1,
+      "stage_before": "MATERIAL_CERTIFIED",
+      "stage_after": "MATERIAL_CERTIFIED"
+    }
+  ],
+  "outcome_recorded_for_refused_actor": {
+    "actor": "gt-mfr-lowscore-mv0b3l7r",
+    "inspection_accepted": true,
+    "error": null,
+    "stage_after": "INSPECTION_FAILED",
+    "beta_before": 11.207126291422949,
+    "beta_after": 11.974396144861515,
+    "events_before": 24,
+    "events_after": 26
+  },
+  "authorization_event_through_bridge_refused": true,
+  "bridge_auth_error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, PRINT_JOB_START is an authorization event and carries no rating: use AuthorizeActivity",
+  "transactions": 135,
+  "failed_unexpected": 5,
+  "log": [
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "SetMappingEnforcement",
+      "args": [
+        "true"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 68.143625
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 62.876794
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 64.153859
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "AddStake",
+      "args": [
+        "20000"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 59.943435
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "AddStake",
+      "args": [
+        "100000"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 54.184019
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-mfr-pass-mv0b3l7r",
+        "manufacturer"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 56.112962
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-mfr-lowscore-mv0b3l7r",
+        "manufacturer"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 56.948308
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-mfr-few-mv0b3l7r",
+        "manufacturer"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 59.789521
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-mfr-wideci-mv0b3l7r",
+        "manufacturer"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 59.876827
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "manufacturer"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 56.861472
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-sup-mv0b3l7r",
+        "supplier"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 61.016782
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RegisterActor",
+      "args": [
+        "gt-lab-mv0b3l7r",
+        "inspector"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 48.202358
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "SetReputationGate",
+      "args": [
+        "PRINT_JOB_START",
+        "quality",
+        "0.60",
+        "6",
+        "0.62",
+        "true"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 64.658194
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "SetReputationGate",
+      "args": [
+        "INSPECTION",
+        "quality",
+        "0.60",
+        "6",
+        "0",
+        "true"
+      ],
+      "ok": false,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, INSPECTION is not an authorization event type: gates apply only to authorizing a future activity, never to recording an outcome",
+      "ms": 16.884838
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P0",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P0-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 73.206929
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P0",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P0-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 73.667338
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P0",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P0-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.110056
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P1",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P1-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 75.73646
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P1",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P1-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 71.523081
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P1",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P1-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.963865
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P2",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P2-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.781937
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P2",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P2-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 71.068485
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P2",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P2-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 65.376745
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P3",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P3-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 70.380942
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P3",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P3-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.303852
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P3",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P3-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.065336
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P4",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P4-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.257478
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P4",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P4-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 86.782833
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P4",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P4-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 78.377545
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P5",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P5-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 81.272802
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P5",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P5-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.988337
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P5",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P5-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 78.954066
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P6",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P6-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 88.903005
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P6",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P6-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 86.667912
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P6",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P6-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 83.038112
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P7",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P7-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 82.208474
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P7",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P7-pj",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 83.21405
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P7",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P7-in",
+        "gt-mfr-pass-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 82.09337
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P8",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P8-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.571708
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P8",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P8-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.805085
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P8",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P8-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.009388
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P9",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P9-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.736945
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P9",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P9-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.543176
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P9",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P9-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 70.291039
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P10",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P10-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 76.147445
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P10",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P10-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 75.87283
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P10",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P10-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.162386
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P11",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P11-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.806815
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P11",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P11-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 71.012425
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P11",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P11-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.251825
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P12",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P12-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.150688
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P12",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P12-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.560583
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P12",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P12-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 73.151228
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P13",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P13-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.478344
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P13",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P13-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.919098
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P13",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P13-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.562983
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P14",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P14-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.181479
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P14",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P14-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.498237
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P14",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P14-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.582002
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P15",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P15-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.699727
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P15",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P15-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.817768
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P15",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P15-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 73.859123
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P16",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P16-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 78.122483
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P16",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P16-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 75.201895
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P16",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P16-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 90.665066
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P17",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P17-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.12301
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P17",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P17-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 85.800971
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P17",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P17-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.335549
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P18",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P18-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 86.811307
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P18",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P18-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.16812
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P18",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P18-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.082022
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P19",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P19-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.715662
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P19",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P19-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 79.978013
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P19",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P19-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 83.087319
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P20",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P20-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.424926
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P20",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P20-pj",
+        "gt-mfr-few-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.848731
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P20",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P20-in",
+        "gt-mfr-few-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.299432
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P21",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P21-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 91.958566
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P21",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P21-pj",
+        "gt-mfr-few-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 76.630089
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P21",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P21-in",
+        "gt-mfr-few-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 82.091776
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "AddArbitrator",
+      "args": [
+        "Org1MSP/user1"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 68.888927
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-0",
+        "1791510512"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.995033
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:ea3e8a3b480a22ca9ed60bce10e8a9d7",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 68.24497
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:8aca229c698192a994866ef7efa8d534",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 83.604809
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-1",
+        "1791510512"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 75.425089
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:a97a04fb4022ba1c4f31d7077d196f7a",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.318776
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:e15b3cf43fb1c5e96d45d5a603d9ae6a",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.226952
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-2",
+        "1791510512"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 47.815069
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:5f73ded88387085a20a59ab76957f2c5",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 59.46446
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:8fe1f657247539802b0c5d89e0f0428e",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 79.71659
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-3",
+        "1791510512"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 71.734559
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:27a30b5e020460f5c36902030c0b6dbf",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 73.427254
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:5ffc9a95a86df0a360e7af1338b57e75",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.930649
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-4",
+        "1791510513"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 63.220765
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:ef0b0958e721ebb8d7724792948acf75",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 63.095542
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:c370352260c6644b9deff93a3b8fd7ad",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 82.994274
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-5",
+        "1791510513"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 63.956942
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:a780d6936db4a53e428708969d122a0b",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 63.31029
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:56668f9d01a909cc9ca10e274f3670e2",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.832866
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-6",
+        "1791510513"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.172002
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:c6d92badac1d17b9132e4e059a0627fa",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 59.932018
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:95b54516518624e9d0dc2a3805f7f33a",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.236701
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-7",
+        "1791510513"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.527771
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:8e06a031ba4bdf18e6df1fae787b47f9",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.827232
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:fa1a8ac7bd0f4e9517aab63a81019d28",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.179757
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-8",
+        "1791510513"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.477398
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:4bba9b3fd10104c590980656aa189793",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.293704
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:6dcc388321ef6e6a63163119c2cec024",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.852802
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "SubmitRating",
+      "args": [
+        "gt-victim-mv0b3l7r",
+        "quality",
+        "0",
+        "ev-9",
+        "1791510514"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 64.626311
+    },
+    {
+      "who": "Org1MSP/org1admin",
+      "fn": "InitiateDispute",
+      "args": [
+        "RATING:9227b4d72351696fd462a3764e7d6030",
+        "outcome misattributed"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 63.829065
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "ResolveDispute",
+      "args": [
+        "DISPUTE:269e101b9fd2f9b14a06f9393f1ebf55",
+        "overturned",
+        "evidence did not support the rating"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 87.322018
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P22",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P22-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 89.99653
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P22",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P22-pj",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 74.702815
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P22",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P22-in",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.615593
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P23",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P23-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 88.91494
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P23",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P23-pj",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 84.474276
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P23",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P23-in",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 75.519612
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P24",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P24-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 78.077808
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P24",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P24-pj",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.133424
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P24",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P24-in",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 71.732694
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P25",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P25-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.680065
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P25",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P25-pj",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 68.072704
+    },
+    {
+      "who": "Org2MSP/org2admin",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P25",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P25-in",
+        "gt-mfr-wideci-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.206687
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-pass",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-pass",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 77.643187
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-pass",
+        "PRINT_JOB_START",
+        "gt-mfr-pass-mv0b3l7r",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-pass-auth"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 61.690432
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-lowscore",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-lowscore",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 70.645211
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-lowscore",
+        "PRINT_JOB_START",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-lowscore-auth"
+      ],
+      "ok": false,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, authorization refused: actor gt-mfr-lowscore-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.500 (required=0.600), events=24 (required=6), CI width=0.401 (max=0.620)",
+      "ms": 11.097765
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-few",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-few",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 67.734397
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-few",
+        "PRINT_JOB_START",
+        "gt-mfr-few-mv0b3l7r",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-few-auth"
+      ],
+      "ok": false,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, authorization refused: actor gt-mfr-few-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.717 (required=0.600), events=4 (required=6), CI width=0.594 (max=0.620)",
+      "ms": 10.16369
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-wideci",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-wideci",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 69.449142
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "AuthorizeActivity",
+      "args": [
+        "gt-mv0b3l7r-AUTH-gt-mfr-wideci",
+        "PRINT_JOB_START",
+        "gt-mfr-wideci-mv0b3l7r",
+        "h-gt-mv0b3l7r-AUTH-gt-mfr-wideci-auth"
+      ],
+      "ok": false,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, authorization refused: actor gt-mfr-wideci-mv0b3l7r does not meet the reputation gate for PRINT_JOB_START: score=0.668 (required=0.600), events=8 (required=6), CI width=0.663 (max=0.620)",
+      "ms": 11.063481
+    },
+    {
+      "who": "Org1MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P26",
+        "MATERIAL_CERTIFICATION",
+        "h-gt-mv0b3l7r-P26-mc",
+        "gt-sup-mv0b3l7r",
+        "1",
+        "compliance",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 72.105756
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P26",
+        "PRINT_JOB",
+        "h-gt-mv0b3l7r-P26-pj",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 66.981026
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P26",
+        "INSPECTION",
+        "h-gt-mv0b3l7r-P26-in",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "0",
+        "quality",
+        "ev"
+      ],
+      "ok": true,
+      "error": null,
+      "ms": 68.43377
+    },
+    {
+      "who": "Org2MSP/user1",
+      "fn": "RecordProvenanceWithReputation",
+      "args": [
+        "gt-mv0b3l7r-P26x",
+        "PRINT_JOB_START",
+        "h",
+        "gt-mfr-lowscore-mv0b3l7r",
+        "1",
+        "quality",
+        "ev"
+      ],
+      "ok": false,
+      "error": "10 ABORTED: failed to endorse transaction, see attached details for more info chaincode response 500, PRINT_JOB_START is an authorization event and carries no rating: use AuthorizeActivity",
+      "ms": 10.132465
+    }
+  ]
+}

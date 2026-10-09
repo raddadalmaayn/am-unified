@@ -1,0 +1,33 @@
+{
+  "source": "am-unified/results/phase13-lifecycle-20260813T032245Z/lifecycle_assertion.json",
+  "run_id": "LCA-msqydday",
+  "chaincode": "unified",
+  "reverified_at": "2026-10-09T01:27:45.366Z",
+  "predicate": "any linked rating with actorId === trial actor (two independent reads)",
+  "conditions": {
+    "PRINT_JOB_on_absent_asset": {
+      "n": 100,
+      "assets_found": 0,
+      "link_entries_seen_total": 0,
+      "links_naming_rejected_actor_via_trust_report": 0,
+      "links_naming_rejected_actor_via_link_keys": 0,
+      "detail": []
+    },
+    "INSPECTION_on_material_certified": {
+      "n": 100,
+      "assets_found": 100,
+      "link_entries_seen_total": 100,
+      "links_naming_rejected_actor_via_trust_report": 0,
+      "links_naming_rejected_actor_via_link_keys": 0,
+      "detail": []
+    },
+    "CERTIFICATION_on_material_certified": {
+      "n": 100,
+      "assets_found": 100,
+      "link_entries_seen_total": 100,
+      "links_naming_rejected_actor_via_trust_report": 0,
+      "links_naming_rejected_actor_via_link_keys": 0,
+      "detail": []
+    }
+  }
+}

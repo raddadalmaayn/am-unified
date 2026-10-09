@@ -1,0 +1,22 @@
+### [icprov] build (tags: icprov)
+60b15c265829730d63e0c913636f3b50930da9be617affb1e5ffd76e1425e111  am-unified/build/rev/icprov/icprov_ccaas
+sha256:22b8dfdfbdf429a72c8a1577b004d4d62f83040d08b0739ea9f1d7a3a5d11252
+### [icprov] package
+### [icprov] install
+[34m2026-10-08 18:38:10.632 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: icprov_1.1:ed3cf1c8a6f475aff0d164ea939ae19a0099fcce0497dea1104b42fa1bab1035
+[34m2026-10-08 18:38:10.713 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: icprov_1.1:ed3cf1c8a6f475aff0d164ea939ae19a0099fcce0497dea1104b42fa1bab1035
+PACKAGE_ID=icprov_1.1:ed3cf1c8a6f475aff0d164ea939ae19a0099fcce0497dea1104b42fa1bab1035
+### [icprov] CCAAS containers
+  started peer0org1_icprov_ccaas
+  started peer0org2_icprov_ccaas
+### [icprov] approve
+[34m2026-10-08 18:38:14.693 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [979d74dc7e653e47309e21a608ef311d0dbd92abc2e8c921bdab23ead591927b] committed with status (VALID) at localhost:7051
+[34m2026-10-08 18:38:14.782 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [95f4ebdc2a231909eb75dd73397c575655ca0e025d9882a75fe1c3b1ce4f4b1f] committed with status (VALID) at localhost:9051
+### [icprov] commit
+[34m2026-10-08 18:38:14.884 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [5c6ab91e44c359853215465efa703e9a3beac6f1b265c7af844edc0d9a40ff4d] committed with status (VALID) at localhost:9051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [icprov] DEPLOY_DONE
+
+real	0m6.620s
+user	0m2.203s
+sys	0m0.829s

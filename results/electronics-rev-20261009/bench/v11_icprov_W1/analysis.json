@@ -1,0 +1,366 @@
+{
+  "generated_at": "2026-10-09T01:24:54.078Z",
+  "source_root": "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1",
+  "files_read": [
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run1/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run2/txs.jsonl",
+    "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run3/txs.jsonl"
+  ],
+  "note": "Computed exclusively from txs.jsonl records.",
+  "per_run": [
+    {
+      "run_id": "Smv090cv5-C-r1",
+      "condition": "C",
+      "run_index": 1,
+      "file": "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run1/txs.jsonl",
+      "malformed_lines": 0,
+      "submitted": 500,
+      "committed": 500,
+      "warmup_count": 23,
+      "steady_count": 477,
+      "observed_worker_slots": 1,
+      "errors_by_class": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "unclassified": 0,
+      "error_total": 0,
+      "invariant_holds": true,
+      "latency_total_ms": {
+        "n": 477,
+        "mean": 78.20530869811317,
+        "p50": 78.174886,
+        "p95": 95.358452,
+        "p99": 108.768395,
+        "min": 42.594366,
+        "max": 117.183546
+      },
+      "latency_endorse_ms": {
+        "n": 477,
+        "median": 33.123282
+      },
+      "latency_order_commit_ms": {
+        "n": 477,
+        "median": 43.567462
+      },
+      "steady_state": {
+        "window_ms": 37407.036995,
+        "tps": 12.751611416423014,
+        "count": 477,
+        "W": 1,
+        "total": 500,
+        "t_start_ns": "272500490332929",
+        "t_end_ns": "272537897369924",
+        "definition": "E1 (steady.js): interval during which exactly W transactions were in flight throughout"
+      },
+      "steady_state_legacy_superseded": {
+        "window_ms": 37251.544554,
+        "tps": 12.751149131855136,
+        "retained_count": 476,
+        "dropped_drain_count": 1,
+        "drain_rule": "trailing `observed_worker_slots` completions excluded",
+        "status": "SUPERSEDED by E1 — not a reported result, not a source of any paper number"
+      },
+      "suspect_low_steady_count": false
+    },
+    {
+      "run_id": "Smv09gpge-C-r2",
+      "condition": "C",
+      "run_index": 2,
+      "file": "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run2/txs.jsonl",
+      "malformed_lines": 0,
+      "submitted": 500,
+      "committed": 500,
+      "warmup_count": 24,
+      "steady_count": 476,
+      "observed_worker_slots": 1,
+      "errors_by_class": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "unclassified": 0,
+      "error_total": 0,
+      "invariant_holds": true,
+      "latency_total_ms": {
+        "n": 476,
+        "mean": 75.30351346008406,
+        "p50": 75.096563,
+        "p95": 90.120768,
+        "p99": 92.417841,
+        "min": 42.847698,
+        "max": 99.315886
+      },
+      "latency_endorse_ms": {
+        "n": 476,
+        "median": 32.5765645
+      },
+      "latency_order_commit_ms": {
+        "n": 476,
+        "median": 42.607434999999995
+      },
+      "steady_state": {
+        "window_ms": 35943.624384,
+        "tps": 13.242960557196545,
+        "count": 476,
+        "W": 1,
+        "total": 500,
+        "t_start_ns": "273263192117863",
+        "t_end_ns": "273299135742247",
+        "definition": "E1 (steady.js): interval during which exactly W transactions were in flight throughout"
+      },
+      "steady_state_legacy_superseded": {
+        "window_ms": 35777.438004,
+        "tps": 13.248573023786825,
+        "retained_count": 475,
+        "dropped_drain_count": 1,
+        "drain_rule": "trailing `observed_worker_slots` completions excluded",
+        "status": "SUPERSEDED by E1 — not a reported result, not a source of any paper number"
+      },
+      "suspect_low_steady_count": false
+    },
+    {
+      "run_id": "Smv09x0nc-C-r3",
+      "condition": "C",
+      "run_index": 3,
+      "file": "am-unified/results/electronics-rev-20261009/bench/v11_icprov_W1/C/run3/txs.jsonl",
+      "malformed_lines": 0,
+      "submitted": 500,
+      "committed": 500,
+      "warmup_count": 31,
+      "steady_count": 469,
+      "observed_worker_slots": 1,
+      "errors_by_class": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "unclassified": 0,
+      "error_total": 0,
+      "invariant_holds": true,
+      "latency_total_ms": {
+        "n": 469,
+        "mean": 67.59344425373132,
+        "p50": 65.752805,
+        "p95": 82.928741,
+        "p99": 87.181024,
+        "min": 43.011736,
+        "max": 89.126093
+      },
+      "latency_endorse_ms": {
+        "n": 469,
+        "median": 24.531409
+      },
+      "latency_order_commit_ms": {
+        "n": 469,
+        "median": 40.947368
+      },
+      "steady_state": {
+        "window_ms": 31796.500014,
+        "tps": 14.750051099759386,
+        "count": 469,
+        "W": 1,
+        "total": 500,
+        "t_start_ns": "274024115053568",
+        "t_end_ns": "274055911553582",
+        "definition": "E1 (steady.js): interval during which exactly W transactions were in flight throughout"
+      },
+      "steady_state_legacy_superseded": {
+        "window_ms": 31661.578888,
+        "tps": 14.749738212739505,
+        "retained_count": 468,
+        "dropped_drain_count": 1,
+        "drain_rule": "trailing `observed_worker_slots` completions excluded",
+        "status": "SUPERSEDED by E1 — not a reported result, not a source of any paper number"
+      },
+      "suspect_low_steady_count": false
+    }
+  ],
+  "per_condition": {
+    "C": {
+      "condition": "C",
+      "runs": 3,
+      "n_total": 1500,
+      "committed_total": 1500,
+      "error_total": 0,
+      "errors_by_class_total": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "zero_event_upper_bounds": {
+        "MVCC_READ_CONFLICT": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "PHANTOM_READ_CONFLICT": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "ENDORSEMENT_POLICY_FAILURE": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "CHAINCODE_REJECT": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "ENDORSE_MISMATCH": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "GATEWAY_DEADLINE": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "GATEWAY_UNAVAILABLE": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "ORDERER_UNAVAILABLE": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "COMMIT_TIMEOUT": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        },
+        "OTHER": {
+          "rule_of_three_upper_pct": 0.2,
+          "wilson_upper_pct": 0.2554524359480413
+        }
+      },
+      "invariant_holds_all_runs": true,
+      "per_run": [
+        {
+          "run_index": 1,
+          "submitted": 500,
+          "committed": 500,
+          "mean": 78.20530869811317,
+          "p50": 78.174886,
+          "p95": 95.358452,
+          "p99": 108.768395,
+          "min": 42.594366,
+          "max": 117.183546,
+          "endorse_median": 33.123282,
+          "order_commit_median": 43.567462,
+          "steady_tps": 12.751611416423014,
+          "steady_tps_legacy_superseded": 12.751149131855136,
+          "errors_by_class": {
+            "MVCC_READ_CONFLICT": 0,
+            "PHANTOM_READ_CONFLICT": 0,
+            "ENDORSEMENT_POLICY_FAILURE": 0,
+            "CHAINCODE_REJECT": 0,
+            "ENDORSE_MISMATCH": 0,
+            "GATEWAY_DEADLINE": 0,
+            "GATEWAY_UNAVAILABLE": 0,
+            "ORDERER_UNAVAILABLE": 0,
+            "COMMIT_TIMEOUT": 0,
+            "OTHER": 0
+          }
+        },
+        {
+          "run_index": 2,
+          "submitted": 500,
+          "committed": 500,
+          "mean": 75.30351346008406,
+          "p50": 75.096563,
+          "p95": 90.120768,
+          "p99": 92.417841,
+          "min": 42.847698,
+          "max": 99.315886,
+          "endorse_median": 32.5765645,
+          "order_commit_median": 42.607434999999995,
+          "steady_tps": 13.242960557196545,
+          "steady_tps_legacy_superseded": 13.248573023786825,
+          "errors_by_class": {
+            "MVCC_READ_CONFLICT": 0,
+            "PHANTOM_READ_CONFLICT": 0,
+            "ENDORSEMENT_POLICY_FAILURE": 0,
+            "CHAINCODE_REJECT": 0,
+            "ENDORSE_MISMATCH": 0,
+            "GATEWAY_DEADLINE": 0,
+            "GATEWAY_UNAVAILABLE": 0,
+            "ORDERER_UNAVAILABLE": 0,
+            "COMMIT_TIMEOUT": 0,
+            "OTHER": 0
+          }
+        },
+        {
+          "run_index": 3,
+          "submitted": 500,
+          "committed": 500,
+          "mean": 67.59344425373132,
+          "p50": 65.752805,
+          "p95": 82.928741,
+          "p99": 87.181024,
+          "min": 43.011736,
+          "max": 89.126093,
+          "endorse_median": 24.531409,
+          "order_commit_median": 40.947368,
+          "steady_tps": 14.750051099759386,
+          "steady_tps_legacy_superseded": 14.749738212739505,
+          "errors_by_class": {
+            "MVCC_READ_CONFLICT": 0,
+            "PHANTOM_READ_CONFLICT": 0,
+            "ENDORSEMENT_POLICY_FAILURE": 0,
+            "CHAINCODE_REJECT": 0,
+            "ENDORSE_MISMATCH": 0,
+            "GATEWAY_DEADLINE": 0,
+            "GATEWAY_UNAVAILABLE": 0,
+            "ORDERER_UNAVAILABLE": 0,
+            "COMMIT_TIMEOUT": 0,
+            "OTHER": 0
+          }
+        }
+      ],
+      "median_across_runs": {
+        "p50": 75.096563,
+        "steady_tps": 13.242960557196545,
+        "steady_tps_legacy_superseded": 13.248573023786825,
+        "mean": 75.30351346008406,
+        "p95": 90.120768,
+        "p99": 92.417841,
+        "endorse_median": 32.5765645,
+        "order_commit_median": 42.607434999999995
+      },
+      "spread_across_runs": {
+        "p50_min": 65.752805,
+        "p50_max": 78.174886,
+        "p50_spread": 12.422081000000006,
+        "tps_min": 12.751611416423014,
+        "tps_max": 14.750051099759386,
+        "tps_spread": 1.9984396833363718
+      }
+    }
+  }
+}

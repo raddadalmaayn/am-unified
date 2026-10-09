@@ -1,0 +1,22 @@
+### [scen11] build (tags: -)
+a180663277444a77a1a4c3d6dc09a32a69d7f3fef4b0742ce61f0663dbeafd43  am-unified/build/rev/scen11/scen11_ccaas
+sha256:3f6ffbc5bce54c89a7bc5e5ef4f2a82582f73954d545e24cb3f48483d4d7e6c1
+### [scen11] package
+### [scen11] install
+[34m2026-10-08 18:38:21.911 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: scen11_1.1:df43f9897f9cf378f8cd5e0d045a2fc76445f148ca4fadf19eb917254c41837f
+[34m2026-10-08 18:38:21.985 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: scen11_1.1:df43f9897f9cf378f8cd5e0d045a2fc76445f148ca4fadf19eb917254c41837f
+PACKAGE_ID=scen11_1.1:df43f9897f9cf378f8cd5e0d045a2fc76445f148ca4fadf19eb917254c41837f
+### [scen11] CCAAS containers
+  started peer0org1_scen11_ccaas
+  started peer0org2_scen11_ccaas
+### [scen11] approve
+[34m2026-10-08 18:38:25.610 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [1df9902c7610be5242b0ba6dad811a992bfb70f50eba7f4a89e4e7acd5263280] committed with status (VALID) at localhost:7051
+[34m2026-10-08 18:38:25.728 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8855bce5c04fc7e191bc4a1498f3968ae240834e62e965744fa8cf47bb1d6da4] committed with status (VALID) at localhost:9051
+### [scen11] commit
+[34m2026-10-08 18:38:25.880 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [20f1def8b3646a31a54b79cc1bc767a701a6fb9f67bac1456fe9aa2072ac8608] committed with status (VALID) at localhost:9051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [scen11] DEPLOY_DONE
+
+real	0m5.378s
+user	0m2.087s
+sys	0m0.809s

@@ -15,12 +15,38 @@ Traditional blockchain supply-chain solutions address provenance *or* reputation
 ## Key Features
 
 - **Atomic provenance + reputation** — one Fabric transaction records a lifecycle event *and* updates the Bayesian reputation accumulator
-- **Reputation gates** — block actors below a trust threshold from participating in critical lifecycle steps
+- **Reputation-gated authorization** — `AuthorizeActivity` refuses to authorize a future activity (default types `PRINT_JOB_START`, `PART_RELEASE`) for an actor below a gate; outcomes are never gated (v1.1)
 - **Runtime-configurable reputation dimensions** — `InitConfig` seeds quality, delivery, compliance and warranty; `AddDimension` and `UpdateConfig` change the set at runtime (admin-restricted)
-- **Wilson confidence intervals** — uncertainty quantification on every score
+- **Bayesian credible intervals** — equal-tailed 95% interval of the Beta posterior, computed deterministically (v1.1; v1.0 used the Wilson interval)
 - **Temporal decay** — exponential time-decay toward an uninformative prior (λ = 0.98/day)
 - **Stake-backed ratings** — economic skin-in-the-game deters dishonest ratings; slash mechanism penalises bad actors
 - **Lightweight on-chain footprint** — measured mean 450 B per provenance-event value in world state (429–487 B across three sampled event types); bulk artefacts stored off-chain (S3/MinIO) with SHA-256 binding
+
+## Revision v1.1 (Electronics review, October 2026)
+
+Tag `v1.0-smartcities` (commit `089d99c`) is the implementation evaluated in the
+submitted manuscript and is unchanged. v1.1 revises the chaincode in response to
+peer review:
+
+- two-sided Beta update `α ← α + w·v`, `β ← β + w·(1−v)` (v1.0 incremented one side);
+- 95% Beta credible interval for scores, reports and gates, with a portable
+  `exp`/`log` (`detmath.go`) so endorsers on different CPUs round identically;
+- gates only on authorization events, through `IntegrationContract:AuthorizeActivity`;
+  the bridge records outcomes and is never gated; gate reads fail closed;
+- identities keyed on `<MSPID>/<subject CN>`; actor registry (`RegisterActor`),
+  on-chain mapping rules (`SetMappingRule`) and an organization-level
+  counterparty guard (`SetMappingEnforcement`, on by default);
+- event strings equal to lifecycle stage names rejected on every path;
+- rating and dispute IDs include the transaction ID; `ResetStake` admin-only;
+- the InvokeChaincode arrangement built from the same source with build tags
+  `icprov` / `icrep` (`main_icprov.go`, `main_icrep.go`, `ic_prov.go`, `ic_rep.go`);
+- unit tests: `cd chaincode/unified && go test -mod=vendor ./...`.
+
+Revision experiments (single-host network only) and their outputs are under
+`results/electronics-rev-20261009/`; drivers are `scripts/rev_bench_session.sh`,
+`scripts/rev_experiments.sh` and `scripts/deploy_ccaas_singlehost.sh`, the
+offline simulation is `simulation/reputation_sim.py`, and the manuscript tables
+are aggregated by `analysis/rev_tables.py`.
 
 ## Repository Structure
 

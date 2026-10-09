@@ -1,0 +1,173 @@
+{
+  "run_tag": "mv0adbkx",
+  "chaincodes": {
+    "v10": "unified",
+    "v11_unenforced": "unified11",
+    "v11_enforced": "scen11"
+  },
+  "org1_user1_stake_on_v10": {
+    "actorId": "user1",
+    "balance": 340000,
+    "locked": 0,
+    "updatedAt": 1791508715
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "description": "Org2 identity with the same CN as a staked Org1 identity submits a bridge rating without staking",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:043ed083d92908c6f97e0f0975fc3f11"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "caller has insufficient stake to submit ratings: have 0.00, require 10000.00"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": "v1.0 keys stake on CN only (STAKE:user1); v1.1 keys it on Org2MSP/user1"
+    },
+    {
+      "id": "S2",
+      "description": "Second identity of the manufacturer's own organization rates the manufacturer (bridge, PRINT_JOB)",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:ac53cbdd5dbac901a9b43cb309ee716d"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "mapping policy: Org1MSP cannot rate sec-mfr-mv0adbkx, which belongs to the same organization"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": "v1.0 has no notion of the rated actor's organization"
+    },
+    {
+      "id": "S3",
+      "description": "Control: counterparty organization holding the inspector role rates the manufacturer",
+      "v10": null,
+      "v11": {
+        "accepted": true,
+        "detail": "RATING:67ddf2a2c484b9fbf332e505cbd5f768"
+      },
+      "v11_expected_accepted": true,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S4",
+      "description": "Rating names an actor label that no organization registered",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:1064e1ec028fc2b9d8f74a311bd4ce23"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "mapping policy: rated actor ghost-mv0adbkx is not registered"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S5",
+      "description": "MATERIAL_CERTIFICATION rates a logistics actor instead of a supplier",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:fc8db16b528a48b2e838dee03a37d1e1"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "mapping policy: MATERIAL_CERTIFICATION rates a supplier, but sec-log-mv0adbkx is registered as logistics"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S6",
+      "description": "MATERIAL_CERTIFICATION rates the supplier in the delivery dimension",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:8700ec1a6122dc946eec57d5c617fd4d"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "mapping policy: MATERIAL_CERTIFICATION does not rate dimension delivery"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S7",
+      "description": "Org2 administrator re-binds a label registered by Org1",
+      "v10": null,
+      "v11": {
+        "accepted": false,
+        "detail": "actor sec-mfr-mv0adbkx is registered to Org1MSP and cannot be re-bound by Org2MSP"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": "v1.0 has no registry"
+    },
+    {
+      "id": "S8",
+      "description": "Client identity (NodeOU client) registers an actor label for its organization",
+      "v10": null,
+      "v11": {
+        "accepted": false,
+        "detail": "unauthorized: only an administrator of Org1MSP can register actors"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S9",
+      "description": "Direct SubmitRating by the rated actor's own organization",
+      "v10": {
+        "accepted": true,
+        "detail": "RATING:89325e254adcf999cfb5723a9d36e5e8"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "mapping policy: Org1MSP cannot rate sec-mfr-mv0adbkx, which belongs to the same organization"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S10",
+      "description": "Arbitrary caller zeroes a stake record with ResetStake",
+      "v10": {
+        "accepted": true,
+        "detail": "ok"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "unauthorized: admin role required"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": null
+    },
+    {
+      "id": "S11",
+      "description": "Administrator places a reputation gate on an outcome event (INSPECTION)",
+      "v10": {
+        "accepted": true,
+        "detail": "ok"
+      },
+      "v11": {
+        "accepted": false,
+        "detail": "INSPECTION is not an authorization event type: gates apply only to authorizing a future activity, never to recording an outcome"
+      },
+      "v11_expected_accepted": false,
+      "v11_as_expected": true,
+      "note": "v1.0 accepts a gate on any event string (a non-enforced gate on an unused string is used here to avoid disturbing the v1.0 namespace)"
+    }
+  ],
+  "v11_all_as_expected": true
+}

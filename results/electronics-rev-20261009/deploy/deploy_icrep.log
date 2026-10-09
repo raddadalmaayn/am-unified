@@ -1,0 +1,22 @@
+### [icrep] build (tags: icrep)
+8957ce646351a3fe713bcbd1529f18c55039ed6512e92067941d92acbc71bb13  am-unified/build/rev/icrep/icrep_ccaas
+sha256:744d75730bc634bdc3dc144a875f35a0d5ae022f9510ce4f9d2c6c92773a5f3f
+### [icrep] package
+### [icrep] install
+[34m2026-10-08 18:38:04.130 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: icrep_1.1:0a74136867927ce99c2532e95b3da2b5327d5eaa5ead0a85df3a6bedfdfab7c1
+[34m2026-10-08 18:38:04.221 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: icrep_1.1:0a74136867927ce99c2532e95b3da2b5327d5eaa5ead0a85df3a6bedfdfab7c1
+PACKAGE_ID=icrep_1.1:0a74136867927ce99c2532e95b3da2b5327d5eaa5ead0a85df3a6bedfdfab7c1
+### [icrep] CCAAS containers
+  started peer0org1_icrep_ccaas
+  started peer0org2_icrep_ccaas
+### [icrep] approve
+[34m2026-10-08 18:38:07.914 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [7d2b32a1d3183ec811fcfb0f794ad634b4656623fdfeed92ddaa1d07f1d67209] committed with status (VALID) at localhost:7051
+[34m2026-10-08 18:38:08.049 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9ae7ff589342e74bdaa0ba201736269ed30cd37afdfbe281d9d5ab75a781e778] committed with status (VALID) at localhost:9051
+### [icrep] commit
+[34m2026-10-08 18:38:08.190 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [51f66c12c3b31080f57f06ff36535fd1681ffdba36cbc1742cb5d7fb4cd8c86d] committed with status (VALID) at localhost:7051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [icrep] DEPLOY_DONE
+
+real	0m9.814s
+user	0m13.720s
+sys	0m2.544s

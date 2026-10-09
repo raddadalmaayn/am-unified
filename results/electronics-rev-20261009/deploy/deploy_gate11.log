@@ -1,0 +1,18 @@
+### [gate11] build (tags: -)
+a180663277444a77a1a4c3d6dc09a32a69d7f3fef4b0742ce61f0663dbeafd43  am-unified/build/rev/gate11/gate11_ccaas
+sha256:7c427794e6bb63659da42fe5e570247ceb173082eff458ed43713d8b6f30f139
+### [gate11] package
+### [gate11] install
+[34m2026-10-08 19:48:21.578 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: gate11_1.1:bdcc4f832b1263770d063eb872d1c97161b019d0f79e13493655380037e39f0c
+[34m2026-10-08 19:48:21.652 MDT 0022 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: gate11_1.1:bdcc4f832b1263770d063eb872d1c97161b019d0f79e13493655380037e39f0c
+PACKAGE_ID=gate11_1.1:bdcc4f832b1263770d063eb872d1c97161b019d0f79e13493655380037e39f0c
+### [gate11] CCAAS containers
+  started peer0org1_gate11_ccaas
+  started peer0org2_gate11_ccaas
+### [gate11] approve
+[34m2026-10-08 19:48:25.259 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [c1e44d16223617461d40535fa70bb459ba90d5baf478e1daedc99fae335febfb] committed with status (VALID) at localhost:7051
+[34m2026-10-08 19:48:25.371 MDT 0032 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [63b8b445927ae43d0e8f10849c1954fae008dffd409f7df3a1d677502da0050a] committed with status (VALID) at localhost:9051
+### [gate11] commit
+[34m2026-10-08 19:48:25.479 MDT 0053 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [b1f5ab9345d203d4e8be507f5c24a6798cd6ebfeef5ad4f09334d042c285e0cd] committed with status (VALID) at localhost:9051
+Version: 1.1, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+### [gate11] DEPLOY_DONE

@@ -1,0 +1,20 @@
+════════════════════════════════════════════════════════════════════════
+ bench.js v2.2.0  session=Smv094pxn
+ out=am-unified/results/electronics-rev-20261009/bench/v10_unified_W100
+ conditions=G runs=1 cooldown=0ms 
+════════════════════════════════════════════════════════════════════════
+chaincode sha256 verified on all four nodes: 41f333d6ffcab44b...
+chaincode source commit: ecd829a0d325fb45209e24f04795e8cd36070d8b (chaincode tree dirty: false)
+gateway deadlines (ms): {"evaluate":15000,"endorse":60000,"submit":60000,"commitStatus":300000}
+ledger convergence timeout: 900000 ms
+grpc clients: 1
+setup: config already initialized
+setup: staked Admin
+setup: staked User1
+
+[G run1] W=100 total=2000 run_id=Smv094pxn-G-r1
+  submitted=2000 committed=2000 errors=0 invariant=OK
+  height delta: {"org1":342,"org2":342}  peers agree after: h=true hash=true
+  steady window 4742 ms of 6482 ms total
+
+Done. Results under am-unified/results/electronics-rev-20261009/bench/v10_unified_W100

@@ -22,7 +22,9 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { newGrpcConnection, gatewayFor, channelName, chaincodeName } = require('atomicity_comparison/harness/lib.js');
+const { newGrpcConnection, gatewayFor, channelName } = require('../atomicity_comparison/harness/lib.js');
+// Revision 2026-10: chaincode selectable (MS_CC), default as before.
+const chaincodeName = process.env.MS_CC || 'unified';
 const { TextDecoder } = require('util');
 const dec = new TextDecoder();
 
@@ -89,9 +91,19 @@ async function main() {
   if (report.linkedRatings && report.linkedRatings.length) {
     // The link entry is the PROV_REP_LINK record; the report surfaces it as the
     // binding between event and rating. Measure the binding object itself.
-    const link = rt.linkRecord || rt.link || null;
+    let link = rt.linkRecord || rt.link || null;
+    let linkSource = 'linkedRatings[0].linkRecord';
+    // Revision 2026-10: the revised chaincode returns PROV_REP_LINK entries
+    // directly (IntegrationContract:GetLinksForAsset), so the link entry is
+    // measured from world state instead of being carried forward.
+    if (!link) {
+      try {
+        const links = JSON.parse(dec.decode(await integ.evaluateTransaction('GetLinksForAsset', assetId)));
+        if (Array.isArray(links) && links.length) { link = links[0]; linkSource = `IntegrationContract:GetLinksForAsset(${assetId})[0]`; }
+      } catch { /* not available on this chaincode version */ }
+    }
     out.records.LinkIndex = link
-      ? { bytes: bytes(link), source: 'linkedRatings[0].linkRecord' }
+      ? { bytes: bytes(link), source: linkSource }
       : { bytes: null, source: 'NOT FOUND: no discrete link record exposed by any read-only query',
           note: 'PROV_REP_LINK is written under key PROV_REP_LINK:<assetID>:<txID>; no query API returns it standalone' };
   }

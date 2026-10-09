@@ -6,14 +6,15 @@
 #   - two peer orgs, not four
 #   - one orderer, not three, so there is no Raft leader/follower distinction
 #     and no consenter set to poll
-#   - crypto lives under AM/fabric-samples/test-network/organizations
+#   - crypto lives under $FS/test-network/organizations
 #   - channel is mychannel, not amchannel
 #
 # The orderer entry is still emitted, so bench.js's manifest shape is unchanged
 # and Phase 8 manifests stay directly comparable to the lab phases.
-export PATH=AM/fabric-samples/bin:$PATH
-export FABRIC_CFG_PATH=AM/fabric-samples/config
-TN=AM/fabric-samples/test-network
+FS=${FABRIC_SAMPLES:-$HOME/AM/fabric-samples}   # absolute; the peer CLI resolves relative MSP paths against FABRIC_CFG_PATH
+export PATH=$FS/bin:$PATH
+export FABRIC_CFG_PATH=$FS/config
+TN=$FS/test-network
 ORG=$TN/organizations
 CH=${1:-mychannel}
 

@@ -1,0 +1,5 @@
+{"committed_bridge_submissions":61,"outcome_events_on_ledger":61,"link_entries_on_ledger":61,"authorizations_committed":15,"authorizations_refused":1,"unexpected_failures":0} refused: life-mv0bcjzz-P10 recovered after 399.348 s
+outcomes recorded while ineligible: life-mv0bcjzz-P09,life-mv0bcjzz-P11
+overturned mfr {"alpha":14.276179870598787,"beta":11.207134902949091,"events":28,"score":0.5602167534899231} -> {"alpha":14.276179870598787,"beta":10.439873661036668,"events":27,"score":0.5776075801230124} stake 20000 -> 18000
+upheld mfr {"alpha":14.276179870598787,"beta":10.439873661036668,"events":27,"score":0.5776075801230124} -> {"alpha":14.276179870598787,"beta":10.439873661036668,"events":27,"score":0.5776075801230124} stake 18000 -> 18000
+LIFE12_DONE

@@ -1,0 +1,3 @@
+peer0.org1.example.com 32692 kB stateLeveldb
+peer0.org2.example.com 32692 kB stateLeveldb
+Blockchain info: {"height":25463,"currentBlockHash":"xcQzhAofDmOBUVBi97T5a9WpSkrozWQXX8BGTS18OdU=","previousBlockHash":"yJ5NS+Y9iAAX9xlZxW7RXQHCXORJHOVIempmiqHaS14="}

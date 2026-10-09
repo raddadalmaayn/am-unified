@@ -23,7 +23,7 @@ const os      = require('os');
 const { execFileSync } = require('child_process');
 const { TextDecoder } = require('util');
 
-const HARNESS_VERSION = '2.1.0';
+const HARNESS_VERSION = '2.2.0';
 const utf8Decoder = new TextDecoder();
 
 // ── Network configuration ───────────────────────────────────────────────────
@@ -37,6 +37,9 @@ const utf8Decoder = new TextDecoder();
  */
 const channelName   = process.env.BENCH_CHANNEL   || 'amchannel';
 const chaincodeName = process.env.BENCH_CC_NAME   || 'unified';
+// Revision 2026-10: the reputation contract may live in a different chaincode
+// (the InvokeChaincode arrangement: icprov calls icrep). Defaults to the same.
+const repChaincodeName = process.env.BENCH_REP_CC_NAME || chaincodeName;
 const mspId         = process.env.BENCH_MSPID     || 'Org1MSP';
 const cryptoBase    = process.env.BENCH_CRYPTO_BASE ||
                       path.resolve(process.env.HOME, 'fabric-network', 'peerOrganizations', 'org1.example.com');
@@ -352,7 +355,7 @@ async function queryStakes(gateways, identityIds) {
   const out = {};
   for (const [name, gw] of Object.entries(gateways)) {
     try {
-      const rep = gw.getNetwork(channelName).getContract(chaincodeName, REP_CC);
+      const rep = gw.getNetwork(channelName).getContract(repChaincodeName, REP_CC);
       const raw = await rep.evaluateTransaction('GetStake', identityIds[name]);
       const st = JSON.parse(utf8Decoder.decode(raw));
       out[name] = { balance: st.balance, locked: st.locked };
@@ -538,6 +541,21 @@ function qdiscState() {
 }
 
 function decodedChannelParams() {
+  // Revision 2026-10: on the single-host network the lab's /tmp/pe.sh does not
+  // exist; BENCH_PE_SH names an equivalent peer-environment script.
+  if (process.env.BENCH_PE_SH) {
+    const raw1 = sh('bash', ['-lc',
+      `source ${process.env.BENCH_PE_SH} 1 >/dev/null 2>&1; d=$(mktemp -d); ` +
+      `peer channel fetch config $d/m.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com ` +
+      `-c ${channelName} --tls --cafile $ORDERER_CA >/dev/null 2>&1 && ` +
+      `configtxlator proto_decode --input $d/m.pb --type common.Block 2>/dev/null | ` +
+      `jq -c '{config_sequence:.data.data[0].payload.data.config.sequence,` +
+      `batch_timeout:.data.data[0].payload.data.config.channel_group.groups.Orderer.values.BatchTimeout.value.timeout,` +
+      `batch_size:.data.data[0].payload.data.config.channel_group.groups.Orderer.values.BatchSize.value,` +
+      `endorsement:.data.data[0].payload.data.config.channel_group.groups.Application.policies.Endorsement.policy.value,` +
+      `consenters:[.data.data[0].payload.data.config.channel_group.groups.Orderer.values.ConsensusType.value.metadata.consenters[]|{host,port}]}'; rm -rf $d`]);
+    try { return JSON.parse(raw1); } catch (e) { return { error: raw1.slice(0, 400) }; }
+  }
   const raw = sh('bash', ['-lc',
     `export PATH=$HOME/fabric-tools/bin:$PATH; cd /tmp && rm -f _m.pb _m.json && ` +
     `source /tmp/pe.sh 1 7051 >/dev/null 2>&1; ` +
@@ -581,6 +599,17 @@ function makeWorkload(condition, run_id) {
         const actor = `${run_id}-ACTOR-${seq}`;
         return { key: `${actor}:quality`, cc: 'rep', fn: 'SubmitRating',
                  args: [actor, 'quality', '0.8', rnd(), String(Math.floor(Date.now() / 1000))] };
+      };
+    case 'K': // sequential bridge write under the enforced mapping policy
+      return (seq) => {
+        // Rated actor from a pool registered to another organization as
+        // suppliers (BENCH_ACTOR_POOL=prefix:count); MATERIAL_CERTIFICATION
+        // rates a supplier in compliance under the reference policy.
+        const [prefix, count] = (process.env.BENCH_ACTOR_POOL || 'pool-sup-:100').split(':');
+        const assetID = `${run_id}-KASSET-${seq}`;
+        const actor   = `${prefix}${seq % parseInt(count, 10)}`;
+        return { key: assetID, cc: 'integ', fn: 'RecordProvenanceWithReputation',
+                 args: [assetID, 'MATERIAL_CERTIFICATION', rnd(), actor, '0.9', 'compliance', rnd()] };
       };
     case 'C': // sequential bridge write
     case 'G': // concurrent bridge, distinct keys
@@ -633,7 +662,7 @@ async function runCondition(opts) {
   if (STAKE_CONDITIONS.has(condition)) {
     for (const [name, gw] of Object.entries(opts.gateways)) {
       try {
-        await gw.getNetwork(channelName).getContract(chaincodeName, REP_CC)
+        await gw.getNetwork(channelName).getContract(repChaincodeName, REP_CC)
           .submitTransaction('AddStake', MIN_STAKE);
       } catch (e) { console.log(`  stake top-up ${name}: ${e.message.slice(0, 80)}`); }
     }
@@ -784,6 +813,7 @@ async function main() {
   const DEFAULTS = {
     A: { W: 1,  n: 500 },  B: { W: 1,  n: 500 },  C: { W: 1,  n: 500 },  D: { W: 1,  n: 500 },
     E: { W: 20, n: 2000 }, F: { W: 20, n: 2000 }, G: { W: 20, n: 2000 }, H: { W: 20, n: 500 },
+    K: { W: 1,  n: 500 },
   };
 
   fs.mkdirSync(outRoot, { recursive: true });
@@ -875,7 +905,7 @@ async function main() {
     const nu = gu.getNetwork(channelName);
     pools.push({ client: c, gwAdmin: ga, gwUser: gu, contracts: {
       prov:  nu.getContract(chaincodeName, PROV_CC),
-      rep:   nu.getContract(chaincodeName, REP_CC),
+      rep:   nu.getContract(repChaincodeName, REP_CC),
       integ: nu.getContract(chaincodeName, INTEG_CC),
     }});
   }
@@ -883,12 +913,16 @@ async function main() {
   const gwAdmin  = pools[0].gwAdmin;
   const gwUser   = pools[0].gwUser;
   const contracts = pools[0].contracts;
-  const adminRep = gwAdmin.getNetwork(channelName).getContract(chaincodeName, REP_CC);
+  const adminRep = gwAdmin.getNetwork(channelName).getContract(repChaincodeName, REP_CC);
 
   // GetStake takes an actorID; normalizeIdentity() returns plain strings
   // unchanged, so the enrolled username is the correct lookup key.
-  const identityIds = { [ADMIN_USER]: `${ADMIN_USER}@org1.example.com`,
-                        [TEST_USER]:  `${TEST_USER}@org1.example.com` };
+  // Revision 2026-10: the revised chaincode keys identities as <MSPID>/<CN>;
+  // BENCH_IDENTITY_KEYS overrides the lookup keys accordingly.
+  const identityIds = process.env.BENCH_IDENTITY_KEYS
+    ? JSON.parse(process.env.BENCH_IDENTITY_KEYS)
+    : { [ADMIN_USER]: `${ADMIN_USER}@org1.example.com`,
+        [TEST_USER]:  `${TEST_USER}@org1.example.com` };
   const gateways = { [ADMIN_USER]: gwAdmin, [TEST_USER]: gwUser };
 
   // Setup: config + stake. Idempotent.
@@ -900,11 +934,23 @@ async function main() {
   }
   for (const [name, gw] of [[ADMIN_USER, gwAdmin], [TEST_USER, gwUser]]) {
     try {
-      await gw.getNetwork(channelName).getContract(chaincodeName, REP_CC)
+      await gw.getNetwork(channelName).getContract(repChaincodeName, REP_CC)
         .submitTransaction('AddStake', MIN_STAKE);
       console.log(`setup: staked ${name}`);
     } catch (e) { console.log(`setup: stake ${name}: ${e.message.slice(0, 90)}`); }
   }
+
+  // Revision 2026-10: mapping-policy enforcement is a governed ledger setting on
+  // the revised chaincode. 'off' reproduces the original workload (opaque actor
+  // labels); 'on' requires the registered actor pool of condition K.
+  const mappingEnforcement = args['mapping-enforcement'] || 'leave';
+  if (mappingEnforcement === 'on' || mappingEnforcement === 'off') {
+    await adminRep.submitTransaction('SetMappingEnforcement', mappingEnforcement === 'on' ? 'true' : 'false');
+    console.log(`setup: mapping enforcement ${mappingEnforcement}`);
+  }
+  extraManifest.mapping_enforcement = mappingEnforcement;
+  extraManifest.rep_chaincode = repChaincodeName;
+  extraManifest.chaincode = chaincodeName;
 
   // Condition D needs a real asset with history to read. Build one once.
   // B4: condition D must not silently fail 1,500 times. Create the target, then
@@ -912,6 +958,7 @@ async function main() {
   // GetPartTrustReport is registered on IntegrationContract (verified in
   // integration_contract.go:493), not on ProvenanceContract.
   const readTargetKey = `${sessionId}-READTARGET`;
+  if (conditions.includes('D')) {
   try {
     await contracts.integ.submitTransaction('RecordProvenanceWithReputation',
       readTargetKey, 'MATERIAL_CERTIFICATION', `sha256:${crypto.randomBytes(16).toString('hex')}`,
@@ -934,6 +981,7 @@ async function main() {
   } catch (e) {
     console.error(`FATAL: GetPartTrustReport failed against ${readTargetKey}: ${e.message.slice(0, 300)}`);
     process.exit(2);
+  }
   }
 
   // DEFECT FIX (2026-08-09): index.json was rebuilt from an empty array on every
@@ -959,7 +1007,8 @@ async function main() {
     const W = wOverride !== null ? wOverride : d.W;
     const total = nOverride !== null ? nOverride : d.n;
 
-    for (let r = 1; r <= runs; r++) {
+    const firstRunIndex = parseInt(args['first-run'] || '1', 10);
+    for (let r = firstRunIndex; r < firstRunIndex + runs; r++) {
       if (!firstRun) {
         // 1j: cooldown enforced in code and recorded in the manifest.
         const t = Date.now();

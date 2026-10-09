@@ -1,0 +1,12 @@
+S1   v1.0=true v1.1=false OK  Org2 identity with the same CN as a staked Org1 identity submits a bridge rating without staking
+S2   v1.0=true v1.1=false OK  Second identity of the manufacturer's own organization rates the manufacturer (bridge, PRINT_JOB)
+S3   v1.0=- v1.1=true OK  Control: counterparty organization holding the inspector role rates the manufacturer
+S4   v1.0=true v1.1=false OK  Rating names an actor label that no organization registered
+S5   v1.0=true v1.1=false OK  MATERIAL_CERTIFICATION rates a logistics actor instead of a supplier
+S6   v1.0=true v1.1=false OK  MATERIAL_CERTIFICATION rates the supplier in the delivery dimension
+S7   v1.0=- v1.1=false OK  Org2 administrator re-binds a label registered by Org1
+S8   v1.0=- v1.1=false OK  Client identity (NodeOU client) registers an actor label for its organization
+S9   v1.0=true v1.1=false OK  Direct SubmitRating by the rated actor's own organization
+S10  v1.0=true v1.1=false OK  Arbitrary caller zeroes a stake record with ResetStake
+S11  v1.0=true v1.1=false OK  Administrator places a reputation gate on an outcome event (INSPECTION)
+v1.1 all as expected: true

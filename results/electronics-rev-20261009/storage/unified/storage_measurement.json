@@ -1,0 +1,35 @@
+{
+  "measured_at": "2026-10-09T01:29:41.380Z",
+  "channel": "mychannel",
+  "chaincode": "unified",
+  "records": {
+    "ProvenanceEvent": {
+      "bytes": 460,
+      "source": "GetPartTrustReport().provenanceHistory[0]",
+      "eventType": "MATERIAL_CERTIFICATION"
+    },
+    "Rating": {
+      "bytes": 445,
+      "source": "GetPartTrustReport().linkedRatings[0]"
+    },
+    "Asset": {
+      "bytes": 184,
+      "source": "ProvenanceContract:ReadAsset"
+    },
+    "Accumulator": {
+      "bytes": 229,
+      "source": "ReputationContract:GetReputation(Smv08vzf6-C-r1-BACTOR-0, quality)"
+    },
+    "LinkIndex": {
+      "bytes": null,
+      "source": "NOT FOUND: no discrete link record exposed by any read-only query",
+      "note": "PROV_REP_LINK is written under key PROV_REP_LINK:<assetID>:<txID>; no query API returns it standalone"
+    }
+  },
+  "notes": [
+    "GetPartTrustReport keys: assetId, currentStage, provenanceHistory, actorTrustScores, linkedRatings, generatedAt",
+    "link-ish report keys: linkedRatings",
+    "Sizes are the serialised JSON value as returned by the chaincode; they exclude the key and LevelDB framing."
+  ],
+  "sample_asset": "Smv08vzf6-C-r1-BASSET-0"
+}
