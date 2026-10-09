@@ -29,7 +29,7 @@ type ProvenanceEvent struct {
 	TestStandardApplied     string `json:"testStandardApplied"`
 	FinalTestResult         string `json:"finalTestResult"`
 	CertificateID           string `json:"certificateID"`
-	LinkedRatingID          string `json:"linkedRatingID,omitempty"` // NEW: link to reputation rating
+	LinkedRatingID          string `json:"linkedRatingID,omitempty" metadata:",optional"` // absent on events without a rating (e.g. authorizations)
 }
 
 // HistoryResult wraps the provenance event array for query responses.
@@ -59,7 +59,7 @@ type SystemConfig struct {
 
 	// AuthorizationEventTypes are the event types that authorize a future
 	// activity. Only these may carry a reputation gate; none carries a rating.
-	AuthorizationEventTypes map[string]bool `json:"authorizationEventTypes,omitempty"`
+	AuthorizationEventTypes map[string]bool `json:"authorizationEventTypes,omitempty" metadata:",optional"`
 	// EnforceMappingPolicy makes every rating require a registered rated actor
 	// in another organization and, on the bridge, a mapping rule for the event.
 	EnforceMappingPolicy bool `json:"enforceMappingPolicy"`
@@ -90,8 +90,8 @@ type Rating struct {
 	Timestamp int64   `json:"timestamp"`
 	TxID      string  `json:"txId"`
 	// NEW: provenance linkage
-	LinkedAssetID string `json:"linkedAssetId,omitempty"`
-	LinkedEventTx string `json:"linkedEventTx,omitempty"`
+	LinkedAssetID string `json:"linkedAssetId,omitempty" metadata:",optional"`
+	LinkedEventTx string `json:"linkedEventTx,omitempty" metadata:",optional"`
 }
 
 // Stake represents an actor's financial commitment to the system.
