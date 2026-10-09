@@ -269,6 +269,20 @@ func (pc *ProvenanceContract) AddHistoryEvent(
 		return fmt.Errorf("failed to get client MSPID: %v", err)
 	}
 
+	// A stage-name event string would move the asset into a constrained stage
+	// without the constrained event; an authorization event would bypass its
+	// reputation gate (authorizations go through AuthorizeActivity).
+	if err := assertEventTypeAllowed(eventType); err != nil {
+		return err
+	}
+	if _, constrained := requiredPredecessorStage[eventType]; constrained {
+		return fmt.Errorf("%s is a sequence-constrained event: use its dedicated lifecycle function", eventType)
+	}
+	config, _ := getConfig(ctx)
+	if isAuthorizationEvent(config, eventType) {
+		return fmt.Errorf("%s is an authorization event: use IntegrationContract:AuthorizeActivity", eventType)
+	}
+
 	event := ProvenanceEvent{
 		EventType:        eventType,
 		AgentID:          clientMSPID,

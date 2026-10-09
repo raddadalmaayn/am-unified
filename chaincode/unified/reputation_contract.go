@@ -65,6 +65,12 @@ func (rc *ReputationContract) InitConfig(ctx contractapi.TransactionContextInter
 			"warranty":   "rating_warranty",
 		},
 
+		AuthorizationEventTypes: map[string]bool{
+			"PRINT_JOB_START": true,
+			"PART_RELEASE":    true,
+		},
+		EnforceMappingPolicy: true,
+
 		Version:     1,
 		LastUpdated: nowTs,
 	}
@@ -81,11 +87,11 @@ func (rc *ReputationContract) InitConfig(ctx contractapi.TransactionContextInter
 	ctx.GetStub().SetEvent("ConfigInitialized", configJSON)
 
 	// Seed the ADMIN_LIST with the caller so the bootstrap bypass in isAdmin() closes.
-	callerID, err := ctx.GetClientIdentity().GetID()
+	callerKey, _, _, err := callerIdentity(ctx)
 	if err != nil {
-		return fmt.Errorf("failed to get caller ID: %v", err)
+		return err
 	}
-	admins := map[string]bool{normalizeIdentity(callerID): true}
+	admins := map[string]bool{callerKey: true}
 	adminsJSON, err := json.Marshal(admins)
 	if err != nil {
 		return fmt.Errorf("failed to marshal admin list: %v", err)
@@ -244,7 +250,10 @@ func (rc *ReputationContract) AddAdmin(
 		return err
 	}
 
-	normalizedAdminID := normalizeIdentity(adminID)
+	normalizedAdminID, err := identityKeyArg(adminID)
+	if err != nil {
+		return err
+	}
 
 	adminListJSON, _ := ctx.GetStub().GetState("ADMIN_LIST")
 	var admins map[string]bool
@@ -261,11 +270,11 @@ func (rc *ReputationContract) AddAdmin(
 		return fmt.Errorf("failed to update admin list: %v", err)
 	}
 
-	callerID, _ := ctx.GetClientIdentity().GetID()
+	callerKey, _, _, _ := callerIdentity(ctx)
 	auditRecord := map[string]interface{}{
 		"action":    "ADD_ADMIN",
 		"targetId":  normalizedAdminID,
-		"callerId":  normalizeIdentity(callerID),
+		"callerId":  callerKey,
 		"timestamp": nowTs,
 		"txId":      ctx.GetStub().GetTxID(),
 	}
@@ -294,7 +303,10 @@ func (rc *ReputationContract) RemoveAdmin(
 		return err
 	}
 
-	normalizedAdminID := normalizeIdentity(adminID)
+	normalizedAdminID, err := identityKeyArg(adminID)
+	if err != nil {
+		return err
+	}
 
 	adminListJSON, err := ctx.GetStub().GetState("ADMIN_LIST")
 	if err != nil || adminListJSON == nil {
@@ -310,11 +322,11 @@ func (rc *ReputationContract) RemoveAdmin(
 		return fmt.Errorf("failed to update admin list: %v", err)
 	}
 
-	callerID, _ := ctx.GetClientIdentity().GetID()
+	callerKey, _, _, _ := callerIdentity(ctx)
 	auditRecord := map[string]interface{}{
 		"action":    "REMOVE_ADMIN",
 		"targetId":  normalizedAdminID,
-		"callerId":  normalizeIdentity(callerID),
+		"callerId":  callerKey,
 		"timestamp": nowTs,
 		"txId":      ctx.GetStub().GetTxID(),
 	}
@@ -343,7 +355,10 @@ func (rc *ReputationContract) AddArbitrator(
 		return err
 	}
 
-	normalizedArbitratorID := normalizeIdentity(arbitratorID)
+	normalizedArbitratorID, err := identityKeyArg(arbitratorID)
+	if err != nil {
+		return err
+	}
 
 	arbitratorListJSON, _ := ctx.GetStub().GetState("ARBITRATOR_LIST")
 	var arbitrators map[string]bool
@@ -360,11 +375,11 @@ func (rc *ReputationContract) AddArbitrator(
 		return fmt.Errorf("failed to update arbitrator list: %v", err)
 	}
 
-	callerID, _ := ctx.GetClientIdentity().GetID()
+	callerKey, _, _, _ := callerIdentity(ctx)
 	auditRecord := map[string]interface{}{
 		"action":    "ADD_ARBITRATOR",
 		"targetId":  normalizedArbitratorID,
-		"callerId":  normalizeIdentity(callerID),
+		"callerId":  callerKey,
 		"timestamp": nowTs,
 		"txId":      ctx.GetStub().GetTxID(),
 	}
@@ -393,7 +408,10 @@ func (rc *ReputationContract) RemoveArbitrator(
 		return err
 	}
 
-	normalizedArbitratorID := normalizeIdentity(arbitratorID)
+	normalizedArbitratorID, err := identityKeyArg(arbitratorID)
+	if err != nil {
+		return err
+	}
 
 	arbitratorListJSON, err := ctx.GetStub().GetState("ARBITRATOR_LIST")
 	if err != nil || arbitratorListJSON == nil {
@@ -409,11 +427,11 @@ func (rc *ReputationContract) RemoveArbitrator(
 		return fmt.Errorf("failed to update arbitrator list: %v", err)
 	}
 
-	callerID, _ := ctx.GetClientIdentity().GetID()
+	callerKey, _, _, _ := callerIdentity(ctx)
 	auditRecord := map[string]interface{}{
 		"action":    "REMOVE_ARBITRATOR",
 		"targetId":  normalizedArbitratorID,
-		"callerId":  normalizeIdentity(callerID),
+		"callerId":  callerKey,
 		"timestamp": nowTs,
 		"txId":      ctx.GetStub().GetTxID(),
 	}
@@ -442,11 +460,10 @@ func (rc *ReputationContract) AddStake(
 		return fmt.Errorf("invalid amount: must be a positive number")
 	}
 
-	actorID, err := ctx.GetClientIdentity().GetID()
+	normalizedID, _, _, err := callerIdentity(ctx)
 	if err != nil {
-		return fmt.Errorf("failed to get actor ID: %v", err)
+		return err
 	}
-	normalizedID := normalizeIdentity(actorID)
 
 	nowTs, err := getTxNow(ctx)
 	if err != nil {
@@ -483,16 +500,18 @@ func (rc *ReputationContract) GetStake(
 	ctx contractapi.TransactionContextInterface,
 	actorID string,
 ) (*Stake, error) {
-	normalizedID := normalizeIdentity(actorID)
-	return getOrInitStake(ctx, normalizedID, time.Now().Unix())
+	return getOrInitStake(ctx, actorID, time.Now().Unix())
 }
 
-// ResetStake zeroes an actor's stake — for testing only.
+// ResetStake zeroes an actor's stake (admin only; used by test harnesses).
 func (rc *ReputationContract) ResetStake(
 	ctx contractapi.TransactionContextInterface,
 	actorID string,
 ) error {
-	normalizedID := normalizeIdentity(actorID)
+	if !isAdmin(ctx) {
+		return fmt.Errorf("unauthorized: admin role required")
+	}
+	normalizedID := actorID
 
 	nowTs, err := getTxNow(ctx)
 	if err != nil {
@@ -539,17 +558,15 @@ func (rc *ReputationContract) SubmitRating(
 		return "", fmt.Errorf("invalid timestamp: %v", err)
 	}
 
-	raterID, err := ctx.GetClientIdentity().GetID()
+	normalizedRaterID, raterMSP, raterCN, err := callerIdentity(ctx)
 	if err != nil {
-		return "", fmt.Errorf("failed to get rater ID: %v", err)
+		return "", err
 	}
+	normalizedActorID := actorID
 
-	normalizedRaterID := normalizeIdentity(raterID)
-	normalizedActorID := normalizeIdentity(actorID)
-
-	// Prevent self-rating
-	if normalizedRaterID == normalizedActorID {
-		return "", fmt.Errorf("self-rating is not allowed")
+	// Prevent self-rating at the identity level
+	if err := assertNotSelfRating(normalizedRaterID, raterCN, normalizedActorID); err != nil {
+		return "", err
 	}
 
 	// Validate dimension
@@ -559,6 +576,14 @@ func (rc *ReputationContract) SubmitRating(
 	}
 	if !config.ValidDimensions[dimension] {
 		return "", fmt.Errorf("invalid dimension: %s", dimension)
+	}
+
+	// Under the enforced mapping policy a direct rating must also name a
+	// registered actor belonging to another organization.
+	if config.EnforceMappingPolicy {
+		if _, err := assertCounterparty(ctx, raterMSP, normalizedActorID); err != nil {
+			return "", err
+		}
 	}
 
 	nowTs, err := getTxNow(ctx)
@@ -582,7 +607,7 @@ func (rc *ReputationContract) SubmitRating(
 	}
 
 	txID := ctx.GetStub().GetTxID()
-	ratingID := generateRatingID(normalizedRaterID, normalizedActorID, dimension, timestamp)
+	ratingID := generateRatingID(normalizedRaterID, normalizedActorID, dimension, timestamp, txID)
 
 	rating := Rating{
 		RatingID:  ratingID,
@@ -644,11 +669,10 @@ func (rc *ReputationContract) InitiateDispute(
 	ratingID string,
 	reason string,
 ) (string, error) {
-	initiatorID, err := ctx.GetClientIdentity().GetID()
+	normalizedInitiatorID, initiatorMSP, _, err := callerIdentity(ctx)
 	if err != nil {
-		return "", fmt.Errorf("failed to get initiator ID: %v", err)
+		return "", err
 	}
-	normalizedInitiatorID := normalizeIdentity(initiatorID)
 
 	ratingJSON, err := ctx.GetStub().GetState(ratingID)
 	if err != nil || ratingJSON == nil {
@@ -660,8 +684,18 @@ func (rc *ReputationContract) InitiateDispute(
 		return "", fmt.Errorf("failed to unmarshal rating: %v", err)
 	}
 
-	if normalizedInitiatorID != rating.ActorID {
-		return "", fmt.Errorf("only the rated actor can dispute a rating")
+	// The rated actor may dispute: either the identity whose key is the rated
+	// label, or any identity of the organization the label is registered to.
+	allowed := normalizedInitiatorID == rating.ActorID
+	if !allowed {
+		actor, err := getActor(ctx, rating.ActorID)
+		if err != nil {
+			return "", err
+		}
+		allowed = actor != nil && actor.MSPID == initiatorMSP
+	}
+	if !allowed {
+		return "", fmt.Errorf("only the rated actor or its organization can dispute a rating")
 	}
 
 	config, err := getConfig(ctx)
@@ -691,7 +725,7 @@ func (rc *ReputationContract) InitiateDispute(
 	stakeJSON, _ := json.Marshal(stake)
 	ctx.GetStub().PutState(stakeKey, stakeJSON)
 
-	disputeID := generateDisputeID(ratingID, normalizedInitiatorID, nowTs)
+	disputeID := generateDisputeID(ratingID, normalizedInitiatorID, nowTs, ctx.GetStub().GetTxID())
 
 	dispute := Dispute{
 		DisputeID:   disputeID,
@@ -756,8 +790,7 @@ func (rc *ReputationContract) ResolveDispute(
 		return err
 	}
 
-	arbitratorID, _ := ctx.GetClientIdentity().GetID()
-	normalizedArbitratorID := normalizeIdentity(arbitratorID)
+	normalizedArbitratorID, _, _, _ := callerIdentity(ctx)
 
 	dispute.Status = verdict
 	dispute.ArbitratorID = normalizedArbitratorID
@@ -824,7 +857,7 @@ func (rc *ReputationContract) GetReputation(
 		return nil, fmt.Errorf("invalid dimension: %s", dimension)
 	}
 
-	normalizedActorID := normalizeIdentity(actorID)
+	normalizedActorID := actorID
 	nowTs := time.Now().Unix()
 
 	rep, err := getOrInitReputation(ctx, normalizedActorID, dimension, config, nowTs)
@@ -834,18 +867,18 @@ func (rc *ReputationContract) GetReputation(
 
 	effectiveRep := applyDynamicDecay(rep, config, nowTs)
 	score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-	ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
+	ci := credibleInterval(effectiveRep.Alpha, effectiveRep.Beta)
 
 	return map[string]interface{}{
-		"actorId":         normalizedActorID,
-		"dimension":       dimension,
-		"score":           score,
-		"alpha":           effectiveRep.Alpha,
-		"beta":            effectiveRep.Beta,
-		"totalEvents":     rep.TotalEvents,
-		"confidenceLow":   ci[0],
-		"confidenceHigh":  ci[1],
-		"lastTs":          rep.LastTs,
+		"actorId":        normalizedActorID,
+		"dimension":      dimension,
+		"score":          score,
+		"alpha":          effectiveRep.Alpha,
+		"beta":           effectiveRep.Beta,
+		"totalEvents":    rep.TotalEvents,
+		"confidenceLow":  ci[0],
+		"confidenceHigh": ci[1],
+		"lastTs":         rep.LastTs,
 	}, nil
 }
 
@@ -858,7 +891,7 @@ func (rc *ReputationContract) GetRatingHistory(
 	actorID string,
 	dimension string,
 ) ([]Rating, error) {
-	normalizedActorID := normalizeIdentity(actorID)
+	normalizedActorID := actorID
 
 	query := fmt.Sprintf(`{"selector":{"actorId":"%s","dimension":"%s"},"sort":[{"timestamp":"desc"}],"limit":100}`,
 		normalizedActorID, dimension)
@@ -895,7 +928,7 @@ func (rc *ReputationContract) GetRatingsByRater(
 	ctx contractapi.TransactionContextInterface,
 	raterID string,
 ) ([]Rating, error) {
-	normalizedRaterID := normalizeIdentity(raterID)
+	normalizedRaterID := raterID
 
 	query := fmt.Sprintf(`{"selector":{"raterId":"%s"},"sort":[{"timestamp":"desc"}],"limit":100}`,
 		normalizedRaterID)
@@ -1068,12 +1101,8 @@ func (rc *ReputationContract) updateReputation(
 		return err
 	}
 
-	// Positive ratings increment Alpha; negative ratings increment Beta
-	if rating.Value >= 0.5 {
-		rep.Alpha += rating.Weight * rating.Value
-	} else {
-		rep.Beta += rating.Weight * (1.0 - rating.Value)
-	}
+	// Two-sided Beta update: α ← α + w·v, β ← β + w·(1−v)
+	applyRatingToAccumulator(rep, rating.Value, rating.Weight)
 
 	rep.TotalEvents++
 	rep.LastTs = nowTs
@@ -1197,26 +1226,18 @@ func (rc *ReputationContract) reverseRating(
 		return fmt.Errorf("failed to unmarshal rating: %v", err)
 	}
 
-	config, _ := getConfig(ctx)
+	config, err := getConfig(ctx)
+	if err != nil {
+		return err
+	}
 
 	rep, err := getOrInitReputation(ctx, rating.ActorID, rating.Dimension, config, nowTs)
 	if err != nil {
 		return err
 	}
 
-	if rating.Value >= 0.5 {
-		rep.Alpha -= rating.Weight * rating.Value
-	} else {
-		rep.Beta -= rating.Weight * (1.0 - rating.Value)
-	}
-
-	// Floor at the prior to prevent negative parameters
-	if rep.Alpha < config.InitialAlpha {
-		rep.Alpha = config.InitialAlpha
-	}
-	if rep.Beta < config.InitialBeta {
-		rep.Beta = config.InitialBeta
-	}
+	// Remove both halves of the two-sided update, floored at the prior
+	reverseRatingOnAccumulator(rep, rating.Value, rating.Weight, config)
 	if rep.TotalEvents > 0 {
 		rep.TotalEvents--
 	}
@@ -1303,15 +1324,19 @@ func (rc *ReputationContract) BufferRating(
 		return "", fmt.Errorf("invalid dimension: %s", dimension)
 	}
 
-	raterRawID, err := ctx.GetClientIdentity().GetID()
+	normalizedRaterID, raterMSP, raterCN, err := callerIdentity(ctx)
 	if err != nil {
-		return "", fmt.Errorf("failed to get rater ID: %v", err)
+		return "", err
 	}
-	normalizedRaterID := normalizeIdentity(raterRawID)
-	normalizedActorID := normalizeIdentity(actorID)
+	normalizedActorID := actorID
 
-	if normalizedRaterID == normalizedActorID {
-		return "", fmt.Errorf("self-rating is not allowed")
+	if err := assertNotSelfRating(normalizedRaterID, raterCN, normalizedActorID); err != nil {
+		return "", err
+	}
+	if config.EnforceMappingPolicy {
+		if _, err := assertCounterparty(ctx, raterMSP, normalizedActorID); err != nil {
+			return "", err
+		}
 	}
 
 	txTs, err := ctx.GetStub().GetTxTimestamp()
@@ -1388,7 +1413,7 @@ func (rc *ReputationContract) FlushRatings(
 		return nil, fmt.Errorf("invalid dimension: %s", dimension)
 	}
 
-	normalizedActorID := normalizeIdentity(actorID)
+	normalizedActorID := actorID
 
 	nowTs, err := getTxNow(ctx)
 	if err != nil {
@@ -1405,7 +1430,7 @@ func (rc *ReputationContract) FlushRatings(
 	// Scan all pending ratings for this actor+dimension using a plain-key range.
 	// `:` as separator, `;` (ASCII 59 = `:` + 1) as exclusive end bound.
 	startKey := fmt.Sprintf("PENDING_RATING:%s:%s:", normalizedActorID, dimension)
-	endKey   := fmt.Sprintf("PENDING_RATING:%s:%s;", normalizedActorID, dimension)
+	endKey := fmt.Sprintf("PENDING_RATING:%s:%s;", normalizedActorID, dimension)
 	iter, err := ctx.GetStub().GetStateByRange(startKey, endKey)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query pending buffer: %v", err)
@@ -1427,12 +1452,8 @@ func (rc *ReputationContract) FlushRatings(
 			continue // skip corrupted entries rather than aborting the flush
 		}
 
-		// Apply the same threshold logic as updateReputation
-		if p.Value >= 0.5 {
-			rep.Alpha += p.Weight * p.Value
-		} else {
-			rep.Beta += p.Weight * (1.0 - p.Value)
-		}
+		// Same two-sided update as updateReputation
+		applyRatingToAccumulator(rep, p.Value, p.Weight)
 		rep.TotalEvents++
 
 		if p.Timestamp > latestTs {
@@ -1449,7 +1470,7 @@ func (rc *ReputationContract) FlushRatings(
 		return &FlushResult{
 			ActorID: normalizedActorID, Dimension: dimension,
 			RatingsFlushed: 0,
-			NewAlpha: rep.Alpha, NewBeta: rep.Beta, NewScore: score,
+			NewAlpha:       rep.Alpha, NewBeta: rep.Beta, NewScore: score,
 			FlushedAt: nowTs,
 		}, nil
 	}
@@ -1484,7 +1505,7 @@ func (rc *ReputationContract) FlushRatings(
 	return &FlushResult{
 		ActorID: normalizedActorID, Dimension: dimension,
 		RatingsFlushed: flushed,
-		NewAlpha: rep.Alpha, NewBeta: rep.Beta, NewScore: score,
+		NewAlpha:       rep.Alpha, NewBeta: rep.Beta, NewScore: score,
 		FlushedAt: nowTs,
 	}, nil
 }
@@ -1497,10 +1518,10 @@ func (rc *ReputationContract) GetPendingCount(
 	actorID string,
 	dimension string,
 ) (int, error) {
-	normalizedActorID := normalizeIdentity(actorID)
+	normalizedActorID := actorID
 
 	startKey := fmt.Sprintf("PENDING_RATING:%s:%s:", normalizedActorID, dimension)
-	endKey   := fmt.Sprintf("PENDING_RATING:%s:%s;", normalizedActorID, dimension)
+	endKey := fmt.Sprintf("PENDING_RATING:%s:%s;", normalizedActorID, dimension)
 	iter, err := ctx.GetStub().GetStateByRange(startKey, endKey)
 	if err != nil {
 		return 0, fmt.Errorf("failed to query pending buffer: %v", err)

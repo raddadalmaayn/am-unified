@@ -1,3 +1,5 @@
+//go:build !icprov && !icrep
+
 package main
 
 import (

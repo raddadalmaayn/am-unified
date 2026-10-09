@@ -14,14 +14,16 @@ import (
 // ============================================================================
 
 // IntegrationContract bridges the provenance and reputation subsystems.
-// Its key contribution is:
-//   1. Reputation-gated lifecycle operations – actors must meet minimum trust
-//      thresholds before their events are accepted on-chain.
-//   2. Atomic provenance-plus-reputation transactions – a single blockchain
-//      transaction records a manufacturing event AND updates the actor's
-//      reputation score, guaranteeing consistency.
-//   3. Unified trust reports – a single query returns the full provenance
-//      history of a part alongside the trust scores of every actor involved.
+//  1. Atomic provenance-plus-reputation recording – a single blockchain
+//     transaction records a lifecycle outcome AND applies the reputation update
+//     it implies, so the two cannot diverge. Outcome records are never gated:
+//     an event that has already happened, including a nonconformity, is always
+//     recordable.
+//  2. Reputation-gated authorization – before an activity starts, an
+//     authorization event checks the actor against a reputation gate. Gates
+//     apply only to authorization events, which carry no rating.
+//  3. Unified trust reports – a single query returns the full provenance
+//     history of a part alongside the trust scores of every actor involved.
 type IntegrationContract struct {
 	contractapi.Contract
 }
@@ -30,22 +32,19 @@ type IntegrationContract struct {
 // REPUTATION GATE MANAGEMENT
 // ============================================================================
 
-// SetReputationGate defines or updates the minimum reputation threshold that
-// an actor must satisfy before a particular provenance event type is accepted.
-// Only callable by admins.
+// SetReputationGate defines or updates the minimum reputation an actor must
+// hold before an activity of the given authorization event type is authorized.
+// Only callable by admins, and only for authorization event types: an event
+// that records an outcome can never carry a gate.
 //
 // Parameters:
-//   eventType    – the lifecycle event (e.g. "PRINT_JOB", "INSPECTION")
-//   dimension    – the reputation dimension to check (e.g. "quality")
-//   minScoreStr  – minimum score in [0, 1]
-//   minEventsStr – minimum number of ratings required (confidence gate)
-//   maxCIWidthStr – maximum allowed 95% Wilson CI width [0, 1]; "0" disables
-//   enforcedStr  – "true" to actively block under-threshold actors
 //
-// CI-width gating blocks Sybil attackers: low-stake Sybil identities have low
-// rater weight, so even many Sybil ratings accumulate little evidence (α+β
-// stays small) and the CI remains wide — the gate rejects the actor until
-// enough high-weight, diverse raters have contributed.
+//	eventType     – an authorization event type (e.g. "PRINT_JOB_START")
+//	dimension     – the reputation dimension to check (e.g. "quality")
+//	minScoreStr   – minimum posterior mean in [0, 1]
+//	minEventsStr  – minimum number of recorded ratings
+//	maxCIWidthStr – maximum width of the 95% Beta credible interval in [0, 1]; "0" disables
+//	enforcedStr   – "true" to actively refuse under-threshold actors
 func (ic *IntegrationContract) SetReputationGate(
 	ctx contractapi.TransactionContextInterface,
 	eventType string,
@@ -76,10 +75,14 @@ func (ic *IntegrationContract) SetReputationGate(
 
 	enforced := enforcedStr == "true"
 
-	// Validate the dimension exists in the system config
 	config, err := getConfig(ctx)
 	if err != nil {
 		return err
+	}
+	if !isAuthorizationEvent(config, eventType) {
+		return fmt.Errorf(
+			"%s is not an authorization event type: gates apply only to authorizing a future activity, never to recording an outcome",
+			eventType)
 	}
 	if !config.ValidDimensions[dimension] {
 		return fmt.Errorf("unknown dimension: %s", dimension)
@@ -143,176 +146,277 @@ func (ic *IntegrationContract) GetReputationGate(
 	return &gate, nil
 }
 
+// gateDecision is the outcome of evaluating an actor against a gate.
+type gateDecision struct {
+	GateFound   bool
+	Gate        ReputationGate
+	Score       float64
+	TotalEvents int
+	CILow       float64
+	CIHigh      float64
+	CIWidth     float64
+	ScoreOK     bool
+	EventsOK    bool
+	CIOK        bool
+	Eligible    bool
+}
+
+// evaluateGate checks actorID against the gate on eventType at time nowTs. It
+// fails closed: a ledger read error or an unreadable gate record is an error,
+// never a pass. A missing or unenforced gate is eligible.
+func evaluateGate(
+	ctx contractapi.TransactionContextInterface,
+	config *SystemConfig,
+	eventType string,
+	actorID string,
+	nowTs int64,
+) (*gateDecision, error) {
+	gateJSON, err := ctx.GetStub().GetState(fmt.Sprintf("REP_GATE:%s", eventType))
+	if err != nil {
+		return nil, fmt.Errorf("failed to read gate: %v", err)
+	}
+	dec := &gateDecision{Eligible: true}
+	if gateJSON == nil {
+		return dec, nil
+	}
+	if err := json.Unmarshal(gateJSON, &dec.Gate); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal gate: %v", err)
+	}
+	dec.GateFound = true
+
+	rep, err := getOrInitReputation(ctx, actorID, dec.Gate.Dimension, config, nowTs)
+	if err != nil {
+		return nil, err
+	}
+	effectiveRep := applyDynamicDecay(rep, config, nowTs)
+	dec.Score = effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
+	ci := credibleInterval(effectiveRep.Alpha, effectiveRep.Beta)
+	dec.CILow, dec.CIHigh = ci[0], ci[1]
+	dec.CIWidth = ci[1] - ci[0]
+	dec.TotalEvents = rep.TotalEvents
+
+	dec.ScoreOK = dec.Score >= dec.Gate.MinScore
+	dec.EventsOK = rep.TotalEvents >= dec.Gate.MinEvents
+	dec.CIOK = dec.Gate.MaxCIWidth == 0 || dec.CIWidth <= dec.Gate.MaxCIWidth
+	dec.Eligible = !dec.Gate.Enforced || (dec.ScoreOK && dec.EventsOK && dec.CIOK)
+	return dec, nil
+}
+
 // CheckActorEligibility determines whether an actor meets the reputation gate
-// requirement for a given event type.
-// Returns a JSON map with: eligible (bool), score, required, gate details.
+// for an authorization event type (read-only; evaluated at the peer's clock).
 func (ic *IntegrationContract) CheckActorEligibility(
 	ctx contractapi.TransactionContextInterface,
 	actorID string,
 	eventType string,
 ) (map[string]interface{}, error) {
-	normalizedActorID := normalizeIdentity(actorID)
-
-	gateKey := fmt.Sprintf("REP_GATE:%s", eventType)
-	gateJSON, err := ctx.GetStub().GetState(gateKey)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read gate: %v", err)
-	}
-
-	// If no gate is configured, actor is always eligible
-	if gateJSON == nil {
-		return map[string]interface{}{
-			"eligible":  true,
-			"actorId":   normalizedActorID,
-			"eventType": eventType,
-			"reason":    "no gate configured",
-		}, nil
-	}
-
-	var gate ReputationGate
-	if err := json.Unmarshal(gateJSON, &gate); err != nil {
-		return nil, fmt.Errorf("failed to unmarshal gate: %v", err)
-	}
-
 	config, err := getConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
-
-	nowTs := time.Now().Unix()
-	rep, err := getOrInitReputation(ctx, normalizedActorID, gate.Dimension, config, nowTs)
+	dec, err := evaluateGate(ctx, config, eventType, actorID, time.Now().Unix())
 	if err != nil {
 		return nil, err
 	}
-
-	effectiveRep := applyDynamicDecay(rep, config, nowTs)
-	score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-	ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
-	ciWidth := ci[1] - ci[0]
-
-	scoreOK  := score >= gate.MinScore
-	eventsOK := rep.TotalEvents >= gate.MinEvents
-	ciOK     := gate.MaxCIWidth == 0 || ciWidth <= gate.MaxCIWidth
-	eligible := scoreOK && eventsOK && ciOK
-
+	if !dec.GateFound {
+		return map[string]interface{}{
+			"eligible":  true,
+			"actorId":   actorID,
+			"eventType": eventType,
+			"reason":    "no gate configured",
+		}, nil
+	}
 	return map[string]interface{}{
-		"eligible":        eligible,
-		"actorId":         normalizedActorID,
-		"eventType":       eventType,
-		"dimension":       gate.Dimension,
-		"score":           score,
-		"requiredScore":   gate.MinScore,
-		"totalEvents":     rep.TotalEvents,
-		"requiredEvents":  gate.MinEvents,
-		"confidenceLow":   ci[0],
-		"confidenceHigh":  ci[1],
-		"ciWidth":         ciWidth,
-		"maxCIWidth":      gate.MaxCIWidth,
-		"ciWidthBlocked":  !ciOK,
-		"gateEnforced":    gate.Enforced,
+		"eligible":       dec.Eligible,
+		"actorId":        actorID,
+		"eventType":      eventType,
+		"dimension":      dec.Gate.Dimension,
+		"score":          dec.Score,
+		"requiredScore":  dec.Gate.MinScore,
+		"totalEvents":    dec.TotalEvents,
+		"requiredEvents": dec.Gate.MinEvents,
+		"confidenceLow":  dec.CILow,
+		"confidenceHigh": dec.CIHigh,
+		"ciWidth":        dec.CIWidth,
+		"maxCIWidth":     dec.Gate.MaxCIWidth,
+		"ciWidthBlocked": !dec.CIOK,
+		"gateEnforced":   dec.Gate.Enforced,
 	}, nil
+}
+
+// ============================================================================
+// REPUTATION-GATED AUTHORIZATION
+// ============================================================================
+
+// AuthorizeActivity authorizes actorID to begin an activity on an asset, such
+// as starting a print job, after checking the actor against the gate on
+// activityType. It records an authorization event in the asset's history
+// without changing its lifecycle stage and without producing a rating. If the
+// actor fails an enforced gate the transaction is refused and nothing is
+// written: no activity has occurred, so there is nothing to record.
+//
+// Returns the authorization transaction ID.
+func (ic *IntegrationContract) AuthorizeActivity(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+	activityType string,
+	actorID string,
+	offChainDataHash string,
+) (string, error) {
+	config, err := getConfig(ctx)
+	if err != nil {
+		return "", err
+	}
+	nowTs, err := getTxNow(ctx)
+	if err != nil {
+		return "", err
+	}
+	dec, err := checkAuthorization(ctx, config, activityType, actorID, nowTs)
+	if err != nil {
+		return "", err
+	}
+	return recordAuthorizationEvent(ctx, assetID, activityType, actorID, offChainDataHash, dec)
+}
+
+// checkAuthorization validates an authorization request and evaluates the
+// gate, returning an error if the actor is refused. Shared by the unified
+// binary and the reputation chaincode of the InvokeChaincode arrangement.
+func checkAuthorization(
+	ctx contractapi.TransactionContextInterface,
+	config *SystemConfig,
+	activityType string,
+	actorID string,
+	nowTs int64,
+) (*gateDecision, error) {
+	if !isAuthorizationEvent(config, activityType) {
+		return nil, fmt.Errorf("%s is not an authorization event type", activityType)
+	}
+	if config.EnforceMappingPolicy {
+		actor, err := getActor(ctx, actorID)
+		if err != nil {
+			return nil, err
+		}
+		if actor == nil {
+			return nil, fmt.Errorf("mapping policy: actor %s is not registered", actorID)
+		}
+	}
+	dec, err := evaluateGate(ctx, config, activityType, actorID, nowTs)
+	if err != nil {
+		return nil, err
+	}
+	if !dec.Eligible {
+		return nil, fmt.Errorf(
+			"authorization refused: actor %s does not meet the reputation gate for %s: score=%.3f (required=%.3f), events=%d (required=%d), CI width=%.3f (max=%.3f)",
+			actorID, activityType, dec.Score, dec.Gate.MinScore, dec.TotalEvents, dec.Gate.MinEvents,
+			dec.CIWidth, dec.Gate.MaxCIWidth)
+	}
+	return dec, nil
+}
+
+// recordAuthorizationEvent writes an authorization event to the asset's
+// history without changing its lifecycle stage. Shared by the unified binary
+// and the provenance chaincode of the InvokeChaincode arrangement.
+func recordAuthorizationEvent(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+	activityType string,
+	actorID string,
+	offChainDataHash string,
+	dec *gateDecision,
+) (string, error) {
+	assetJSON, err := ctx.GetStub().GetState(assetID)
+	if err != nil {
+		return "", fmt.Errorf("failed to read asset: %v", err)
+	}
+	if assetJSON == nil {
+		return "", fmt.Errorf("asset %s does not exist", assetID)
+	}
+	var asset Asset
+	if err := json.Unmarshal(assetJSON, &asset); err != nil {
+		return "", fmt.Errorf("failed to unmarshal asset: %v", err)
+	}
+
+	callerMSPID, err := ctx.GetClientIdentity().GetMSPID()
+	if err != nil {
+		return "", fmt.Errorf("failed to get MSPID: %v", err)
+	}
+	txID := ctx.GetStub().GetTxID()
+	txTimestamp, err := ctx.GetStub().GetTxTimestamp()
+	if err != nil {
+		return "", fmt.Errorf("failed to get tx timestamp: %v", err)
+	}
+	payload, _ := json.Marshal(map[string]interface{}{
+		"authorizedActor": actorID,
+		"gateFound":       dec.GateFound,
+		"score":           dec.Score,
+		"totalEvents":     dec.TotalEvents,
+	})
+	event := ProvenanceEvent{
+		EventType:          activityType,
+		AgentID:            callerMSPID,
+		Timestamp:          txTimestamp.AsTime().UTC().Format(time.RFC3339),
+		OffChainDataHash:   offChainDataHash,
+		OnChainDataPayload: string(payload),
+	}
+	eventJSON, err := json.Marshal(event)
+	if err != nil {
+		return "", fmt.Errorf("failed to marshal event: %v", err)
+	}
+	if err := ctx.GetStub().PutState("EVENT_"+txID, eventJSON); err != nil {
+		return "", fmt.Errorf("failed to store authorization event: %v", err)
+	}
+
+	// The authorization joins the asset's history but does not move its stage:
+	// it records permission to act, not an act.
+	asset.HistoryTxIDs = append(asset.HistoryTxIDs, txID)
+	updatedAssetJSON, err := json.Marshal(asset)
+	if err != nil {
+		return "", fmt.Errorf("failed to marshal asset: %v", err)
+	}
+	if err := ctx.GetStub().PutState(assetID, updatedAssetJSON); err != nil {
+		return "", fmt.Errorf("failed to update asset: %v", err)
+	}
+
+	ctx.GetStub().SetEvent("ActivityAuthorized", eventJSON)
+	return txID, nil
 }
 
 // ============================================================================
 // ATOMIC PROVENANCE + REPUTATION OPERATION
 // ============================================================================
 
-// RecordProvenanceWithReputation is the key integration function.
-// In a SINGLE atomic transaction it:
-//   1. Optionally checks the reputation gate for the event type.
-//   2. Records a provenance event on the AM part's lifecycle chain.
-//   3. Submits a peer reputation rating for the actor that performed the work.
-//   4. Stores a bidirectional link between the provenance event and the rating.
-//
-// Parameters:
-//   assetID          – the AM part asset ID
-//   eventType        – MATERIAL_CERTIFICATION | PRINT_JOB | INSPECTION | CERTIFICATION | custom
-//   offChainDataHash – SHA-256 hash of the off-chain evidence document
-//   ratedActorID     – the actor whose reputation is being updated (e.g. the supplier or operator)
-//   ratingValueStr   – the rating [0.0, 1.0] the caller assigns to ratedActorID
-//   dimension        – the reputation dimension (quality, delivery, compliance, warranty)
-//   evidenceHash     – hash of supporting evidence for the rating
-//
-// Returns: ratingID (for audit trail)
-func (ic *IntegrationContract) RecordProvenanceWithReputation(
+// bridgeProvenance is the provenance half of a bridge invocation.
+type bridgeProvenance struct {
+	Event          ProvenanceEvent
+	LifecycleStage string
+	TxID           string
+	Timestamp      int64
+}
+
+// recordBridgeProvenance writes the provenance event and advances the asset.
+// It is shared verbatim by the unified bridge and by the provenance chaincode
+// of the InvokeChaincode arrangement.
+func recordBridgeProvenance(
 	ctx contractapi.TransactionContextInterface,
 	assetID string,
 	eventType string,
 	offChainDataHash string,
 	ratedActorID string,
-	ratingValueStr string,
-	dimension string,
-	evidenceHash string,
-) (string, error) {
-	ratingValue, err := strconv.ParseFloat(ratingValueStr, 64)
-	if err != nil || ratingValue < 0 || ratingValue > 1 {
-		return "", fmt.Errorf("invalid ratingValue: must be in [0, 1]")
+	ratingValue float64,
+) (*bridgeProvenance, error) {
+	if err := assertEventTypeAllowed(eventType); err != nil {
+		return nil, err
 	}
 
-	callerRawID, err := ctx.GetClientIdentity().GetID()
-	if err != nil {
-		return "", fmt.Errorf("failed to get caller ID: %v", err)
-	}
-	callerID := normalizeIdentity(callerRawID)
-	normalizedRatedActorID := normalizeIdentity(ratedActorID)
-
-	// Prevent self-rating through this path as well
-	if callerID == normalizedRatedActorID {
-		return "", fmt.Errorf("caller cannot rate themselves via integrated recording")
-	}
-
-	// ── 1. Gate check ─────────────────────────────────────────────────────────
-	gateKey := fmt.Sprintf("REP_GATE:%s", eventType)
-	gateJSON, _ := ctx.GetStub().GetState(gateKey)
-	if gateJSON != nil {
-		var gate ReputationGate
-		if err := json.Unmarshal(gateJSON, &gate); err == nil && gate.Enforced {
-			config, err := getConfig(ctx)
-			if err != nil {
-				return "", err
-			}
-			txTs0, err := ctx.GetStub().GetTxTimestamp()
-			if err != nil {
-				return "", fmt.Errorf("failed to get tx timestamp: %v", err)
-			}
-			gateNowTs := txTs0.GetSeconds()
-			rep, err := getOrInitReputation(ctx, normalizedRatedActorID, gate.Dimension, config, gateNowTs)
-			if err != nil {
-				return "", err
-			}
-			effectiveRep := applyDynamicDecay(rep, config, gateNowTs)
-			score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-			ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
-			ciWidth := ci[1] - ci[0]
-
-			if score < gate.MinScore || rep.TotalEvents < gate.MinEvents {
-				return "", fmt.Errorf(
-					"actor %s does not meet reputation gate for %s: score=%.3f (required=%.3f), events=%d (required=%d)",
-					normalizedRatedActorID, eventType, score, gate.MinScore, rep.TotalEvents, gate.MinEvents,
-				)
-			}
-			// CI-width gate: blocks Sybil attackers whose low-weight ratings
-			// accumulate insufficient evidence to narrow the credible interval.
-			if gate.MaxCIWidth > 0 && ciWidth > gate.MaxCIWidth {
-				return "", fmt.Errorf(
-					"actor %s blocked by confidence gate for %s: CI width=%.3f exceeds max=%.3f (insufficient trustworthy evidence)",
-					normalizedRatedActorID, eventType, ciWidth, gate.MaxCIWidth,
-				)
-			}
-		}
-	}
-
-	// ── 2. Record the provenance event ────────────────────────────────────────
 	callerMSPID, err := ctx.GetClientIdentity().GetMSPID()
 	if err != nil {
-		return "", fmt.Errorf("failed to get MSPID: %v", err)
+		return nil, fmt.Errorf("failed to get MSPID: %v", err)
 	}
 
 	txID := ctx.GetStub().GetTxID()
 
 	txTimestamp, err := ctx.GetStub().GetTxTimestamp()
 	if err != nil {
-		return "", fmt.Errorf("failed to get tx timestamp: %v", err)
+		return nil, fmt.Errorf("failed to get tx timestamp: %v", err)
 	}
 	ts := txTimestamp.AsTime().UTC().Format(time.RFC3339)
 
@@ -327,7 +431,7 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 	lifecycleStage := eventType
 	switch eventType {
 	case "MATERIAL_CERTIFICATION":
-		event.SupplierID = normalizedRatedActorID
+		event.SupplierID = ratedActorID
 		lifecycleStage = "MATERIAL_CERTIFIED"
 	case "PRINT_JOB":
 		lifecycleStage = "PRINT_COMPLETE"
@@ -346,12 +450,16 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 	}
 
 	// Load the asset before writing anything: the predecessor assertion below
-	// needs its current stage. This is the same read the asset update already
-	// performed, moved earlier, so no additional ledger read is introduced.
-	assetJSON, _ := ctx.GetStub().GetState(assetID)
+	// needs its current stage. A read error fails the transaction.
+	assetJSON, err := ctx.GetStub().GetState(assetID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read asset: %v", err)
+	}
 	var asset Asset
 	if assetJSON != nil {
-		json.Unmarshal(assetJSON, &asset)
+		if err := json.Unmarshal(assetJSON, &asset); err != nil {
+			return nil, fmt.Errorf("failed to unmarshal asset: %v", err)
+		}
 	} else {
 		// Genesis event – create the asset
 		asset = Asset{
@@ -364,41 +472,139 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 	// Enforce the same lifecycle state machine as the dedicated provenance
 	// functions, so the bridge cannot be used to skip an intervening event.
 	if err := assertLifecyclePredecessor(eventType, asset.CurrentLifecycleStage); err != nil {
-		return "", err
+		return nil, err
 	}
 
-	// Store the provenance event
 	eventJSON, err := json.Marshal(event)
 	if err != nil {
-		return "", fmt.Errorf("failed to marshal event: %v", err)
+		return nil, fmt.Errorf("failed to marshal event: %v", err)
 	}
 	if err := ctx.GetStub().PutState("EVENT_"+txID, eventJSON); err != nil {
-		return "", fmt.Errorf("failed to store provenance event: %v", err)
+		return nil, fmt.Errorf("failed to store provenance event: %v", err)
 	}
 
-	// Update the asset record
 	asset.CurrentLifecycleStage = lifecycleStage
 	asset.HistoryTxIDs = append(asset.HistoryTxIDs, txID)
 
 	updatedAssetJSON, err := json.Marshal(asset)
 	if err != nil {
-		return "", fmt.Errorf("failed to marshal asset: %v", err)
+		return nil, fmt.Errorf("failed to marshal asset: %v", err)
 	}
 	if err := ctx.GetStub().PutState(assetID, updatedAssetJSON); err != nil {
-		return "", fmt.Errorf("failed to update asset: %v", err)
+		return nil, fmt.Errorf("failed to update asset: %v", err)
 	}
 
-	// ── 3. Submit the reputation rating ───────────────────────────────────────
-	config, err := getConfig(ctx)
-	if err != nil {
-		return "", err
+	return &bridgeProvenance{
+		Event:          event,
+		LifecycleStage: lifecycleStage,
+		TxID:           txID,
+		Timestamp:      txTimestamp.AsTime().Unix(),
+	}, nil
+}
+
+// validateBridgeRater checks who may rate whom for this event and returns the
+// caller's identity key. Outside the enforced mapping policy only the
+// identity-level self-rating guard applies. Under it the event must have a
+// mapping rule, the dimension must be one the rule allows, the rated label must
+// be registered with the rule's rated role in another organization, and the
+// submitting organization must hold one of the rule's submitter roles.
+func validateBridgeRater(
+	ctx contractapi.TransactionContextInterface,
+	config *SystemConfig,
+	eventType string,
+	ratedActorID string,
+	dimension string,
+) (string, error) {
+	if isAuthorizationEvent(config, eventType) {
+		return "", fmt.Errorf("%s is an authorization event and carries no rating: use AuthorizeActivity", eventType)
 	}
 	if !config.ValidDimensions[dimension] {
 		return "", fmt.Errorf("invalid dimension: %s", dimension)
 	}
+	callerKey, callerMSP, callerCN, err := callerIdentity(ctx)
+	if err != nil {
+		return "", err
+	}
+	if err := assertNotSelfRating(callerKey, callerCN, ratedActorID); err != nil {
+		return "", err
+	}
+	if !config.EnforceMappingPolicy {
+		return callerKey, nil
+	}
+
+	rule, err := getMappingRule(ctx, eventType)
+	if err != nil {
+		return "", err
+	}
+	if rule == nil {
+		return "", fmt.Errorf("mapping policy: no mapping rule for event type %s", eventType)
+	}
+	dimOK := false
+	for _, d := range rule.Dimensions {
+		if d == dimension {
+			dimOK = true
+			break
+		}
+	}
+	if !dimOK {
+		return "", fmt.Errorf("mapping policy: %s does not rate dimension %s", eventType, dimension)
+	}
+	actor, err := assertCounterparty(ctx, callerMSP, ratedActorID)
+	if err != nil {
+		return "", err
+	}
+	if actor.Role != rule.RatedRole {
+		return "", fmt.Errorf("mapping policy: %s rates a %s, but %s is registered as %s",
+			eventType, rule.RatedRole, ratedActorID, actor.Role)
+	}
+	submitterOK := false
+	for _, r := range rule.SubmitterRoles {
+		has, err := mspHasRole(ctx, callerMSP, r)
+		if err != nil {
+			return "", err
+		}
+		if has {
+			submitterOK = true
+			break
+		}
+	}
+	if !submitterOK {
+		return "", fmt.Errorf("mapping policy: %s holds none of the roles %v allowed to submit %s",
+			callerMSP, rule.SubmitterRoles, eventType)
+	}
+	return callerKey, nil
+}
+
+// applyBridgeRating performs the reputation half of a bridge invocation: rater
+// validation, stake check, rater weight, rating record and accumulator update.
+// It is shared verbatim by the unified bridge and by the reputation chaincode
+// of the InvokeChaincode arrangement.
+func applyBridgeRating(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+	eventType string,
+	ratedActorID string,
+	ratingValue float64,
+	dimension string,
+	evidenceHash string,
+) (string, error) {
+	config, err := getConfig(ctx)
+	if err != nil {
+		return "", err
+	}
+	callerID, err := validateBridgeRater(ctx, config, eventType, ratedActorID, dimension)
+	if err != nil {
+		return "", err
+	}
+
+	txID := ctx.GetStub().GetTxID()
+	txTimestamp, err := ctx.GetStub().GetTxTimestamp()
+	if err != nil {
+		return "", fmt.Errorf("failed to get tx timestamp: %v", err)
+	}
+	txNowTs := txTimestamp.GetSeconds()
 
 	// Verify caller has minimum stake to rate
-	txNowTs := txTimestamp.GetSeconds()
 	callerStake, err := getOrInitStake(ctx, callerID, txNowTs)
 	if err != nil {
 		return "", fmt.Errorf("failed to get caller stake: %v", err)
@@ -408,7 +614,6 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 			callerStake.Balance, config.MinStakeRequired)
 	}
 
-	// Calculate rater weight (use ReputationContract's helper indirectly)
 	rc := &ReputationContract{}
 	weight, err := rc.calculateRaterWeight(ctx, callerID, dimension, txNowTs)
 	if err != nil {
@@ -416,12 +621,12 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 	}
 
 	timestamp := txTimestamp.AsTime().Unix()
-	ratingID := generateRatingID(callerID, normalizedRatedActorID, dimension, timestamp)
+	ratingID := generateRatingID(callerID, ratedActorID, dimension, timestamp, txID)
 
 	rating := Rating{
 		RatingID:      ratingID,
 		RaterID:       callerID,
-		ActorID:       normalizedRatedActorID,
+		ActorID:       ratedActorID,
 		Dimension:     dimension,
 		Value:         ratingValue,
 		Weight:        weight,
@@ -440,39 +645,108 @@ func (ic *IntegrationContract) RecordProvenanceWithReputation(
 		return "", fmt.Errorf("failed to store rating: %v", err)
 	}
 
-	// Update Beta distribution
 	if err := rc.updateReputation(ctx, &rating, txNowTs); err != nil {
 		return "", fmt.Errorf("failed to update reputation: %v", err)
 	}
+	return ratingID, nil
+}
 
-	// ── 4. Store bidirectional provenance–reputation link ─────────────────────
+// writeBridgeLink stores the bidirectional provenance–reputation link and
+// records the rating ID on the provenance event.
+func writeBridgeLink(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+	prov *bridgeProvenance,
+	ratingID string,
+	ratedActorID string,
+) error {
 	link := ProvenanceRepLink{
 		AssetID:    assetID,
-		EventTxID:  txID,
+		EventTxID:  prov.TxID,
 		RatingID:   ratingID,
-		EventType:  eventType,
-		RatedActor: normalizedRatedActorID,
-		CreatedAt:  timestamp,
+		EventType:  prov.Event.EventType,
+		RatedActor: ratedActorID,
+		CreatedAt:  prov.Timestamp,
 	}
-	linkJSON, _ := json.Marshal(link)
-	linkKey := fmt.Sprintf("PROV_REP_LINK:%s:%s", assetID, txID)
-	ctx.GetStub().PutState(linkKey, linkJSON)
+	linkJSON, err := json.Marshal(link)
+	if err != nil {
+		return fmt.Errorf("failed to marshal link: %v", err)
+	}
+	linkKey := fmt.Sprintf("PROV_REP_LINK:%s:%s", assetID, prov.TxID)
+	if err := ctx.GetStub().PutState(linkKey, linkJSON); err != nil {
+		return fmt.Errorf("failed to store link: %v", err)
+	}
 
-	// Also update the stored provenance event with the rating link
-	event.LinkedRatingID = ratingID
-	updatedEventJSON, _ := json.Marshal(event)
-	ctx.GetStub().PutState("EVENT_"+txID, updatedEventJSON)
+	prov.Event.LinkedRatingID = ratingID
+	updatedEventJSON, err := json.Marshal(prov.Event)
+	if err != nil {
+		return fmt.Errorf("failed to marshal event: %v", err)
+	}
+	if err := ctx.GetStub().PutState("EVENT_"+prov.TxID, updatedEventJSON); err != nil {
+		return fmt.Errorf("failed to update provenance event: %v", err)
+	}
+	return nil
+}
 
-	// ── 5. Emit unified event ─────────────────────────────────────────────────
+// RecordProvenanceWithReputation is the key integration function. In a SINGLE
+// atomic transaction it:
+//  1. Records a provenance event on the AM part's lifecycle chain (with the
+//     lifecycle predecessor assertion).
+//  2. Applies the reputation rating the event implies for the rated actor.
+//  3. Stores a bidirectional link between the provenance event and the rating.
+//
+// The bridge records outcomes and is never gated by reputation: refusing to
+// record an outcome that has already happened would compromise traceability.
+//
+// Parameters:
+//
+//	assetID          – the AM part asset ID
+//	eventType        – an outcome event (constrained or unconstrained); never an authorization event
+//	offChainDataHash – SHA-256 hash of the off-chain evidence document
+//	ratedActorID     – the actor label whose reputation is updated
+//	ratingValueStr   – the outcome value in [0.0, 1.0]
+//	dimension        – the reputation dimension (quality, delivery, compliance, warranty)
+//	evidenceHash     – hash of supporting evidence for the rating
+//
+// Returns: ratingID (for audit trail)
+func (ic *IntegrationContract) RecordProvenanceWithReputation(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+	eventType string,
+	offChainDataHash string,
+	ratedActorID string,
+	ratingValueStr string,
+	dimension string,
+	evidenceHash string,
+) (string, error) {
+	ratingValue, err := strconv.ParseFloat(ratingValueStr, 64)
+	if err != nil || ratingValue < 0 || ratingValue > 1 {
+		return "", fmt.Errorf("invalid ratingValue: must be in [0, 1]")
+	}
+
+	prov, err := recordBridgeProvenance(ctx, assetID, eventType, offChainDataHash, ratedActorID, ratingValue)
+	if err != nil {
+		return "", err
+	}
+
+	ratingID, err := applyBridgeRating(ctx, assetID, eventType, ratedActorID, ratingValue, dimension, evidenceHash)
+	if err != nil {
+		return "", err
+	}
+
+	if err := writeBridgeLink(ctx, assetID, prov, ratingID, ratedActorID); err != nil {
+		return "", err
+	}
+
 	payload := map[string]interface{}{
 		"assetId":        assetID,
 		"eventType":      eventType,
-		"lifecycleStage": lifecycleStage,
-		"ratedActorId":   normalizedRatedActorID,
+		"lifecycleStage": prov.LifecycleStage,
+		"ratedActorId":   ratedActorID,
 		"ratingId":       ratingID,
 		"ratingValue":    ratingValue,
 		"dimension":      dimension,
-		"txId":           txID,
+		"txId":           prov.TxID,
 	}
 	payloadJSON, _ := json.Marshal(payload)
 	ctx.GetStub().SetEvent("ProvenanceWithReputation", payloadJSON)
@@ -494,7 +768,6 @@ func (ic *IntegrationContract) GetPartTrustReport(
 	ctx contractapi.TransactionContextInterface,
 	assetID string,
 ) (*PartTrustReport, error) {
-	// Load asset
 	assetJSON, err := ctx.GetStub().GetState(assetID)
 	if err != nil || assetJSON == nil {
 		return nil, fmt.Errorf("asset not found: %s", assetID)
@@ -512,17 +785,16 @@ func (ic *IntegrationContract) GetPartTrustReport(
 
 	queryNowTs := time.Now().Unix()
 	report := &PartTrustReport{
-		AssetID:          assetID,
-		CurrentStage:     asset.CurrentLifecycleStage,
+		AssetID:           assetID,
+		CurrentStage:      asset.CurrentLifecycleStage,
 		ProvenanceHistory: []ProvenanceEvent{},
-		ActorTrustScores: make(map[string]ActorReputationSummary),
-		LinkedRatings:    []Rating{},
-		GeneratedAt:      queryNowTs,
+		ActorTrustScores:  make(map[string]ActorReputationSummary),
+		LinkedRatings:     []Rating{},
+		GeneratedAt:       queryNowTs,
 	}
 
 	seenActors := make(map[string]bool)
 
-	// Walk the provenance history
 	for _, txID := range asset.HistoryTxIDs {
 		eventJSON, err := ctx.GetStub().GetState("EVENT_" + txID)
 		if err != nil || eventJSON == nil {
@@ -537,7 +809,6 @@ func (ic *IntegrationContract) GetPartTrustReport(
 		report.ProvenanceHistory = append(report.ProvenanceHistory, event)
 		seenActors[event.AgentID] = true
 
-		// Collect any linked rating
 		if event.LinkedRatingID != "" {
 			ratingJSON, _ := ctx.GetStub().GetState(event.LinkedRatingID)
 			if ratingJSON != nil {
@@ -550,7 +821,6 @@ func (ic *IntegrationContract) GetPartTrustReport(
 		}
 	}
 
-	// Build trust scores for all seen actors
 	dimensions := []string{"quality", "delivery", "compliance", "warranty"}
 	for actorID := range seenActors {
 		if actorID == "" {
@@ -572,7 +842,7 @@ func (ic *IntegrationContract) GetPartTrustReport(
 			}
 			effectiveRep := applyDynamicDecay(rep, config, queryNowTs)
 			score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-			ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
+			ci := credibleInterval(effectiveRep.Alpha, effectiveRep.Beta)
 
 			summary.Dimensions[dim] = DimensionScore{
 				Score:          score,
@@ -598,8 +868,6 @@ func (ic *IntegrationContract) GetActorTrustSummary(
 	ctx contractapi.TransactionContextInterface,
 	actorID string,
 ) (*ActorReputationSummary, error) {
-	normalizedActorID := normalizeIdentity(actorID)
-
 	config, err := getConfig(ctx)
 	if err != nil {
 		return nil, err
@@ -607,21 +875,21 @@ func (ic *IntegrationContract) GetActorTrustSummary(
 
 	queryNowTs := time.Now().Unix()
 	summary := &ActorReputationSummary{
-		ActorID:    normalizedActorID,
-		Dimensions: make(map[string]DimensionScore),
+		ActorID:     actorID,
+		Dimensions:  make(map[string]DimensionScore),
 		GeneratedAt: queryNowTs,
 	}
 
 	totalRatings := 0
 
 	for dim := range config.ValidDimensions {
-		rep, err := getOrInitReputation(ctx, normalizedActorID, dim, config, queryNowTs)
+		rep, err := getOrInitReputation(ctx, actorID, dim, config, queryNowTs)
 		if err != nil {
 			continue
 		}
 		effectiveRep := applyDynamicDecay(rep, config, queryNowTs)
 		score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-		ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
+		ci := credibleInterval(effectiveRep.Alpha, effectiveRep.Beta)
 
 		summary.Dimensions[dim] = DimensionScore{
 			Score:          score,
@@ -684,17 +952,50 @@ func (ic *IntegrationContract) GetLinkedRatingsForAsset(
 	return ratings, nil
 }
 
+// GetLinksForAsset returns the PROV_REP_LINK entries of an asset, read directly
+// by key from the asset's history (used by ledger-walk verification).
+func (ic *IntegrationContract) GetLinksForAsset(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+) ([]ProvenanceRepLink, error) {
+	return getLinksForAsset(ctx, assetID)
+}
+
+func getLinksForAsset(
+	ctx contractapi.TransactionContextInterface,
+	assetID string,
+) ([]ProvenanceRepLink, error) {
+	assetJSON, err := ctx.GetStub().GetState(assetID)
+	if err != nil || assetJSON == nil {
+		return nil, fmt.Errorf("asset not found: %s", assetID)
+	}
+	var asset Asset
+	if err := json.Unmarshal(assetJSON, &asset); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal asset: %v", err)
+	}
+	links := []ProvenanceRepLink{}
+	for _, txID := range asset.HistoryTxIDs {
+		linkJSON, err := ctx.GetStub().GetState(fmt.Sprintf("PROV_REP_LINK:%s:%s", assetID, txID))
+		if err != nil || linkJSON == nil {
+			continue
+		}
+		var link ProvenanceRepLink
+		if err := json.Unmarshal(linkJSON, &link); err != nil {
+			continue
+		}
+		links = append(links, link)
+	}
+	return links, nil
+}
+
 // GetSupplyChainMetrics returns system-wide aggregate statistics.
 func (ic *IntegrationContract) GetSupplyChainMetrics(
 	ctx contractapi.TransactionContextInterface,
 ) (*SupplyChainMetrics, error) {
-	// Count assets via range query on all asset keys
-	// We count records that do NOT start with known prefixes
 	metrics := &SupplyChainMetrics{
 		GeneratedAt: time.Now().Unix(),
 	}
 
-	// Count REPUTATION records to derive active actors
 	repIterator, err := ctx.GetStub().GetStateByRange("REPUTATION:", "REPUTATION;")
 	if err == nil {
 		defer repIterator.Close()
@@ -716,7 +1017,6 @@ func (ic *IntegrationContract) GetSupplyChainMetrics(
 		metrics.TotalRatings = totalRatings
 	}
 
-	// Count DISPUTE records
 	disputeIterator, err := ctx.GetStub().GetStateByRange("DISPUTE:", "DISPUTE;")
 	if err == nil {
 		defer disputeIterator.Close()
@@ -727,7 +1027,6 @@ func (ic *IntegrationContract) GetSupplyChainMetrics(
 		}
 	}
 
-	// Count PROV_REP_LINK records (events with reputation links)
 	linkIterator, err := ctx.GetStub().GetStateByRange("PROV_REP_LINK:", "PROV_REP_LINK;")
 	if err == nil {
 		defer linkIterator.Close()
@@ -746,21 +1045,10 @@ func (ic *IntegrationContract) GetSupplyChainMetrics(
 // ============================================================================
 
 // RecordProvenanceWithBufferedReputation is a high-throughput variant of
-// RecordProvenanceWithReputation.  The provenance event is still written
-// atomically in the same transaction, but the reputation update is written to
-// the PendingRating buffer (a unique composite key per txID) rather than
-// directly to the REPUTATION hot key.
-//
-// This eliminates MVCC conflicts entirely when many raters update the same
-// actor's reputation concurrently — at the cost of deferring score visibility
-// until an explicit FlushRatings(actorID, dimension) call is made.
-//
-// Gate checks still use the current (pre-buffer) reputation score, which is
-// a known trade-off: buffered ratings do not affect gate enforcement until
-// flushed.
-//
-// Parameters: same as RecordProvenanceWithReputation (7 args)
-// Returns: the pending buffer key (source txID component) for audit trail
+// RecordProvenanceWithReputation. The provenance event is written atomically in
+// the same transaction, but the rating is written to the PendingRating buffer
+// (a unique key per txID) instead of the REPUTATION hot key, deferring score
+// visibility until FlushRatings(actorID, dimension) is called.
 func (ic *IntegrationContract) RecordProvenanceWithBufferedReputation(
 	ctx contractapi.TransactionContextInterface,
 	assetID string,
@@ -776,143 +1064,21 @@ func (ic *IntegrationContract) RecordProvenanceWithBufferedReputation(
 		return "", fmt.Errorf("invalid ratingValue: must be in [0, 1]")
 	}
 
-	callerRawID, err := ctx.GetClientIdentity().GetID()
+	prov, err := recordBridgeProvenance(ctx, assetID, eventType, offChainDataHash, ratedActorID, ratingValue)
 	if err != nil {
-		return "", fmt.Errorf("failed to get caller ID: %v", err)
-	}
-	callerID := normalizeIdentity(callerRawID)
-	normalizedRatedActorID := normalizeIdentity(ratedActorID)
-
-	if callerID == normalizedRatedActorID {
-		return "", fmt.Errorf("caller cannot rate themselves via integrated recording")
-	}
-
-	// ── 1. Gate check (uses current reputation, not buffered) ─────────────────
-	gateKey := fmt.Sprintf("REP_GATE:%s", eventType)
-	gateJSON, _ := ctx.GetStub().GetState(gateKey)
-	if gateJSON != nil {
-		var gate ReputationGate
-		if err := json.Unmarshal(gateJSON, &gate); err == nil && gate.Enforced {
-			config, err := getConfig(ctx)
-			if err != nil {
-				return "", err
-			}
-			txTs0, err := ctx.GetStub().GetTxTimestamp()
-			if err != nil {
-				return "", fmt.Errorf("failed to get tx timestamp: %v", err)
-			}
-			gateNowTs := txTs0.GetSeconds()
-			rep, err := getOrInitReputation(ctx, normalizedRatedActorID, gate.Dimension, config, gateNowTs)
-			if err != nil {
-				return "", err
-			}
-			effectiveRep := applyDynamicDecay(rep, config, gateNowTs)
-			score := effectiveRep.Alpha / (effectiveRep.Alpha + effectiveRep.Beta)
-			ci := calculateWilsonCI(effectiveRep.Alpha, effectiveRep.Beta, 0.95)
-			ciWidth := ci[1] - ci[0]
-
-			if score < gate.MinScore || rep.TotalEvents < gate.MinEvents {
-				return "", fmt.Errorf(
-					"actor %s does not meet reputation gate for %s: score=%.3f (required=%.3f), events=%d (required=%d)",
-					normalizedRatedActorID, eventType, score, gate.MinScore, rep.TotalEvents, gate.MinEvents,
-				)
-			}
-			if gate.MaxCIWidth > 0 && ciWidth > gate.MaxCIWidth {
-				return "", fmt.Errorf(
-					"actor %s blocked by confidence gate for %s: CI width=%.3f exceeds max=%.3f (insufficient trustworthy evidence)",
-					normalizedRatedActorID, eventType, ciWidth, gate.MaxCIWidth,
-				)
-			}
-		}
-	}
-
-	// ── 2. Record provenance event (identical to direct variant) ─────────────
-	callerMSPID, err := ctx.GetClientIdentity().GetMSPID()
-	if err != nil {
-		return "", fmt.Errorf("failed to get MSPID: %v", err)
-	}
-
-	txID := ctx.GetStub().GetTxID()
-	txTimestamp, err := ctx.GetStub().GetTxTimestamp()
-	if err != nil {
-		return "", fmt.Errorf("failed to get tx timestamp: %v", err)
-	}
-	ts := txTimestamp.AsTime().UTC().Format(time.RFC3339)
-	tsUnix := txTimestamp.AsTime().Unix()
-
-	event := ProvenanceEvent{
-		EventType:        eventType,
-		AgentID:          callerMSPID,
-		Timestamp:        ts,
-		OffChainDataHash: offChainDataHash,
-	}
-
-	lifecycleStage := eventType
-	switch eventType {
-	case "MATERIAL_CERTIFICATION":
-		event.SupplierID = normalizedRatedActorID
-		lifecycleStage = "MATERIAL_CERTIFIED"
-	case "PRINT_JOB":
-		lifecycleStage = "PRINT_COMPLETE"
-	case "INSPECTION":
-		if ratingValue >= 0.5 {
-			lifecycleStage = "INSPECTION_PASSED"
-		} else {
-			lifecycleStage = "INSPECTION_FAILED"
-		}
-	case "CERTIFICATION":
-		if ratingValue >= 0.5 {
-			lifecycleStage = "CERTIFIED"
-		} else {
-			lifecycleStage = "CERTIFICATION_FAILED"
-		}
-	}
-
-	// Load the asset before writing anything so the predecessor assertion can
-	// read its current stage. Same read as before, moved earlier.
-	assetJSON, _ := ctx.GetStub().GetState(assetID)
-	var asset Asset
-	if assetJSON != nil {
-		json.Unmarshal(assetJSON, &asset)
-	} else {
-		asset = Asset{AssetID: assetID, Owner: callerMSPID, HistoryTxIDs: []string{}}
-	}
-
-	// Enforce the same lifecycle state machine as the dedicated provenance
-	// functions, so the bridge cannot be used to skip an intervening event.
-	if err := assertLifecyclePredecessor(eventType, asset.CurrentLifecycleStage); err != nil {
 		return "", err
 	}
 
-	eventJSON, err := json.Marshal(event)
-	if err != nil {
-		return "", fmt.Errorf("failed to marshal event: %v", err)
-	}
-	if err := ctx.GetStub().PutState("EVENT_"+txID, eventJSON); err != nil {
-		return "", fmt.Errorf("failed to store provenance event: %v", err)
-	}
-
-	asset.CurrentLifecycleStage = lifecycleStage
-	asset.HistoryTxIDs = append(asset.HistoryTxIDs, txID)
-
-	updatedAssetJSON, err := json.Marshal(asset)
-	if err != nil {
-		return "", fmt.Errorf("failed to marshal asset: %v", err)
-	}
-	if err := ctx.GetStub().PutState(assetID, updatedAssetJSON); err != nil {
-		return "", fmt.Errorf("failed to update asset: %v", err)
-	}
-
-	// ── 3. Stake + weight validation ──────────────────────────────────────────
 	config, err := getConfig(ctx)
 	if err != nil {
 		return "", err
 	}
-	if !config.ValidDimensions[dimension] {
-		return "", fmt.Errorf("invalid dimension: %s", dimension)
+	callerID, err := validateBridgeRater(ctx, config, eventType, ratedActorID, dimension)
+	if err != nil {
+		return "", err
 	}
 
-	callerStake, err := getOrInitStake(ctx, callerID, tsUnix)
+	callerStake, err := getOrInitStake(ctx, callerID, prov.Timestamp)
 	if err != nil {
 		return "", fmt.Errorf("failed to get caller stake: %v", err)
 	}
@@ -922,54 +1088,44 @@ func (ic *IntegrationContract) RecordProvenanceWithBufferedReputation(
 	}
 
 	rc := &ReputationContract{}
-	weight, err := rc.calculateRaterWeight(ctx, callerID, dimension, tsUnix)
+	weight, err := rc.calculateRaterWeight(ctx, callerID, dimension, prov.Timestamp)
 	if err != nil {
 		return "", fmt.Errorf("failed to calculate rater weight: %v", err)
 	}
 
-	// ── 4. Write to pending buffer — no REPUTATION hot-key touched ────────────
 	pending := PendingRating{
-		PendingID:  txID,
-		ActorID:    normalizedRatedActorID,
+		PendingID:  prov.TxID,
+		ActorID:    ratedActorID,
 		Dimension:  dimension,
 		Value:      ratingValue,
 		Weight:     weight,
 		RaterID:    callerID,
-		Timestamp:  tsUnix,
-		SourceTxID: txID,
+		Timestamp:  prov.Timestamp,
+		SourceTxID: prov.TxID,
 	}
 	pendingJSON, err := json.Marshal(pending)
 	if err != nil {
 		return "", fmt.Errorf("failed to marshal pending rating: %v", err)
 	}
 
-	bufKey := fmt.Sprintf("PENDING_RATING:%s:%s:%s", normalizedRatedActorID, dimension, txID)
+	bufKey := fmt.Sprintf("PENDING_RATING:%s:%s:%s", ratedActorID, dimension, prov.TxID)
 	if err := ctx.GetStub().PutState(bufKey, pendingJSON); err != nil {
 		return "", fmt.Errorf("failed to store pending rating: %v", err)
 	}
 
-	// ── 5. Bidirectional provenance–reputation link (with pending flag) ────────
-	link := ProvenanceRepLink{
-		AssetID:    assetID,
-		EventTxID:  txID,
-		RatingID:   txID, // pending key ID — resolves to final ratingID after flush
-		EventType:  eventType,
-		RatedActor: normalizedRatedActorID,
-		CreatedAt:  tsUnix,
+	// Link with the pending key ID; it resolves to the final rating after flush.
+	if err := writeBridgeLink(ctx, assetID, prov, prov.TxID, ratedActorID); err != nil {
+		return "", err
 	}
-	linkJSON, _ := json.Marshal(link)
-	linkKey := fmt.Sprintf("PROV_REP_LINK:%s:%s", assetID, txID)
-	ctx.GetStub().PutState(linkKey, linkJSON)
 
-	// ── 6. Unified event ──────────────────────────────────────────────────────
 	payload := map[string]interface{}{
 		"assetId": assetID, "eventType": eventType,
-		"lifecycleStage": lifecycleStage, "ratedActorId": normalizedRatedActorID,
-		"pendingKey": txID, "ratingValue": ratingValue, "dimension": dimension,
-		"txId": txID, "buffered": true,
+		"lifecycleStage": prov.LifecycleStage, "ratedActorId": ratedActorID,
+		"pendingKey": prov.TxID, "ratingValue": ratingValue, "dimension": dimension,
+		"txId": prov.TxID, "buffered": true,
 	}
 	payloadJSON, _ := json.Marshal(payload)
 	ctx.GetStub().SetEvent("ProvenanceWithBufferedReputation", payloadJSON)
 
-	return txID, nil
+	return prov.TxID, nil
 }
