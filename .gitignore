@@ -45,3 +45,9 @@ results/_sampler_raw/
 
 # Unrelated manuscript source (A8 audit W1): IEEE TII 2026 draft and journal template assets
 Paper/
+
+# Lab desktops: addresses and built artifacts stay local
+lab/lab.env
+lab/build/
+lab/scale/gen/
+lab/client/node_modules
