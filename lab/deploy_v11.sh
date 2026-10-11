@@ -92,6 +92,11 @@ lifecycle() {
 set -e
 cd ~/lab; PKGID=\$(cat package_id.txt)
 for n in 1 2 3 4; do source d1/pe.sh \$n; echo "org\$n \$(peer channel getinfo -c amchannel 2>&1 | tail -1)"; done
+# Record which chaincode server the April v1.0 package points the peers to (disclosure check).
+source d1/pe.sh 2; mkdir -p ~/lab/results/april && peer lifecycle chaincode queryinstalled --output json > ~/lab/results/april/installed_org2.json || true
+P10=\$(python3 -c "import json;d=json.load(open('/home/'+__import__('getpass').getuser()+'/lab/results/april/installed_org2.json'));print(next(c['package_id'] for c in d['installed_chaincodes'] if c['label'].startswith('unified_')))" 2>/dev/null || true)
+[ -n "\$P10" ] && rm -rf /tmp/april_pkg && mkdir -p /tmp/april_pkg && peer lifecycle chaincode getinstalledpackage --package-id \$P10 --output-directory /tmp/april_pkg >/dev/null 2>&1 \
+  && tar xzOf /tmp/april_pkg/*.tar.gz code.tar.gz | tar xzO connection.json | tee ~/lab/results/april/connection_org2.json || true; echo
 for n in 1 2 3 4; do source d1/pe.sh \$n; peer lifecycle chaincode install $CC.tar.gz 2>&1 | tail -1 || true; done
 for n in 1 2 3 4; do source d1/pe.sh \$n
   peer lifecycle chaincode approveformyorg -o \$ORDERER_ADDR --tls --cafile \$ORDERER_CA --channelID amchannel \
