@@ -32,7 +32,7 @@ preflight() {
     on "$h" "hostname; nproc; free -g | awk 'NR==2{print \"mem_gb=\"\$2}'; df -h ~ | tail -1; \
       sudo -n true && echo sudo_ok || echo SUDO_NEEDS_PASSWORD; command -v tc >/dev/null && echo tc_ok || echo NO_TC; command -v rsync >/dev/null && echo rsync_ok || echo NO_RSYNC; \
       sudo -n docker ps --format '{{.Names}} {{.Status}}'; \
-      sudo -n ss -ltn | awk '{print \$4}' | grep -E ':(9997|9051|9052|10051|10052|9446|9447)\$' && echo PORT_IN_USE || echo ports_free; \
+      sudo -n ss -ltn | awk '{print \$4}' | grep -E ':(9997|9051|9052|10051|10052|9546|9547)\$' && echo PORT_IN_USE || echo ports_free; \
       ip -o -4 addr show | awk '{print \$2, \$4}'" 2>&1 | tee -a "$OUT/preflight_D$i.txt"
   done
   on "$D1_HOST" "node --version; ls ~/fabric-tools/bin; echo FABRIC_CFG_PATH=\${FABRIC_CFG_PATH:-unset}; ls ~/fabric-tools/config 2>/dev/null; cat /etc/hosts | grep -i example.com" 2>&1 | tee -a "$OUT/preflight_D1_tools.txt"

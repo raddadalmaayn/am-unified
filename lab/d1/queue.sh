@@ -3,6 +3,7 @@
 # left. Nothing here needs SSH to the other desktops: the client, the gateway
 # (peer0.org1) and the peer CLI with every organization's admin MSP are on D1.
 #
+#   E0  same-day control: April v1.0 vs v1.1, closed loop W=1 and W=20, twice
 #   E1  open-loop sweep on amchannel, REPS ascending sweeps, each stopped after
 #       two consecutive saturated steps (criteria in client/sweepcheck.py)
 #   E4  organization scaling, if scale/up.sh left ~/lab/scale/READY: for each
@@ -20,7 +21,7 @@ L=${LAB_HOME:-$HOME/lab}; R=${LAB_RESULTS:-$L/results}; C=${LABC:-$L/client}
 CC=${LAB_CC:-unified11}; POOL=${LAB_POOL:-lab-sup-:3000}; MAIN_CH=${MAIN_CH:-amchannel}
 SEG_S=${SEG_S:-3600}
 REPS=${REPS:-3}
-RATES=${RATES:-"5 10 15 20 25 30 40 50 60 80 100 125 150"}
+RATES=${RATES:-"2 4 6 8 10 12 14 16 18 20 25"}
 STEP_S=${STEP_S:-150}; WARM_S=${WARM_S:-30}; COOL_S=${COOL_S:-20}
 SOAK_H=${SOAK_H:-12}; SOAK_FRACTION=${SOAK_FRACTION:-0.6}; SOAK_RATE=${SOAK_RATE:-}
 mkdir -p "$R"
@@ -42,10 +43,10 @@ sweep() {   # sweep DIR CHANNEL SEED [RATES...]
   done
 }
 
-closed() {  # closed DIR CHANNEL WORKERS COUNT
+closed() {  # closed DIR CHANNEL WORKERS COUNT [CC POOL]
   stop
-  log "closed $1 W=$3 n=$4"
-  timeout 3600 node load.js --mode closed --workers "$3" --count "$4" --cc "$CC" --pool "$POOL" --channel "$2" \
+  log "closed $1 W=$3 n=$4 cc=${5:-$CC}"
+  timeout 3600 node load.js --mode closed --workers "$3" --count "$4" --cc "${5:-$CC}" --pool "${6:-$POOL}" --channel "$2" \
     --out "$1" --label "$(basename "$1")-$(date +%s)" | tee -a "$R/progress.txt"
   sleep "$COOL_S"
 }
@@ -53,6 +54,16 @@ closed() {  # closed DIR CHANNEL WORKERS COUNT
 log "queue start on $(hostname); reps=$REPS rates=[$RATES] step=${STEP_S}s soak=${SOAK_H}h"
 peer_heights() { for n in 1 2 3 4; do (source $L/d1/pe.sh $n >/dev/null 2>&1; echo "org$n $(timeout 20 peer channel getinfo -c amchannel 2>/dev/null | tail -1)"); done; }
 peer_heights >> "$R/heights_start.txt"
+
+# ── E0: same-day control. The April v1.0 namespace (unified, untouched) and
+# v1.1 (unified11) alternately, closed loop, on the same network state. v1.0
+# rates fresh, unregistered actor labels, which it accepts.
+for rep in 1 2; do
+  closed "$R/E0_control/rep$rep/v10_w1"  "$MAIN_CH" 1 150 unified "v10ctl-r$rep-:3000"
+  closed "$R/E0_control/rep$rep/v11_w1"  "$MAIN_CH" 1 150
+  closed "$R/E0_control/rep$rep/v10_w20" "$MAIN_CH" 20 1000 unified "v10ctl-r$rep-:3000"
+  closed "$R/E0_control/rep$rep/v11_w20" "$MAIN_CH" 20 1000
+done
 
 # ── E1 ─────────────────────────────────────────────────────────────────────
 for rep in $(seq 1 "$REPS"); do
@@ -67,7 +78,7 @@ if [ -f "$L/scale/READY" ]; then
   for ch in "$MAIN_CH" $(cat "$L/scale/READY"); do
     closed "$R/E4_scale/$ch/closed_w1" "$ch" 1 200
     closed "$R/E4_scale/$ch/closed_w20" "$ch" 20 1500
-    sweep "$R/E4_scale/$ch/open" "$ch" 7 5 10 15 20 25 30 40 50 60 80
+    sweep "$R/E4_scale/$ch/open" "$ch" 7 2 4 6 8 10 12 14 16 20
   done
 else
   log "E4 skipped: no ~/lab/scale/READY"

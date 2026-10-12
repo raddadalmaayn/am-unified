@@ -18,13 +18,23 @@ if [ -n "${EXISTING_SRC:-}" ]; then
   SRC=$EXISTING_SRC
 else
   SRC=$(mktemp -d)
+  # D1 holds the org-level MSP only for Org1; for Org2-Org4 the org MSP (CA and
+  # TLS CA certificates, Node OU configuration) is taken from the Admin's MSP,
+  # which carries the same certificates.
   on "$D1_HOST" "cd ~/fabric-network && tar czf - ordererOrganizations/example.com/msp \
-     ordererOrganizations/example.com/orderers/orderer.example.com/tls/server.crt \
-     peerOrganizations/org{1,2,3,4}.example.com/msp" | tar xzf - -C "$SRC"
+     ordererOrganizations/example.com/orderers/orderer{,2,3}.example.com/tls/server.crt \
+     peerOrganizations/org1.example.com/msp \
+     peerOrganizations/org{2,3,4}.example.com/users/Admin@org{2,3,4}.example.com/msp/{cacerts,tlscacerts,config.yaml} 2>/dev/null" | tar xzf - -C "$SRC" || true
+  for n in 2 3 4; do
+    mkdir -p "$SRC/peerOrganizations/org$n.example.com/msp"
+    cp -r "$SRC/peerOrganizations/org$n.example.com/users/Admin@org$n.example.com/msp/"{cacerts,tlscacerts,config.yaml} "$SRC/peerOrganizations/org$n.example.com/msp/"
+  done
 fi
-mkdir -p "$OUT/existing/ordererOrganizations/example.com/orderers/orderer.example.com/tls"
-cp -r "$SRC/ordererOrganizations/example.com/msp" "$OUT/existing/ordererOrganizations/example.com/"
-cp "$SRC/ordererOrganizations/example.com/orderers/orderer.example.com/tls/server.crt" "$OUT/existing/ordererOrganizations/example.com/orderers/orderer.example.com/tls/"
+cp -r "$SRC/ordererOrganizations/example.com/msp" "$OUT/existing/ordererOrganizations/example.com/" 2>/dev/null || { mkdir -p "$OUT/existing/ordererOrganizations/example.com"; cp -r "$SRC/ordererOrganizations/example.com/msp" "$OUT/existing/ordererOrganizations/example.com/"; }
+for o in orderer orderer2 orderer3; do
+  mkdir -p "$OUT/existing/ordererOrganizations/example.com/orderers/$o.example.com/tls"
+  cp "$SRC/ordererOrganizations/example.com/orderers/$o.example.com/tls/server.crt" "$OUT/existing/ordererOrganizations/example.com/orderers/$o.example.com/tls/"
+done
 for n in 1 2 3 4; do mkdir -p "$OUT/existing/peerOrganizations/org$n.example.com"; cp -r "$SRC/peerOrganizations/org$n.example.com/msp" "$OUT/existing/peerOrganizations/org$n.example.com/"; done
 
 if [ -n "${PARAMS:-}" ]; then

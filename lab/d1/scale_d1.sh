@@ -11,8 +11,10 @@ CC=unified11; POOL=3000
 source $L/d1/pe.sh 1 >/dev/null
 OADM=$FN/ordererOrganizations/example.com/users/Admin@example.com/tls
 for ch in scale8 scale12; do
-  osnadmin channel join --channelID $ch --config-block $S/$ch.block -o orderer.example.com:7053 \
-    --ca-file $ORDERER_CA --client-cert $OADM/client.crt --client-key $OADM/client.key 2>&1 | tail -2
+  for o in orderer orderer2 orderer3; do   # every amchannel consenter joins
+    osnadmin channel join --channelID $ch --config-block $S/$ch.block -o $o.example.com:7053 \
+      --ca-file $ORDERER_CA --client-cert $OADM/client.crt --client-key $OADM/client.key 2>&1 | tail -1
+  done
 done
 sleep 5
 join() { # join CHANNEL N (retries while a new peer is still starting)

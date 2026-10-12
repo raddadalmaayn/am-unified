@@ -34,7 +34,7 @@ def port_of(n):            # org5..8 -> 9051, org9..12 -> 10051
 
 
 def ops_of(n):
-    return 9446 if n <= 8 else 9447
+    return 9546 if n <= 8 else 9547   # 9446 is the orderers' operations port on D2 and D3
 
 
 OLD_ANCHOR = {1: ("peer0.org1.example.com", 7051), 2: ("peer0.org2.example.com", 7051),
@@ -74,7 +74,15 @@ def org_block(n):
 
 
 p = params
-consenter = "existing/ordererOrganizations/example.com/orderers/orderer.example.com/tls/server.crt"
+# Three Raft consenters and the orderer endpoints exactly as on the live amchannel:
+# OrdererOrg endpoint orderer.example.com only, channel-level addresses all three.
+ORDS = ["orderer.example.com", "orderer2.example.com", "orderer3.example.com"]
+cons = "".join(f"""      - Host: {o}
+        Port: 7050
+        ClientTLSCert: existing/ordererOrganizations/example.com/orderers/{o}/tls/server.crt
+        ServerTLSCert: existing/ordererOrganizations/example.com/orderers/{o}/tls/server.crt
+""" for o in ORDS)
+addrs = "".join(f"    - {o}:7050\n" for o in ORDS)
 cfg = f"""---
 Organizations:
   - &OrdererOrg
@@ -110,14 +118,9 @@ Application: &ApplicationDefaults
 Orderer: &OrdererDefaults
   OrdererType: etcdraft
   Addresses:
-    - orderer.example.com:7050
-  EtcdRaft:
+{addrs}  EtcdRaft:
     Consenters:
-      - Host: orderer.example.com
-        Port: 7050
-        ClientTLSCert: {consenter}
-        ServerTLSCert: {consenter}
-    Options:
+{cons}    Options:
       TickInterval: {p['tick_interval']}
       ElectionTick: {p['election_tick']}
       HeartbeatTick: {p['heartbeat_tick']}
