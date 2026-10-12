@@ -42,7 +42,7 @@ while IFS=$'\t' read -r n d ip port ccport ops; do
       -e CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:$ops \
       -v \$C/msp:/etc/hyperledger/fabric/msp -v \$C/tls:/etc/hyperledger/fabric/tls \
       -v \$HOME/lab/scale/data/peer0-org$n:/var/hyperledger/production \
-      \$IMG peer node start >/dev/null && echo started peer0.org$n on $d with \$IMG"
+      \$IMG peer node start >/dev/null && echo started peer0.org$n on $d with \$IMG" < /dev/null   # ssh must not read the loop's input
 done < "$G/peers.tsv"
 sleep 15
 for i in 0 1 2 3; do on "${HOSTS[$i]}" "sudo -n docker ps --filter name=peer0.org --format '{{.Names}} {{.Status}}'"; done

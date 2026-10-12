@@ -17,11 +17,13 @@ for ch in scale8 scale12; do
   done
 done
 sleep 5
-join() { # join CHANNEL N (retries while a new peer is still starting)
+joined() { (source $L/d1/pe.sh $2 >/dev/null; peer channel list 2>/dev/null | grep -qx "$1"); }
+join() { # join CHANNEL N (retries while a new peer is still starting); success = the peer lists the channel
   for t in 1 2 3 4 5 6; do
-    ( source $L/d1/pe.sh $2 >/dev/null; peer channel join -b $S/$1.block 2>&1 | tail -1 ) | tee /dev/stderr | grep -q "Successfully submitted\|already exists" && return 0
-    sleep 5
-  done; return 1
+    joined $1 $2 && { echo "org$2 in $1"; return 0; }
+    (source $L/d1/pe.sh $2 >/dev/null; peer channel join -b $S/$1.block 2>&1 | tail -1)
+    sleep 3
+  done; joined $1 $2
 }
 ok=1
 for n in $(seq 1 8);  do join scale8 $n  || { echo "JOIN FAILED scale8 org$n"; ok=0; }; done
