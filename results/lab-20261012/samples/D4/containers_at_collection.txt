@@ -1,0 +1,6 @@
+peer0.org12.example.com	Up 23 hours	hyperledger/fabric-peer:latest
+peer0.org8.example.com	Up 23 hours	hyperledger/fabric-peer:latest
+cc-labv11	Up 24 hours	labv11_ccaas_image:latest
+cc-unified	Up 24 hours	unified_ccaas_image:latest
+peer0.org4.example.com	Up 24 hours	hyperledger/fabric-peer:latest
+orderer.example.com	Up 24 hours	hyperledger/fabric-orderer:latest

@@ -51,3 +51,4 @@ lab/lab.env
 lab/build/
 lab/scale/gen/
 lab/client/node_modules
+lab/collected-*/

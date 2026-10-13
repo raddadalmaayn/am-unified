@@ -1,0 +1,137 @@
+[2026-10-12T20:31:57Z] queue start on desktop1-manufacturer; reps=3 rates=[2 4 6 8 10 12 14 16 18 20 25] step=150s soak=12h
+[2026-10-12T20:31:58Z] closed ~/lab/results/E0_control/rep1/v10_w1 W=1 n=150 cc=unified
+{"label":"v10_w1-1791837118","rate":null,"tps":2.214,"p50":428.1869999999999,"p95":591.3230000000003,"fails":{},"cpu_max":20.8}
+[2026-10-12T20:33:26Z] closed ~/lab/results/E0_control/rep1/v11_w1 W=1 n=150 cc=unified11
+{"label":"v11_w1-1791837206","rate":null,"tps":2.287,"p50":412.9850000000006,"p95":576.8419999999996,"fails":{},"cpu_max":27.8}
+[2026-10-12T20:34:52Z] closed ~/lab/results/E0_control/rep1/v10_w20 W=20 n=1000 cc=unified
+{"label":"v10_w20-1791837292","rate":null,"tps":8.799,"p50":2127.044,"p95":4275.240000000002,"fails":{},"cpu_max":36.2}
+[2026-10-12T20:37:06Z] closed ~/lab/results/E0_control/rep1/v11_w20 W=20 n=1000 cc=unified11
+{"label":"v11_w20-1791837426","rate":null,"tps":10.179,"p50":1886.848,"p95":2958.3650000000016,"fails":{},"cpu_max":41.5}
+[2026-10-12T20:39:05Z] closed ~/lab/results/E0_control/rep2/v10_w1 W=1 n=150 cc=unified
+{"label":"v10_w1-1791837545","rate":null,"tps":2.288,"p50":412.63800000000003,"p95":600.2570000000014,"fails":{},"cpu_max":22.2}
+[2026-10-12T20:40:31Z] closed ~/lab/results/E0_control/rep2/v11_w1 W=1 n=150 cc=unified11
+{"label":"v11_w1-1791837631","rate":null,"tps":2.239,"p50":403.5340000000001,"p95":645.3410000000003,"fails":{},"cpu_max":17.3}
+[2026-10-12T20:41:59Z] closed ~/lab/results/E0_control/rep2/v10_w20 W=20 n=1000 cc=unified
+{"label":"v10_w20-1791837719","rate":null,"tps":13.607,"p50":1357.686999999998,"p95":2660.715,"fails":{},"cpu_max":34.9}
+[2026-10-12T20:43:33Z] closed ~/lab/results/E0_control/rep2/v11_w20 W=20 n=1000 cc=unified11
+{"label":"v11_w20-1791837813","rate":null,"tps":12.832,"p50":1531.0080000000016,"p95":2263.3859999999986,"fails":{},"cpu_max":42.1}
+[2026-10-12T20:45:11Z] sweep ~/lab/results/E1_openloop/rep1 rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 2.132444814660558, "failures_by_class": {}, "p50": 514.5060000000085, "p95": 871.3050000000003, "cpu_max": 15.8}
+[2026-10-12T20:48:02Z] sweep ~/lab/results/E1_openloop/rep1 rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 4.298209079550188, "failures_by_class": {}, "p50": 599.8830000000016, "p95": 971.3150000000023, "cpu_max": 21.3}
+[2026-10-12T20:50:51Z] sweep ~/lab/results/E1_openloop/rep1 rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 6.247396917950854, "failures_by_class": {}, "p50": 641.2020000000048, "p95": 1076.0800000000017, "cpu_max": 24.3}
+[2026-10-12T20:53:42Z] sweep ~/lab/results/E1_openloop/rep1 rate 8
+{"step": "r0008", "rate_offered": 8, "throughput_tps": 8.171595168679717, "failures_by_class": {}, "p50": 1392.3699999999953, "p95": 3512.512999999999, "cpu_max": 27.4}
+[2026-10-12T20:56:35Z] sweep ~/lab/results/E1_openloop/rep1 rate 10
+{"step": "r0010", "rate_offered": 10, "throughput_tps": 10.204081632653061, "failures_by_class": {}, "p50": 2647.915000000008, "p95": 4948.30799999999, "cpu_max": 31.5}
+[2026-10-12T20:59:31Z] sweep ~/lab/results/E1_openloop/rep1 rate 12
+{"step": "r0012", "rate_offered": 12, "throughput_tps": 10.862140774677219, "failures_by_class": {}, "p50": 10360.728000000003, "p95": 24222.724000000017, "cpu_max": 26.2}
+[2026-10-12T21:02:47Z] sweep ~/lab/results/E1_openloop/rep1 rate 14
+{"step": "r0014", "rate_offered": 14, "throughput_tps": 12.261557684298209, "failures_by_class": {}, "p50": 18950.316999999995, "p95": 28396.948999999993, "cpu_max": 31.8}
+[2026-10-12T21:06:07Z] sweep ~/lab/results/E1_openloop/rep1: two saturated steps, stopping at 14
+[2026-10-12T21:06:07Z] sweep ~/lab/results/E1_openloop/rep2 rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 1.8992086630570597, "failures_by_class": {}, "p50": 567.4159999999974, "p95": 851.1049999999959, "cpu_max": 13.5}
+[2026-10-12T21:08:57Z] sweep ~/lab/results/E1_openloop/rep2 rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 3.723448563098709, "failures_by_class": {}, "p50": 625.9320000000007, "p95": 972.0100000000093, "cpu_max": 16.7}
+[2026-10-12T21:11:48Z] sweep ~/lab/results/E1_openloop/rep2 rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 5.772594752186589, "failures_by_class": {}, "p50": 735.0120000000024, "p95": 1290.9830000000002, "cpu_max": 21}
+[2026-10-12T21:14:39Z] sweep ~/lab/results/E1_openloop/rep2 rate 8
+{"step": "r0008", "rate_offered": 8, "throughput_tps": 7.955018742190754, "failures_by_class": {}, "p50": 1200.2479999999923, "p95": 2467.207000000002, "cpu_max": 27.2}
+[2026-10-12T21:17:31Z] sweep ~/lab/results/E1_openloop/rep2 rate 10
+{"step": "r0010", "rate_offered": 10, "throughput_tps": 9.254477301124531, "failures_by_class": {}, "p50": 4144.080000000002, "p95": 8534.791999999987, "cpu_max": 28.1}
+[2026-10-12T21:20:27Z] sweep ~/lab/results/E1_openloop/rep2 rate 12
+{"step": "r0012", "rate_offered": 12, "throughput_tps": 10.645564348188255, "failures_by_class": {}, "p50": 12691.558000000005, "p95": 14164.251999999993, "cpu_max": 29.5}
+[2026-10-12T21:23:33Z] sweep ~/lab/results/E1_openloop/rep2 rate 14
+{"step": "r0014", "rate_offered": 14, "throughput_tps": 11.828404831320283, "failures_by_class": {}, "p50": 13617.861000000004, "p95": 23473.962, "cpu_max": 28.1}
+[2026-10-12T21:26:48Z] sweep ~/lab/results/E1_openloop/rep2: two saturated steps, stopping at 14
+[2026-10-12T21:26:48Z] sweep ~/lab/results/E1_openloop/rep3 rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 2.0074968763015413, "failures_by_class": {}, "p50": 563.1389999999956, "p95": 947.8359999999957, "cpu_max": 16.5}
+[2026-10-12T21:29:39Z] sweep ~/lab/results/E1_openloop/rep3 rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 3.765097875885048, "failures_by_class": {}, "p50": 618.323000000004, "p95": 1048.5239999999976, "cpu_max": 21.4}
+[2026-10-12T21:32:30Z] sweep ~/lab/results/E1_openloop/rep3 rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 5.855893377759267, "failures_by_class": {}, "p50": 769.5780000000086, "p95": 1315.851999999999, "cpu_max": 26.8}
+[2026-10-12T21:35:20Z] sweep ~/lab/results/E1_openloop/rep3 rate 8
+{"step": "r0008", "rate_offered": 8, "throughput_tps": 7.805081216159934, "failures_by_class": {}, "p50": 2871.9570000000094, "p95": 3759.373000000007, "cpu_max": 26.3}
+[2026-10-12T21:38:14Z] sweep ~/lab/results/E1_openloop/rep3 rate 10
+{"step": "r0010", "rate_offered": 10, "throughput_tps": 9.779258642232403, "failures_by_class": {}, "p50": 3134.798999999999, "p95": 4711.370000000024, "cpu_max": 25.1}
+[2026-10-12T21:41:10Z] sweep ~/lab/results/E1_openloop/rep3 rate 12
+{"step": "r0012", "rate_offered": 12, "throughput_tps": 10.70387338608913, "failures_by_class": {}, "p50": 10938.793000000005, "p95": 18122.10500000001, "cpu_max": 34}
+[2026-10-12T21:44:19Z] sweep ~/lab/results/E1_openloop/rep3 rate 14
+{"step": "r0014", "rate_offered": 14, "throughput_tps": 12.51978342357351, "failures_by_class": {"ENDORSE_MISMATCH": 27}, "p50": 6522.8110000000015, "p95": 14263.216000000015, "cpu_max": 27.5}
+[2026-10-12T21:47:22Z] sweep ~/lab/results/E1_openloop/rep3: two saturated steps, stopping at 14
+[2026-10-12T21:47:22Z] E1 capacity (median of reps, sustained criterion): 10 tx/s
+[2026-10-12T21:47:23Z] closed ~/lab/results/E4_scale/amchannel/closed_w1 W=1 n=200 cc=unified11
+{"label":"closed_w1-1791841643","rate":null,"tps":2.263,"p50":412.49099999999453,"p95":634.406,"fails":{},"cpu_max":32.4}
+[2026-10-12T21:49:11Z] closed ~/lab/results/E4_scale/amchannel/closed_w20 W=20 n=1500 cc=unified11
+{"label":"closed_w20-1791841751","rate":null,"tps":13.017,"p50":1457.565999999999,"p95":2162.5339999999997,"fails":{"ENDORSE_MISMATCH":409},"cpu_max":37.7}
+[2026-10-12T21:50:56Z] sweep ~/lab/results/E4_scale/amchannel/open rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 2.099125364431487, "failures_by_class": {}, "p50": 531.4809999999998, "p95": 844.1929999999993, "cpu_max": 14.1}
+[2026-10-12T21:53:45Z] sweep ~/lab/results/E4_scale/amchannel/open rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 3.8150770512286547, "failures_by_class": {}, "p50": 586.039999999979, "p95": 1008.622000000003, "cpu_max": 22.7}
+[2026-10-12T21:56:36Z] sweep ~/lab/results/E4_scale/amchannel/open rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 5.5810079133694295, "failures_by_class": {"ENDORSE_MISMATCH": 36}, "p50": 709.3619999999937, "p95": 1427.4119999999966, "cpu_max": 27.5}
+[2026-10-12T21:59:27Z] sweep ~/lab/results/E4_scale/amchannel/open rate 8
+{"step": "r0008", "rate_offered": 8, "throughput_tps": 7.613494377342774, "failures_by_class": {}, "p50": 943.1830000000045, "p95": 1792.150999999998, "cpu_max": 34.1}
+[2026-10-12T22:02:19Z] sweep ~/lab/results/E4_scale/amchannel/open rate 10
+{"step": "r0010", "rate_offered": 10, "throughput_tps": 9.329446064139942, "failures_by_class": {}, "p50": 4974.472000000009, "p95": 6008.985999999975, "cpu_max": 24}
+[2026-10-12T22:05:15Z] sweep ~/lab/results/E4_scale/amchannel/open rate 12
+{"step": "r0012", "rate_offered": 12, "throughput_tps": 10.612244897959185, "failures_by_class": {}, "p50": 9405.801999999996, "p95": 11988.679000000004, "cpu_max": 29.4}
+[2026-10-12T22:08:18Z] sweep ~/lab/results/E4_scale/amchannel/open rate 14
+{"step": "r0014", "rate_offered": 14, "throughput_tps": 11.720116618075801, "failures_by_class": {"ENDORSE_MISMATCH": 42}, "p50": 4144.62000000001, "p95": 13492.383000000002, "cpu_max": 28.5}
+[2026-10-12T22:11:23Z] sweep ~/lab/results/E4_scale/amchannel/open: two saturated steps, stopping at 14
+[2026-10-12T22:11:23Z] closed ~/lab/results/E4_scale/scale8/closed_w1 W=1 n=200 cc=unified11
+{"label":"closed_w1-1791843083","rate":null,"tps":1.421,"p50":677.805,"p95":923.8689999999988,"fails":{},"cpu_max":25.4}
+[2026-10-12T22:14:04Z] closed ~/lab/results/E4_scale/scale8/closed_w20 W=20 n=1500 cc=unified11
+{"label":"closed_w20-1791843244","rate":null,"tps":2.531,"p50":8231.30700000003,"p95":10386.78899999999,"fails":{},"cpu_max":31.1}
+[2026-10-12T22:24:17Z] sweep ~/lab/results/E4_scale/scale8/open rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 2.099125364431487, "failures_by_class": {}, "p50": 1130.1129999999976, "p95": 2041.1619999999966, "cpu_max": 12.8}
+[2026-10-12T22:27:07Z] sweep ~/lab/results/E4_scale/scale8/open rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 3.115368596418159, "failures_by_class": {}, "p50": 24396.22200000001, "p95": 31026.042, "cpu_max": 18}
+[2026-10-12T22:30:27Z] sweep ~/lab/results/E4_scale/scale8/open rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 3.706788837984173, "failures_by_class": {}, "p50": 54015.834, "p95": 81023.731, "cpu_max": 26.2}
+[2026-10-12T22:34:39Z] sweep ~/lab/results/E4_scale/scale8/open: two saturated steps, stopping at 6
+[2026-10-12T22:34:39Z] closed ~/lab/results/E4_scale/scale12/closed_w1 W=1 n=200 cc=unified11
+{"label":"closed_w1-1791844479","rate":null,"tps":1.299,"p50":749.0149999999994,"p95":926.2720000000045,"fails":{},"cpu_max":17.7}
+[2026-10-12T22:37:34Z] closed ~/lab/results/E4_scale/scale12/closed_w20 W=20 n=1500 cc=unified11
+{"label":"closed_w20-1791844654","rate":null,"tps":1.806,"p50":11629.532999999996,"p95":12976.467000000062,"fails":{},"cpu_max":37}
+[2026-10-12T22:51:45Z] sweep ~/lab/results/E4_scale/scale12/open rate 2
+{"step": "r0002", "rate_offered": 2, "throughput_tps": 2.1074552269887548, "failures_by_class": {}, "p50": 1054.6359999999986, "p95": 1932.4660000000003, "cpu_max": 14.4}
+[2026-10-12T22:54:35Z] sweep ~/lab/results/E4_scale/scale12/open rate 4
+{"step": "r0004", "rate_offered": 4, "throughput_tps": 2.8821324448146606, "failures_by_class": {}, "p50": 32299.528000000006, "p95": 54626.85399999999, "cpu_max": 20.2}
+[2026-10-12T22:58:21Z] sweep ~/lab/results/E4_scale/scale12/open rate 6
+{"step": "r0006", "rate_offered": 6, "throughput_tps": 3.331945022907122, "failures_by_class": {}, "p50": 71348.079, "p95": 95934.921, "cpu_max": 23.6}
+[2026-10-12T23:02:52Z] sweep ~/lab/results/E4_scale/scale12/open: two saturated steps, stopping at 6
+[2026-10-12T23:02:52Z] E3 soak: 6 tx/s for 12 h (free on D1: 850757 MB)
+[2026-10-12T23:02:52Z] soak segment 1/12
+{"step": "seg01", "rate_offered": 6, "throughput_tps": 6.009237157667264, "failures_by_class": {"ENDORSE_MISMATCH": 54}, "p50": 788.9840000001714, "p95": 1760.5330000002868, "cpu_max": 27.3}
+[2026-10-13T00:02:54Z] soak segment 2/12
+{"step": "seg02", "rate_offered": 6, "throughput_tps": 5.859363064401883, "failures_by_class": {"ENDORSE_MISMATCH": 478, "OTHER": 44}, "p50": 829.9549999998417, "p95": 1920.5530000003055, "cpu_max": 32.3}
+[2026-10-13T01:02:55Z] soak segment 3/12
+{"step": "seg03", "rate_offered": 6, "throughput_tps": 5.991027902390244, "failures_by_class": {"ENDORSE_MISMATCH": 309}, "p50": 785.4469999996945, "p95": 1708.0740000000224, "cpu_max": 31.1}
+[2026-10-13T02:02:56Z] soak segment 4/12
+{"step": "seg04", "rate_offered": 6, "throughput_tps": 5.896584769655977, "failures_by_class": {"ENDORSE_MISMATCH": 413}, "p50": 748.5989999999292, "p95": 1712.4109999998473, "cpu_max": 31}
+[2026-10-13T03:02:58Z] soak segment 5/12
+{"step": "seg05", "rate_offered": 6, "throughput_tps": 5.915751170122637, "failures_by_class": {"ENDORSE_MISMATCH": 231}, "p50": 814.8310000000056, "p95": 2363.7939999997616, "cpu_max": 29.3}
+[2026-10-13T04:02:59Z] soak segment 6/12
+{"step": "seg06", "rate_offered": 6, "throughput_tps": 5.935750892348717, "failures_by_class": {"ENDORSE_MISMATCH": 131, "OTHER": 122}, "p50": 847.1700000003912, "p95": 2966.0240000002086, "cpu_max": 35.5}
+[2026-10-13T05:03:00Z] soak segment 7/12
+{"step": "seg07", "rate_offered": 6, "throughput_tps": 5.980750267357397, "failures_by_class": {"ENDORSE_MISMATCH": 117}, "p50": 803.3450000000012, "p95": 2530.939999999944, "cpu_max": 32.2}
+[2026-10-13T06:03:04Z] soak segment 8/12
+{"step": "seg08", "rate_offered": 6, "throughput_tps": 5.722420521937195, "failures_by_class": {"ENDORSE_MISMATCH": 655, "OTHER": 17}, "p50": 742.313000000082, "p95": 1776.3270000000484, "cpu_max": 25.7}
+[2026-10-13T07:03:07Z] soak segment 9/12
+{"step": "seg09", "rate_offered": 6, "throughput_tps": 5.898529187094623, "failures_by_class": {"ENDORSE_MISMATCH": 277}, "p50": 728.9360000002198, "p95": 1817.1480000000447, "cpu_max": 30.6}
+[2026-10-13T08:03:08Z] soak segment 10/12
+{"step": "seg10", "rate_offered": 6, "throughput_tps": 6.014083137734198, "failures_by_class": {"ENDORSE_MISMATCH": 175}, "p50": 765.2870000000112, "p95": 2580.3240000000224, "cpu_max": 28.5}
+[2026-10-13T09:03:10Z] soak segment 11/12
+{"step": "seg11", "rate_offered": 6, "throughput_tps": 5.954361744975764, "failures_by_class": {"ENDORSE_MISMATCH": 172}, "p50": 791.7090000002645, "p95": 2470.8519999999553, "cpu_max": 32.8}
+[2026-10-13T10:03:11Z] soak segment 12/12
+{"step": "seg12", "rate_offered": 6, "throughput_tps": 5.985750197913918, "failures_by_class": {"ENDORSE_MISMATCH": 113}, "p50": 784.0590000000084, "p95": 2878.478000000003, "cpu_max": 30.5}
+[2026-10-13T11:03:44Z] heights at end:
+org1 Blockchain info: {"height":191785,"currentBlockHash":"fZsegFDalNVHdi3jhG5nsoOIG3V0W73IBbggo7181mg=","previousBlockHash":"n/hYiQGxV4D76Yr+RVtXENIaHZxpfRpcCKsah6OcgGk="}
+org2 Blockchain info: {"height":165668,"currentBlockHash":"Jq7TAQpx0Az9OvifuVCmkQoLXF4+dfMxcZR/oollN30=","previousBlockHash":"n1C8qq6pbcGjJRW/vUz+JsT2rxY6rVZR9o89ak/wdeQ="}
+org3 Blockchain info: {"height":191785,"currentBlockHash":"fZsegFDalNVHdi3jhG5nsoOIG3V0W73IBbggo7181mg=","previousBlockHash":"n/hYiQGxV4D76Yr+RVtXENIaHZxpfRpcCKsah6OcgGk="}
+org4 Blockchain info: {"height":191785,"currentBlockHash":"fZsegFDalNVHdi3jhG5nsoOIG3V0W73IBbggo7181mg=","previousBlockHash":"n/hYiQGxV4D76Yr+RVtXENIaHZxpfRpcCKsah6OcgGk="}
+{"ok_sampled":2000,"ok_missing_or_partial":0,"failed_checked":3308,"failed_present_both":0,"failed_absent_both":3308,"failed_partial":0}
+{"ok_sampled":1000,"ok_missing_or_partial":0,"failed_checked":27,"failed_present_both":0,"failed_absent_both":27,"failed_partial":0}
+[2026-10-13T11:04:45Z] QUEUE_DONE

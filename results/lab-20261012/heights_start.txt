@@ -1,0 +1,4 @@
+org1 Blockchain info: {"height":47933,"currentBlockHash":"0lnxvJZcyK5QaqQXYUI/Ii2FsieCmLOj8U3Orv9ZRFc=","previousBlockHash":"0opfuDu1nOQzUbxQ/9p5ysHhOAZCDFxiWNvv9zSKcl8="}
+org2 Blockchain info: {"height":47933,"currentBlockHash":"0lnxvJZcyK5QaqQXYUI/Ii2FsieCmLOj8U3Orv9ZRFc=","previousBlockHash":"0opfuDu1nOQzUbxQ/9p5ysHhOAZCDFxiWNvv9zSKcl8="}
+org3 Blockchain info: {"height":47933,"currentBlockHash":"0lnxvJZcyK5QaqQXYUI/Ii2FsieCmLOj8U3Orv9ZRFc=","previousBlockHash":"0opfuDu1nOQzUbxQ/9p5ysHhOAZCDFxiWNvv9zSKcl8="}
+org4 Blockchain info: {"height":47933,"currentBlockHash":"0lnxvJZcyK5QaqQXYUI/Ii2FsieCmLOj8U3Orv9ZRFc=","previousBlockHash":"0opfuDu1nOQzUbxQ/9p5ysHhOAZCDFxiWNvv9zSKcl8="}

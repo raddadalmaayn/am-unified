@@ -1,0 +1,4 @@
+org1 active package -> {"address":"peer0.org1.example.com:9999","dial_timeout":"10s","tls_required":false}
+org2 active package -> {"address":"peer0.org2.example.com:9999","dial_timeout":"10s","tls_required":false}
+org3 active package -> {"address":"peer0.org3.example.com:9999","dial_timeout":"10s","tls_required":false}
+org4 active package -> {"address":"peer0.org4.example.com:9999","dial_timeout":"10s","tls_required":false}

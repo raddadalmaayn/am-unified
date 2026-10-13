@@ -1,0 +1,1150 @@
+[
+  {
+    "t": 1001,
+    "cpu_pct": 40,
+    "lag_max_ms": 36.3,
+    "inflight": 6,
+    "load1": 2.62
+  },
+  {
+    "t": 2000,
+    "cpu_pct": 15.7,
+    "lag_max_ms": 0.9,
+    "inflight": 6,
+    "load1": 2.62
+  },
+  {
+    "t": 3002,
+    "cpu_pct": 22.5,
+    "lag_max_ms": 14.9,
+    "inflight": 4,
+    "load1": 2.62
+  },
+  {
+    "t": 4003,
+    "cpu_pct": 19.7,
+    "lag_max_ms": 5.7,
+    "inflight": 11,
+    "load1": 2.62
+  },
+  {
+    "t": 5004,
+    "cpu_pct": 17.1,
+    "lag_max_ms": 18.9,
+    "inflight": 10,
+    "load1": 2.62
+  },
+  {
+    "t": 6004,
+    "cpu_pct": 14.9,
+    "lag_max_ms": 1.8,
+    "inflight": 15,
+    "load1": 2.66
+  },
+  {
+    "t": 7005,
+    "cpu_pct": 19.4,
+    "lag_max_ms": 3.4,
+    "inflight": 16,
+    "load1": 2.66
+  },
+  {
+    "t": 8005,
+    "cpu_pct": 17.4,
+    "lag_max_ms": 6.8,
+    "inflight": 18,
+    "load1": 2.66
+  },
+  {
+    "t": 9006,
+    "cpu_pct": 15.3,
+    "lag_max_ms": 3.6,
+    "inflight": 11,
+    "load1": 2.66
+  },
+  {
+    "t": 10006,
+    "cpu_pct": 23.4,
+    "lag_max_ms": 1.6,
+    "inflight": 14,
+    "load1": 2.66
+  },
+  {
+    "t": 11009,
+    "cpu_pct": 17.4,
+    "lag_max_ms": 2.8,
+    "inflight": 15,
+    "load1": 2.6
+  },
+  {
+    "t": 12009,
+    "cpu_pct": 30,
+    "lag_max_ms": 6.2,
+    "inflight": 26,
+    "load1": 2.6
+  },
+  {
+    "t": 13009,
+    "cpu_pct": 15.6,
+    "lag_max_ms": 4.3,
+    "inflight": 27,
+    "load1": 2.6
+  },
+  {
+    "t": 14009,
+    "cpu_pct": 22.4,
+    "lag_max_ms": 0.8,
+    "inflight": 30,
+    "load1": 2.6
+  },
+  {
+    "t": 15009,
+    "cpu_pct": 16.9,
+    "lag_max_ms": 4.1,
+    "inflight": 30,
+    "load1": 2.6
+  },
+  {
+    "t": 16010,
+    "cpu_pct": 18.2,
+    "lag_max_ms": 0.8,
+    "inflight": 24,
+    "load1": 2.63
+  },
+  {
+    "t": 17010,
+    "cpu_pct": 19.2,
+    "lag_max_ms": 2.9,
+    "inflight": 32,
+    "load1": 2.63
+  },
+  {
+    "t": 18010,
+    "cpu_pct": 24.6,
+    "lag_max_ms": 1.1,
+    "inflight": 32,
+    "load1": 2.63
+  },
+  {
+    "t": 19013,
+    "cpu_pct": 22.5,
+    "lag_max_ms": 1,
+    "inflight": 36,
+    "load1": 2.63
+  },
+  {
+    "t": 20013,
+    "cpu_pct": 20.6,
+    "lag_max_ms": 5.5,
+    "inflight": 39,
+    "load1": 2.63
+  },
+  {
+    "t": 21013,
+    "cpu_pct": 17.7,
+    "lag_max_ms": 2,
+    "inflight": 39,
+    "load1": 2.58
+  },
+  {
+    "t": 22014,
+    "cpu_pct": 12.7,
+    "lag_max_ms": 0.6,
+    "inflight": 32,
+    "load1": 2.58
+  },
+  {
+    "t": 23014,
+    "cpu_pct": 23.5,
+    "lag_max_ms": 3.4,
+    "inflight": 26,
+    "load1": 2.58
+  },
+  {
+    "t": 24014,
+    "cpu_pct": 22.5,
+    "lag_max_ms": 3.6,
+    "inflight": 22,
+    "load1": 2.58
+  },
+  {
+    "t": 25015,
+    "cpu_pct": 27.6,
+    "lag_max_ms": 3.8,
+    "inflight": 22,
+    "load1": 2.58
+  },
+  {
+    "t": 26015,
+    "cpu_pct": 22.8,
+    "lag_max_ms": 3.3,
+    "inflight": 35,
+    "load1": 2.54
+  },
+  {
+    "t": 27017,
+    "cpu_pct": 18.8,
+    "lag_max_ms": 17.8,
+    "inflight": 35,
+    "load1": 2.54
+  },
+  {
+    "t": 28017,
+    "cpu_pct": 14.6,
+    "lag_max_ms": 0.5,
+    "inflight": 31,
+    "load1": 2.54
+  },
+  {
+    "t": 29017,
+    "cpu_pct": 10.1,
+    "lag_max_ms": 0.7,
+    "inflight": 33,
+    "load1": 2.54
+  },
+  {
+    "t": 30018,
+    "cpu_pct": 20.2,
+    "lag_max_ms": 6.7,
+    "inflight": 27,
+    "load1": 2.54
+  },
+  {
+    "t": 31018,
+    "cpu_pct": 14.5,
+    "lag_max_ms": 0.9,
+    "inflight": 30,
+    "load1": 2.49
+  },
+  {
+    "t": 32018,
+    "cpu_pct": 12.5,
+    "lag_max_ms": 3.5,
+    "inflight": 22,
+    "load1": 2.49
+  },
+  {
+    "t": 33019,
+    "cpu_pct": 14.3,
+    "lag_max_ms": 1.3,
+    "inflight": 18,
+    "load1": 2.49
+  },
+  {
+    "t": 34019,
+    "cpu_pct": 20,
+    "lag_max_ms": 5.6,
+    "inflight": 14,
+    "load1": 2.49
+  },
+  {
+    "t": 35020,
+    "cpu_pct": 23.5,
+    "lag_max_ms": 6.4,
+    "inflight": 23,
+    "load1": 2.49
+  },
+  {
+    "t": 36020,
+    "cpu_pct": 21,
+    "lag_max_ms": 1,
+    "inflight": 22,
+    "load1": 2.69
+  },
+  {
+    "t": 37020,
+    "cpu_pct": 23,
+    "lag_max_ms": 5.6,
+    "inflight": 23,
+    "load1": 2.69
+  },
+  {
+    "t": 38020,
+    "cpu_pct": 14.5,
+    "lag_max_ms": 1.7,
+    "inflight": 14,
+    "load1": 2.69
+  },
+  {
+    "t": 39020,
+    "cpu_pct": 22.3,
+    "lag_max_ms": 2.8,
+    "inflight": 16,
+    "load1": 2.69
+  },
+  {
+    "t": 40021,
+    "cpu_pct": 21.1,
+    "lag_max_ms": 1,
+    "inflight": 21,
+    "load1": 2.69
+  },
+  {
+    "t": 41021,
+    "cpu_pct": 15.1,
+    "lag_max_ms": 1.2,
+    "inflight": 25,
+    "load1": 2.72
+  },
+  {
+    "t": 42021,
+    "cpu_pct": 14.4,
+    "lag_max_ms": 3.9,
+    "inflight": 19,
+    "load1": 2.72
+  },
+  {
+    "t": 43027,
+    "cpu_pct": 18.2,
+    "lag_max_ms": 1.1,
+    "inflight": 15,
+    "load1": 2.72
+  },
+  {
+    "t": 44028,
+    "cpu_pct": 10.3,
+    "lag_max_ms": 0.5,
+    "inflight": 14,
+    "load1": 2.72
+  },
+  {
+    "t": 45033,
+    "cpu_pct": 12.4,
+    "lag_max_ms": 2,
+    "inflight": 12,
+    "load1": 2.72
+  },
+  {
+    "t": 46034,
+    "cpu_pct": 20.7,
+    "lag_max_ms": 0.9,
+    "inflight": 14,
+    "load1": 2.66
+  },
+  {
+    "t": 47038,
+    "cpu_pct": 18.3,
+    "lag_max_ms": 9.6,
+    "inflight": 14,
+    "load1": 2.66
+  },
+  {
+    "t": 48038,
+    "cpu_pct": 18.9,
+    "lag_max_ms": 1.6,
+    "inflight": 17,
+    "load1": 2.66
+  },
+  {
+    "t": 49039,
+    "cpu_pct": 14.4,
+    "lag_max_ms": 19,
+    "inflight": 18,
+    "load1": 2.66
+  },
+  {
+    "t": 50039,
+    "cpu_pct": 28.5,
+    "lag_max_ms": 0.7,
+    "inflight": 23,
+    "load1": 2.66
+  },
+  {
+    "t": 51038,
+    "cpu_pct": 18.7,
+    "lag_max_ms": 5.5,
+    "inflight": 25,
+    "load1": 2.61
+  },
+  {
+    "t": 52039,
+    "cpu_pct": 18.1,
+    "lag_max_ms": 0.7,
+    "inflight": 2,
+    "load1": 2.61
+  },
+  {
+    "t": 53039,
+    "cpu_pct": 11,
+    "lag_max_ms": 2.6,
+    "inflight": 1,
+    "load1": 2.61
+  },
+  {
+    "t": 54040,
+    "cpu_pct": 12,
+    "lag_max_ms": 3.9,
+    "inflight": 9,
+    "load1": 2.61
+  },
+  {
+    "t": 55040,
+    "cpu_pct": 19.7,
+    "lag_max_ms": 1.6,
+    "inflight": 13,
+    "load1": 2.61
+  },
+  {
+    "t": 56040,
+    "cpu_pct": 19.6,
+    "lag_max_ms": 1.4,
+    "inflight": 11,
+    "load1": 2.64
+  },
+  {
+    "t": 57041,
+    "cpu_pct": 20.9,
+    "lag_max_ms": 5.5,
+    "inflight": 17,
+    "load1": 2.64
+  },
+  {
+    "t": 58042,
+    "cpu_pct": 21.6,
+    "lag_max_ms": 2.8,
+    "inflight": 19,
+    "load1": 2.64
+  },
+  {
+    "t": 59044,
+    "cpu_pct": 16.7,
+    "lag_max_ms": 1.2,
+    "inflight": 25,
+    "load1": 2.64
+  },
+  {
+    "t": 60044,
+    "cpu_pct": 19.7,
+    "lag_max_ms": 2.3,
+    "inflight": 28,
+    "load1": 2.64
+  },
+  {
+    "t": 61044,
+    "cpu_pct": 21.5,
+    "lag_max_ms": 4,
+    "inflight": 36,
+    "load1": 2.59
+  },
+  {
+    "t": 62044,
+    "cpu_pct": 20,
+    "lag_max_ms": 4.1,
+    "inflight": 37,
+    "load1": 2.59
+  },
+  {
+    "t": 63047,
+    "cpu_pct": 17.8,
+    "lag_max_ms": 6.7,
+    "inflight": 30,
+    "load1": 2.59
+  },
+  {
+    "t": 64047,
+    "cpu_pct": 12,
+    "lag_max_ms": 4.2,
+    "inflight": 34,
+    "load1": 2.59
+  },
+  {
+    "t": 65047,
+    "cpu_pct": 28.1,
+    "lag_max_ms": 9.5,
+    "inflight": 30,
+    "load1": 2.59
+  },
+  {
+    "t": 66047,
+    "cpu_pct": 22.6,
+    "lag_max_ms": 5.3,
+    "inflight": 31,
+    "load1": 2.7
+  },
+  {
+    "t": 67047,
+    "cpu_pct": 14.1,
+    "lag_max_ms": 5.8,
+    "inflight": 25,
+    "load1": 2.7
+  },
+  {
+    "t": 68047,
+    "cpu_pct": 13.8,
+    "lag_max_ms": 17.3,
+    "inflight": 20,
+    "load1": 2.7
+  },
+  {
+    "t": 69047,
+    "cpu_pct": 19.1,
+    "lag_max_ms": 6.9,
+    "inflight": 18,
+    "load1": 2.7
+  },
+  {
+    "t": 70047,
+    "cpu_pct": 18.5,
+    "lag_max_ms": 4.2,
+    "inflight": 21,
+    "load1": 2.7
+  },
+  {
+    "t": 71047,
+    "cpu_pct": 16.4,
+    "lag_max_ms": 3.6,
+    "inflight": 26,
+    "load1": 2.65
+  },
+  {
+    "t": 72047,
+    "cpu_pct": 24,
+    "lag_max_ms": 1,
+    "inflight": 28,
+    "load1": 2.65
+  },
+  {
+    "t": 73047,
+    "cpu_pct": 24.6,
+    "lag_max_ms": 0.5,
+    "inflight": 35,
+    "load1": 2.65
+  },
+  {
+    "t": 74047,
+    "cpu_pct": 19.2,
+    "lag_max_ms": 28.5,
+    "inflight": 38,
+    "load1": 2.65
+  },
+  {
+    "t": 75048,
+    "cpu_pct": 15.7,
+    "lag_max_ms": 2.3,
+    "inflight": 32,
+    "load1": 2.65
+  },
+  {
+    "t": 76048,
+    "cpu_pct": 17.2,
+    "lag_max_ms": 3.6,
+    "inflight": 28,
+    "load1": 2.67
+  },
+  {
+    "t": 77049,
+    "cpu_pct": 22.4,
+    "lag_max_ms": 0.9,
+    "inflight": 30,
+    "load1": 2.67
+  },
+  {
+    "t": 78067,
+    "cpu_pct": 17.8,
+    "lag_max_ms": 12.1,
+    "inflight": 43,
+    "load1": 2.67
+  },
+  {
+    "t": 79067,
+    "cpu_pct": 15.2,
+    "lag_max_ms": 1.9,
+    "inflight": 49,
+    "load1": 2.67
+  },
+  {
+    "t": 80067,
+    "cpu_pct": 24.5,
+    "lag_max_ms": 0.6,
+    "inflight": 52,
+    "load1": 2.67
+  },
+  {
+    "t": 81067,
+    "cpu_pct": 12.1,
+    "lag_max_ms": 0.7,
+    "inflight": 35,
+    "load1": 2.7
+  },
+  {
+    "t": 82067,
+    "cpu_pct": 19.9,
+    "lag_max_ms": 1.4,
+    "inflight": 30,
+    "load1": 2.7
+  },
+  {
+    "t": 83067,
+    "cpu_pct": 14.6,
+    "lag_max_ms": 0.8,
+    "inflight": 31,
+    "load1": 2.7
+  },
+  {
+    "t": 84068,
+    "cpu_pct": 21.3,
+    "lag_max_ms": 14.1,
+    "inflight": 41,
+    "load1": 2.7
+  },
+  {
+    "t": 85068,
+    "cpu_pct": 17.2,
+    "lag_max_ms": 21.7,
+    "inflight": 44,
+    "load1": 2.7
+  },
+  {
+    "t": 86068,
+    "cpu_pct": 11.8,
+    "lag_max_ms": 1.6,
+    "inflight": 42,
+    "load1": 2.72
+  },
+  {
+    "t": 87068,
+    "cpu_pct": 12.4,
+    "lag_max_ms": 0.8,
+    "inflight": 39,
+    "load1": 2.72
+  },
+  {
+    "t": 88069,
+    "cpu_pct": 12.7,
+    "lag_max_ms": 2.1,
+    "inflight": 40,
+    "load1": 2.72
+  },
+  {
+    "t": 89069,
+    "cpu_pct": 18.6,
+    "lag_max_ms": 13.5,
+    "inflight": 41,
+    "load1": 2.72
+  },
+  {
+    "t": 90070,
+    "cpu_pct": 13.5,
+    "lag_max_ms": 1,
+    "inflight": 39,
+    "load1": 2.72
+  },
+  {
+    "t": 91070,
+    "cpu_pct": 14.2,
+    "lag_max_ms": 3.9,
+    "inflight": 49,
+    "load1": 2.67
+  },
+  {
+    "t": 92069,
+    "cpu_pct": 12,
+    "lag_max_ms": 7.9,
+    "inflight": 45,
+    "load1": 2.67
+  },
+  {
+    "t": 93073,
+    "cpu_pct": 14.7,
+    "lag_max_ms": 2.1,
+    "inflight": 47,
+    "load1": 2.67
+  },
+  {
+    "t": 94073,
+    "cpu_pct": 23.8,
+    "lag_max_ms": 11.4,
+    "inflight": 55,
+    "load1": 2.67
+  },
+  {
+    "t": 95074,
+    "cpu_pct": 9.5,
+    "lag_max_ms": 0.9,
+    "inflight": 57,
+    "load1": 2.67
+  },
+  {
+    "t": 96075,
+    "cpu_pct": 21.2,
+    "lag_max_ms": 4.8,
+    "inflight": 66,
+    "load1": 2.85
+  },
+  {
+    "t": 97075,
+    "cpu_pct": 25.4,
+    "lag_max_ms": 5.9,
+    "inflight": 70,
+    "load1": 2.85
+  },
+  {
+    "t": 98077,
+    "cpu_pct": 21.9,
+    "lag_max_ms": 1.6,
+    "inflight": 66,
+    "load1": 2.85
+  },
+  {
+    "t": 99077,
+    "cpu_pct": 12.4,
+    "lag_max_ms": 1.5,
+    "inflight": 67,
+    "load1": 2.85
+  },
+  {
+    "t": 100077,
+    "cpu_pct": 15.8,
+    "lag_max_ms": 1.6,
+    "inflight": 67,
+    "load1": 2.85
+  },
+  {
+    "t": 101080,
+    "cpu_pct": 19.2,
+    "lag_max_ms": 3.5,
+    "inflight": 66,
+    "load1": 2.79
+  },
+  {
+    "t": 102080,
+    "cpu_pct": 18,
+    "lag_max_ms": 3.4,
+    "inflight": 75,
+    "load1": 2.79
+  },
+  {
+    "t": 103080,
+    "cpu_pct": 26.5,
+    "lag_max_ms": 5.5,
+    "inflight": 84,
+    "load1": 2.79
+  },
+  {
+    "t": 104080,
+    "cpu_pct": 16,
+    "lag_max_ms": 3.1,
+    "inflight": 84,
+    "load1": 2.79
+  },
+  {
+    "t": 105080,
+    "cpu_pct": 14.8,
+    "lag_max_ms": 1.7,
+    "inflight": 94,
+    "load1": 2.79
+  },
+  {
+    "t": 106085,
+    "cpu_pct": 17.7,
+    "lag_max_ms": 1,
+    "inflight": 86,
+    "load1": 2.72
+  },
+  {
+    "t": 107086,
+    "cpu_pct": 11.7,
+    "lag_max_ms": 2.4,
+    "inflight": 74,
+    "load1": 2.72
+  },
+  {
+    "t": 108087,
+    "cpu_pct": 10.8,
+    "lag_max_ms": 0.8,
+    "inflight": 60,
+    "load1": 2.72
+  },
+  {
+    "t": 109087,
+    "cpu_pct": 13.3,
+    "lag_max_ms": 11.4,
+    "inflight": 64,
+    "load1": 2.72
+  },
+  {
+    "t": 110087,
+    "cpu_pct": 13.5,
+    "lag_max_ms": 0.8,
+    "inflight": 71,
+    "load1": 2.72
+  },
+  {
+    "t": 111087,
+    "cpu_pct": 11.7,
+    "lag_max_ms": 1,
+    "inflight": 81,
+    "load1": 2.74
+  },
+  {
+    "t": 112087,
+    "cpu_pct": 23.8,
+    "lag_max_ms": 4.3,
+    "inflight": 95,
+    "load1": 2.74
+  },
+  {
+    "t": 113087,
+    "cpu_pct": 11.7,
+    "lag_max_ms": 1.2,
+    "inflight": 97,
+    "load1": 2.74
+  },
+  {
+    "t": 114091,
+    "cpu_pct": 16.4,
+    "lag_max_ms": 1.3,
+    "inflight": 105,
+    "load1": 2.74
+  },
+  {
+    "t": 115091,
+    "cpu_pct": 16.5,
+    "lag_max_ms": 1.6,
+    "inflight": 110,
+    "load1": 2.74
+  },
+  {
+    "t": 116091,
+    "cpu_pct": 19.4,
+    "lag_max_ms": 3,
+    "inflight": 117,
+    "load1": 2.77
+  },
+  {
+    "t": 117091,
+    "cpu_pct": 12.6,
+    "lag_max_ms": 5,
+    "inflight": 121,
+    "load1": 2.77
+  },
+  {
+    "t": 118091,
+    "cpu_pct": 15.1,
+    "lag_max_ms": 1,
+    "inflight": 119,
+    "load1": 2.77
+  },
+  {
+    "t": 119091,
+    "cpu_pct": 11.4,
+    "lag_max_ms": 2.6,
+    "inflight": 119,
+    "load1": 2.77
+  },
+  {
+    "t": 120091,
+    "cpu_pct": 12.4,
+    "lag_max_ms": 0.4,
+    "inflight": 124,
+    "load1": 2.77
+  },
+  {
+    "t": 121091,
+    "cpu_pct": 12.1,
+    "lag_max_ms": 1.6,
+    "inflight": 127,
+    "load1": 2.78
+  },
+  {
+    "t": 122090,
+    "cpu_pct": 19.2,
+    "lag_max_ms": 1.3,
+    "inflight": 124,
+    "load1": 2.78
+  },
+  {
+    "t": 123090,
+    "cpu_pct": 10.6,
+    "lag_max_ms": 6.8,
+    "inflight": 133,
+    "load1": 2.78
+  },
+  {
+    "t": 124091,
+    "cpu_pct": 12.8,
+    "lag_max_ms": 1.6,
+    "inflight": 133,
+    "load1": 2.78
+  },
+  {
+    "t": 125092,
+    "cpu_pct": 10.6,
+    "lag_max_ms": 1.3,
+    "inflight": 133,
+    "load1": 2.78
+  },
+  {
+    "t": 126092,
+    "cpu_pct": 18.4,
+    "lag_max_ms": 2.5,
+    "inflight": 134,
+    "load1": 2.72
+  },
+  {
+    "t": 127092,
+    "cpu_pct": 15.7,
+    "lag_max_ms": 1.3,
+    "inflight": 136,
+    "load1": 2.72
+  },
+  {
+    "t": 128092,
+    "cpu_pct": 17.8,
+    "lag_max_ms": 2.7,
+    "inflight": 147,
+    "load1": 2.72
+  },
+  {
+    "t": 129092,
+    "cpu_pct": 27.9,
+    "lag_max_ms": 1.3,
+    "inflight": 149,
+    "load1": 2.72
+  },
+  {
+    "t": 130092,
+    "cpu_pct": 13.1,
+    "lag_max_ms": 4,
+    "inflight": 141,
+    "load1": 2.72
+  },
+  {
+    "t": 131092,
+    "cpu_pct": 18.2,
+    "lag_max_ms": 11.7,
+    "inflight": 151,
+    "load1": 2.74
+  },
+  {
+    "t": 132092,
+    "cpu_pct": 20.1,
+    "lag_max_ms": 3.2,
+    "inflight": 156,
+    "load1": 2.74
+  },
+  {
+    "t": 133092,
+    "cpu_pct": 9.4,
+    "lag_max_ms": 1.1,
+    "inflight": 152,
+    "load1": 2.74
+  },
+  {
+    "t": 134093,
+    "cpu_pct": 17.6,
+    "lag_max_ms": 8.5,
+    "inflight": 155,
+    "load1": 2.74
+  },
+  {
+    "t": 135093,
+    "cpu_pct": 12.7,
+    "lag_max_ms": 2,
+    "inflight": 149,
+    "load1": 2.74
+  },
+  {
+    "t": 136094,
+    "cpu_pct": 15.2,
+    "lag_max_ms": 11.1,
+    "inflight": 152,
+    "load1": 2.84
+  },
+  {
+    "t": 137094,
+    "cpu_pct": 13.5,
+    "lag_max_ms": 2.3,
+    "inflight": 154,
+    "load1": 2.84
+  },
+  {
+    "t": 138094,
+    "cpu_pct": 16.9,
+    "lag_max_ms": 1.4,
+    "inflight": 147,
+    "load1": 2.84
+  },
+  {
+    "t": 139093,
+    "cpu_pct": 13.1,
+    "lag_max_ms": 0.5,
+    "inflight": 144,
+    "load1": 2.84
+  },
+  {
+    "t": 140094,
+    "cpu_pct": 16.9,
+    "lag_max_ms": 3.5,
+    "inflight": 137,
+    "load1": 2.84
+  },
+  {
+    "t": 141094,
+    "cpu_pct": 10.9,
+    "lag_max_ms": 0.4,
+    "inflight": 141,
+    "load1": 3.02
+  },
+  {
+    "t": 142094,
+    "cpu_pct": 16.9,
+    "lag_max_ms": 6.5,
+    "inflight": 147,
+    "load1": 3.02
+  },
+  {
+    "t": 143095,
+    "cpu_pct": 12.3,
+    "lag_max_ms": 2.3,
+    "inflight": 140,
+    "load1": 3.02
+  },
+  {
+    "t": 144095,
+    "cpu_pct": 19.9,
+    "lag_max_ms": 10,
+    "inflight": 148,
+    "load1": 3.02
+  },
+  {
+    "t": 145095,
+    "cpu_pct": 14.5,
+    "lag_max_ms": 15.9,
+    "inflight": 149,
+    "load1": 3.02
+  },
+  {
+    "t": 146095,
+    "cpu_pct": 18.3,
+    "lag_max_ms": 1.8,
+    "inflight": 155,
+    "load1": 3.18
+  },
+  {
+    "t": 147095,
+    "cpu_pct": 24.7,
+    "lag_max_ms": 4.4,
+    "inflight": 158,
+    "load1": 3.18
+  },
+  {
+    "t": 148095,
+    "cpu_pct": 15.8,
+    "lag_max_ms": 4,
+    "inflight": 162,
+    "load1": 3.18
+  },
+  {
+    "t": 149095,
+    "cpu_pct": 15.6,
+    "lag_max_ms": 1,
+    "inflight": 161,
+    "load1": 3.18
+  },
+  {
+    "t": 150095,
+    "cpu_pct": 10.1,
+    "lag_max_ms": 0.8,
+    "inflight": 160,
+    "load1": 3.18
+  },
+  {
+    "t": 151095,
+    "cpu_pct": 1.9,
+    "lag_max_ms": 0.9,
+    "inflight": 150,
+    "load1": 3.08
+  },
+  {
+    "t": 152095,
+    "cpu_pct": 1.5,
+    "lag_max_ms": 0.9,
+    "inflight": 138,
+    "load1": 3.08
+  },
+  {
+    "t": 153096,
+    "cpu_pct": 1.8,
+    "lag_max_ms": 1.6,
+    "inflight": 126,
+    "load1": 3.08
+  },
+  {
+    "t": 154096,
+    "cpu_pct": 1,
+    "lag_max_ms": 1.6,
+    "inflight": 118,
+    "load1": 3.08
+  },
+  {
+    "t": 155096,
+    "cpu_pct": 1,
+    "lag_max_ms": 1.7,
+    "inflight": 105,
+    "load1": 3.08
+  },
+  {
+    "t": 156096,
+    "cpu_pct": 0.8,
+    "lag_max_ms": 1.5,
+    "inflight": 96,
+    "load1": 3
+  },
+  {
+    "t": 157097,
+    "cpu_pct": 0.9,
+    "lag_max_ms": 0.9,
+    "inflight": 77,
+    "load1": 3
+  },
+  {
+    "t": 158097,
+    "cpu_pct": 1.4,
+    "lag_max_ms": 0.8,
+    "inflight": 64,
+    "load1": 3
+  },
+  {
+    "t": 159097,
+    "cpu_pct": 0.7,
+    "lag_max_ms": 0.8,
+    "inflight": 53,
+    "load1": 3
+  },
+  {
+    "t": 160097,
+    "cpu_pct": 0.7,
+    "lag_max_ms": 0.9,
+    "inflight": 45,
+    "load1": 3
+  },
+  {
+    "t": 161097,
+    "cpu_pct": 0.5,
+    "lag_max_ms": 0.6,
+    "inflight": 42,
+    "load1": 2.92
+  },
+  {
+    "t": 162098,
+    "cpu_pct": 1.4,
+    "lag_max_ms": 0.9,
+    "inflight": 27,
+    "load1": 2.92
+  },
+  {
+    "t": 163099,
+    "cpu_pct": 0.6,
+    "lag_max_ms": 0.4,
+    "inflight": 16,
+    "load1": 2.92
+  },
+  {
+    "t": 164099,
+    "cpu_pct": 0.7,
+    "lag_max_ms": 0.7,
+    "inflight": 10,
+    "load1": 2.92
+  }
+]

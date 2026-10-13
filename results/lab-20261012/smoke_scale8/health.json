@@ -1,0 +1,44 @@
+[
+  {
+    "t": 1000,
+    "cpu_pct": 18.1,
+    "lag_max_ms": 0.6,
+    "inflight": 1,
+    "load1": 4.07
+  },
+  {
+    "t": 2000,
+    "cpu_pct": 5.9,
+    "lag_max_ms": 1.9,
+    "inflight": 1,
+    "load1": 4.07
+  },
+  {
+    "t": 3001,
+    "cpu_pct": 4.3,
+    "lag_max_ms": 0.9,
+    "inflight": 1,
+    "load1": 4.07
+  },
+  {
+    "t": 4002,
+    "cpu_pct": 4.5,
+    "lag_max_ms": 3.5,
+    "inflight": 1,
+    "load1": 4.07
+  },
+  {
+    "t": 5002,
+    "cpu_pct": 7.5,
+    "lag_max_ms": 2.5,
+    "inflight": 1,
+    "load1": 3.74
+  },
+  {
+    "t": 6002,
+    "cpu_pct": 1.6,
+    "lag_max_ms": 0.4,
+    "inflight": 1,
+    "load1": 3.74
+  }
+]

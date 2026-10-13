@@ -1,0 +1,60 @@
+{
+  "label": "d010-open6-1791834943549-p0",
+  "mode": "open",
+  "cc": "unified11",
+  "channel": "amchannel",
+  "gateway": "localhost:7051",
+  "pool": "lab-sup-:3000",
+  "rate_offered": 6,
+  "workers": null,
+  "duration_s": 90,
+  "warmup_s": 15,
+  "window_s": 75.05,
+  "arrivals_total": 534,
+  "arrivals_in_window": 443,
+  "arrival_rate_in_window": 5.903,
+  "committed_in_window": 446,
+  "throughput_tps": 5.943,
+  "committed_total": 534,
+  "failures_by_class": {},
+  "undrained_after_120s": 0,
+  "drain_s": 0.7,
+  "latency_ms_arrival_to_commit": {
+    "p50": 832.2819999999992,
+    "p95": 1346.7400000000016,
+    "p99": 1607.050000000003,
+    "max": 1747.4420000000027,
+    "mean": 862.641934537246
+  },
+  "latency_ms_start_to_commit": {
+    "p50": 832.2659999999996,
+    "p95": 1347.5140000000029,
+    "p99": 1606.8080000000045,
+    "max": 1748.2949999999983,
+    "mean": 862.5109322799101
+  },
+  "endorse_ms": {
+    "p50": 283.762999999999,
+    "p95": 639.4160000000047,
+    "p99": 756.7109999999957,
+    "max": 930.4419999999991,
+    "mean": 307.3015079006773
+  },
+  "order_commit_ms": {
+    "p50": 490.43299999999726,
+    "p95": 921.482,
+    "p99": 1073.3059999999969,
+    "max": 1270.5849999999991,
+    "mean": 555.2094243792321
+  },
+  "client_cpu_pct": {
+    "mean": 10.4,
+    "max": 20.9
+  },
+  "event_loop_lag_ms_max": 10.9,
+  "inflight_max": 15,
+  "host": "desktop1-manufacturer",
+  "cpus": 12,
+  "node": "v18.20.8",
+  "started": "2026-10-12T19:55:43.722Z"
+}

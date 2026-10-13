@@ -1,0 +1,7 @@
+D1 qdisc netem 8002: root refcnt 6 limit 100000 delay 50ms
+D2 qdisc netem 8002: root refcnt 2 limit 100000 delay 50ms
+D3 qdisc netem 8002: root refcnt 2 limit 100000 delay 50ms
+D4 qdisc netem 8002: root refcnt 2 limit 100000 delay 50ms
+D1->D2 rtt min/avg/max/mdev = 100.408/100.654/100.917/0.151 ms
+D1->D3 rtt min/avg/max/mdev = 100.423/100.928/101.357/0.314 ms
+D1->D4 rtt min/avg/max/mdev = 100.438/101.008/101.348/0.271 ms

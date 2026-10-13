@@ -1,0 +1,65 @@
+[
+  {
+    "t": 1001,
+    "cpu_pct": 18.4,
+    "lag_max_ms": 0.6,
+    "inflight": 1,
+    "load1": 2.75
+  },
+  {
+    "t": 2001,
+    "cpu_pct": 4.2,
+    "lag_max_ms": 10.3,
+    "inflight": 1,
+    "load1": 2.75
+  },
+  {
+    "t": 3002,
+    "cpu_pct": 10.4,
+    "lag_max_ms": 0.5,
+    "inflight": 1,
+    "load1": 2.75
+  },
+  {
+    "t": 4002,
+    "cpu_pct": 3.5,
+    "lag_max_ms": 0.7,
+    "inflight": 1,
+    "load1": 2.75
+  },
+  {
+    "t": 5002,
+    "cpu_pct": 1.8,
+    "lag_max_ms": 0.7,
+    "inflight": 1,
+    "load1": 2.69
+  },
+  {
+    "t": 6002,
+    "cpu_pct": 8,
+    "lag_max_ms": 6.1,
+    "inflight": 1,
+    "load1": 2.69
+  },
+  {
+    "t": 7002,
+    "cpu_pct": 4.3,
+    "lag_max_ms": 0.6,
+    "inflight": 1,
+    "load1": 2.69
+  },
+  {
+    "t": 8002,
+    "cpu_pct": 4.5,
+    "lag_max_ms": 7.1,
+    "inflight": 1,
+    "load1": 2.69
+  },
+  {
+    "t": 9003,
+    "cpu_pct": 13.7,
+    "lag_max_ms": 0.5,
+    "inflight": 1,
+    "load1": 2.69
+  }
+]

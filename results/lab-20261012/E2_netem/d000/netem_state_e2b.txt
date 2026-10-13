@@ -1,0 +1,7 @@
+D1 qdisc mq 0: root 
+D2 qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+D3 qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+D4 qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+D1->D2 rtt min/avg/max/mdev = 0.292/0.375/0.414/0.034 ms
+D1->D3 rtt min/avg/max/mdev = 0.315/0.520/0.770/0.154 ms
+D1->D4 rtt min/avg/max/mdev = 0.356/0.490/0.721/0.121 ms

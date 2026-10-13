@@ -1,0 +1,22 @@
+{
+	"installed_chaincodes": [
+		{
+			"package_id": "unified_1.0:2fdfe36f214adb854080ac11f387ac8825c2915093f73f99ff33f9dc54bb3e3e",
+			"label": "unified_1.0"
+		},
+		{
+			"package_id": "unified_1.0:d5341812bb1d50af53086caba4e34fba86bdab0b28284efab368e980e87ed67e",
+			"label": "unified_1.0",
+			"references": {
+				"amchannel": {
+					"chaincodes": [
+						{
+							"name": "unified",
+							"version": "1.0"
+						}
+					]
+				}
+			}
+		}
+	]
+}

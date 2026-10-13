@@ -1,0 +1,57 @@
+{
+  "step": "r0010",
+  "processes": 1,
+  "rate_offered": 10,
+  "window_s": 120.05,
+  "arrivals_in_window": 1182,
+  "arrival_rate": 9.845897542690546,
+  "committed_in_window": 1111,
+  "throughput_tps": 9.254477301124531,
+  "failures_by_class": {},
+  "latency_ms_arrival_to_commit": {
+    "n": 1182,
+    "p50": 4144.080000000002,
+    "p95": 8534.791999999987,
+    "p99": 8972.982000000018,
+    "max": 9139.880000000005,
+    "mean": 4417.541597292725
+  },
+  "latency_ms_start_to_commit": {
+    "n": 1182,
+    "p50": 4144.428,
+    "p95": 8535.222999999998,
+    "p99": 8972.918000000005,
+    "max": 9139.86599999998,
+    "mean": 4417.448961928934
+  },
+  "endorse_ms": {
+    "n": 1182,
+    "p50": 307.5139999999956,
+    "p95": 667.4470000000001,
+    "p99": 805.0940000000046,
+    "max": 939.8150000000023,
+    "mean": 336.0000769881551
+  },
+  "order_commit_ms": {
+    "n": 1182,
+    "p50": 3769.657999999996,
+    "p95": 8084.030999999988,
+    "p99": 8581.054000000004,
+    "max": 8627.217000000004,
+    "mean": 4081.4488849407785
+  },
+  "client_cpu_pct_max_per_process": 28.1,
+  "client_cpu_pct_mean_per_process": [
+    14
+  ],
+  "event_loop_lag_ms_max": 34.8,
+  "per_process": [
+    {
+      "label": "rep2-r0010-1791839851277-p0",
+      "rate_offered": 10,
+      "throughput_tps": 9.254,
+      "committed_in_window": 1111,
+      "arrivals_in_window": 1182
+    }
+  ]
+}
