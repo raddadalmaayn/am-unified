@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "am-unified: unified blockchain provenance and Bayesian reputation for additive manufacturing supply chains"
+authors:
+  - family-names: Almaayn
+    given-names: Raddad
+license: MIT
+repository-code: "https://github.com/raddadalmaayn/am-unified"
+preferred-citation:
+  type: article
+  title: "Unified Blockchain Provenance and Bayesian Reputation for Additive Manufacturing Supply Chains"
+  authors:
+    - family-names: Almaayn
+      given-names: Raddad
+    - family-names: Karukutla
+      given-names: Ashok
+    - family-names: Tsegaye
+      given-names: Henok Berhanu
+    - family-names: Tshakwanda
+      given-names: Petro Mushidi
+    - family-names: Kumar
+      given-names: Harsh
+    - family-names: Devetsikiotis
+      given-names: Michael
+  journal: Electronics
+  publisher:
+    name: MDPI
+  volume: 15
+  issue: 21
+  number: "5086"
+  year: 2026
+  doi: "10.3390/electronics15215086"

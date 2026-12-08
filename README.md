@@ -2,6 +2,14 @@
 
 A Hyperledger Fabric implementation combining **provenance tracking** and **Bayesian reputation scoring** for additive manufacturing supply chains in a single atomic smart-contract system. The single-host testbed runs Fabric v3.1.0; the distributed four-organization evaluation runs Fabric v3.1.4.
 
+## Paper
+
+This repository contains the implementation for:
+
+> R. Almaayn, A. Karukutla, H. B. Tsegaye, P. M. Tshakwanda, H. Kumar, and M. Devetsikiotis, "Unified Blockchain Provenance and Bayesian Reputation for Additive Manufacturing Supply Chains," *Electronics*, vol. 15, no. 21, art. 5086, 2026. doi: [10.3390/electronics15215086](https://doi.org/10.3390/electronics15215086)
+
+The article extends our conference papers at IEEE CCNC 2026 ([doi:10.1109/CCNC65079.2026.11366477](https://doi.org/10.1109/CCNC65079.2026.11366477), code: [am-provenance](https://github.com/raddadalmaayn/am-provenance)) and IEEE CCWC 2026 ([doi:10.1109/CCWC67433.2026.11393842](https://doi.org/10.1109/CCWC67433.2026.11393842), code: [am-reputation](https://github.com/raddadalmaayn/am-reputation)). The release used in the article is tagged `v1.1-electronics`.
+
 ## Overview
 
 Traditional blockchain supply-chain solutions address provenance *or* reputation — never both in one deployable system. This framework integrates three smart contracts in a single Go chaincode:
@@ -147,3 +155,7 @@ Standard Go chaincode lifecycle deployment (`peer lifecycle chaincode package --
 This repository unifies two prior systems:
 - `am-provenance` — standalone provenance chaincode
 - `am-reputation` — standalone reputation chaincode
+
+## Citation and License
+
+If you use this code, please cite the paper above. GitHub's "Cite this repository" button (from `CITATION.cff`) gives the reference in APA and BibTeX. The code is released under the MIT License; see [`LICENSE`](LICENSE).
